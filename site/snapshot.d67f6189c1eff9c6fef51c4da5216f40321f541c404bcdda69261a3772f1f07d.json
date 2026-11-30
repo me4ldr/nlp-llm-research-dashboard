@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-11-27T01:58:38.770398+00:00",
+  "generatedAt": "2026-11-30T07:53:03.224666+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -17965,11 +17965,224 @@
             "recap",
             "memory-tax"
           ]
+        },
+        {
+          "id": "dlm-distillation",
+          "title": "Rethinking Knowledge Distillation for Diffusion Language Models",
+          "zh": "让扩散语言模型沿自己的生成轨迹接受蒸馏",
+          "titleZh": "让扩散语言模型沿自己的生成轨迹接受蒸馏",
+          "short": "DLM Distillation",
+          "venue": "NeurIPS",
+          "year": 2026,
+          "track": "Poster",
+          "tier": "A",
+          "rank": 234,
+          "tags": [
+            "arch",
+            "post",
+            "eff",
+            "data",
+            "mechanism"
+          ],
+          "url": "https://arxiv.org/abs/2611.33670",
+          "summary": "研究发现，对遮罩扩散语言模型直接套用静态教师数据上的前向 KL 蒸馏，更多合成数据不一定更好。方法先离策略学习，再在学生自己的反向生成轨迹上查询教师，结合置信度加权和旧学生锚定。两种小学生模型的生成困惑度改善，但分布覆盖和下游成绩并非全面提升。",
+          "why": "把扩散生成、知识蒸馏与 on-policy 训练联系起来，说明压缩模型时还要对齐训练和实际采样所经历的状态。",
+          "limit": "只验证两组遮罩扩散模型，学生沿用教师的架构族和分词器。评估器给生成文本打出的困惑度不是学生自身似然，也不是通用能力；MAUVE 与部分下游成绩存在折中。多次轨迹查询增加训练成本，未实测生产推理加速，未逐条验算理论证明。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（方法、实验、消融、实现与局限附录）；未逐条验算证明／未复现",
+          "verification": "2026-11-30 核读 v1 方法、实验与实现／局限附录；NeurIPS 官方 Poster 页确认相同题名与八位作者，录用已核实。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2611.33670v1"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2502.09992"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2610.17590"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2605.17862"
+            },
+            {
+              "label": "NeurIPS 2026 官方 Poster",
+              "url": "https://neurips.cc/virtual/2026/poster/152596"
+            }
+          ],
+          "categories": "架构与生成范式 · 后训练与对齐 · 效率与优化 · 预训练与数据 · 能力机理与理论",
+          "conference": "NeurIPS 2026 · Poster",
+          "recommendation": "A",
+          "cohort": "2026 会议",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-11-25",
+          "submissionDate": "2026-11-25",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2611.33670",
+          "verifiedAt": "2026-11-30",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "先用固定教师合成语料做离策略蒸馏，评估器指标停止改善后切换到学生轨迹；每条轨迹抽取 4 个中间状态，降低不确定教师目标的权重，并对周期刷新的旧学生施加 KL 锚定。",
+            "比较 MDLM 110M→10.5M 与 Dream 7B→93M；前者使用 α–β 散度、后者使用前向 KL。无需原始训练语料，不等于无需合成数据、教师模型或计算。",
+            "Dream 学生的 Qwen-2.5 评估器困惑度由 25.23 降至 19.83，但教师为 12.07；完整方案 MAUVE 为 0.6677，低于仅轨迹训练的 0.7643，不能宣称全面超过教师或所有消融。",
+            "附录报告总训练成本：MDLM 102 A100 GPU-hours，Dream 1,827 H100 GPU-hours；不同硬件的数值不能直接横比为速度优势。"
+          ],
+          "institutions": [
+            {
+              "id": "ucl",
+              "name": "伦敦大学学院",
+              "nameEn": "University College London / UCL",
+              "type": "university"
+            },
+            {
+              "id": "hkust",
+              "name": "香港科技大学",
+              "nameEn": "The Hong Kong University of Science and Technology",
+              "type": "university"
+            },
+            {
+              "id": "pku",
+              "name": "北京大学",
+              "nameEn": "Peking University / PKU",
+              "type": "university"
+            },
+            {
+              "id": "mediatek",
+              "name": "联发科技",
+              "nameEn": "MediaTek Research UK / MediaTek",
+              "type": "company"
+            },
+            {
+              "id": "microsoft",
+              "name": "微软",
+              "nameEn": "Microsoft",
+              "type": "company"
+            },
+            {
+              "id": "unist",
+              "name": "蔚山科学技术院",
+              "nameEn": "Ulsan National Institute of Science and Technology / UNIST",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "伦敦大学学院 · 香港科技大学 · 北京大学 · 联发科技 · 微软 · 蔚山科学技术院",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "PDF v1 首页署名",
+              "url": "https://arxiv.org/pdf/2611.33670v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-11-30",
+          "affiliationsVerifiedAt": "2026-11-30",
+          "affiliationNote": "按原文署名归并：UCL、HKUST、北京大学、MediaTek Research UK、MSRA 和 UNIST；微软亚洲研究院归入微软。不按邮箱推断额外大学归属。",
+          "relatedPaperIds": [
+            "llada",
+            "dlm-compute-gap",
+            "fopd"
+          ]
+        },
+        {
+          "id": "deletion-audit",
+          "title": "Deletion You Can Check: Auditing LLM Unlearning",
+          "zh": "先校准删除参照，再判断模型是否真正遗忘",
+          "titleZh": "先校准删除参照，再判断模型是否真正遗忘",
+          "short": "Deletion Audit",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 235,
+          "tags": [
+            "safety",
+            "eval",
+            "post",
+            "data"
+          ],
+          "url": "https://arxiv.org/abs/2611.33525",
+          "summary": "论文指出，成员推断 AUC 接近随机并不能独立证明遗忘。作者先用删除目标数据后的重新微调校验评测参照，再对同一个检查点联合检验成员区分、目标性变化和保留能力。两数据集、两小模型的实验发现，参照人群不匹配可导致错误判断，全局能力损伤也可能伪装成遗忘。",
+          "why": "将遗忘评测与数据分布、对照实验和实际审计权限连接起来，避免只凭一个接近 0.5 的 AUC 排名方法。",
+          "limit": "仅覆盖两类 1–1.5B 模型、rank-16 QLoRA 和三种子；结论限于受控微调删除，不保证消除未知预训练数据影响。重新微调步数更少，未隔离训练预算因素；固定阈值不是统计等价证明或正式遗忘保证。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（访问假设、参照门控、实验、结果与局限）；未复现",
+          "verification": "2026-11-30 核读 v1 的所列正文段落；未核实会议录用。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2611.33525v1"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2403.03218"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://aclanthology.org/2026.emnlp-main.2388/"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2305.14314"
+            }
+          ],
+          "categories": "安全、隐私与遗忘 · 评测与可靠性 · 后训练与对齐 · 预训练与数据",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-11-24",
+          "submissionDate": "2026-11-24",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2611.33525",
+          "verifiedAt": "2026-11-30",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "ArxivMIA／BookMIA × Llama-3.2-1B／Qwen2.5-1.5B 四组重新微调参照：先检查 AUC 是否落入预设 0.45–0.55 工程容差，再审计近似遗忘检查点。",
+            "BookMIA/Qwen 的事后诊断只更换为同来源、未参与微调的比较样本，参照 AUC 从 0.257 变为 0.523；说明该设置的人群错配，不等于证明整个基准无效。",
+            "在通过参照校验的 ArxivMIA/Llama 设置中，测试的 GA+GD、NPO-RT 和 SCRUB 配置均未同时满足成员移除、目标性变化和效用约束；不外推为这些方法必然失败。",
+            "检测器需按可访问的检查点／梯度条件比较；1:100 删除比例下的精确率是固定真阳／假阳率的推算，并非线上实测。"
+          ],
+          "institutions": [
+            {
+              "id": "fu-berlin",
+              "name": "柏林自由大学",
+              "nameEn": "Freie Universität Berlin",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "柏林自由大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "原文 v1 首页署名",
+              "url": "https://arxiv.org/html/2611.33525v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-11-30",
+          "affiliationsVerifiedAt": "2026-11-30",
+          "affiliationNote": "按所读版本署名归并机构；不从邮箱、现职或致谢资助推断单位，不推断牵头单位。",
+          "relatedPaperIds": [
+            "wmdp",
+            "clinical-privacy-lm",
+            "qlora"
+          ]
         }
       ],
       "source": {
-        "label": "233 篇精选论文（94 篇 2026 会议、73 篇预印本／报告、66 篇历史）",
-        "period": "2026-11-27 补读 2 篇历史候选；窗口为 11 月 19–27 日。各条原始提交日、旧阅读日期保留。",
+        "label": "235 篇精选论文（95 篇 2026 会议、74 篇预印本／报告、66 篇历史）",
+        "period": "2026-11-30 完成中断补查，补读 2 篇旧候选；窗口 11 月 20–30 日。各条原始提交日和旧阅读日期保留。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -19479,6 +19692,14 @@
           {
             "label": "Semantic Density Does Not Predict Agent-Memory Collapse",
             "url": "https://arxiv.org/abs/2611.33184"
+          },
+          {
+            "label": "Rethinking Knowledge Distillation for Diffusion Language Models",
+            "url": "https://arxiv.org/abs/2611.33670"
+          },
+          {
+            "label": "Deletion You Can Check: Auditing LLM Unlearning",
+            "url": "https://arxiv.org/abs/2611.33525"
           }
         ],
         "filters": [
@@ -19560,9 +19781,13 @@
           {
             "title": "每日更新（2026-11-27）",
             "detail": "核读 PazaBench 与 Agent 记忆语义密度研究，分别按 11 月 23 日及 10 月 28 日 v1 提交日归位；两篇录用未核实，补齐方法、局限、署名与关联阅读。"
+          },
+          {
+            "title": "中断补查（2026-11-30）",
+            "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-11-27T01:58:38.770398+00:00"
+        "executedAt": "2026-11-30T07:53:03.224666+00:00"
       },
       "methods": [
         {
@@ -19820,8 +20045,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27",
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -19835,8 +20060,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27",
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -19850,8 +20075,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27"
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30"
         },
         {
           "id": "icml26",
@@ -19864,8 +20089,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27"
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30"
         },
         {
           "id": "neurips26",
@@ -19876,10 +20101,10 @@
           "sourceUrl": "https://neurips.cc/Downloads/2026",
           "scope": "官网 Poster 目录按 NLP／LLM 标题筛选，含未逐篇核对的细分轨；已确认的 Bridging the Future 活动海报单列，不等于主会研究论文。排除 workshop、教程与邀请报告。",
           "status": "已检索官方目录",
-          "curatedCount": 10,
+          "curatedCount": 11,
           "coverage": "9,146 个 Poster 目录条目；已整理 10 篇论文；索引中 1 条已核为活动海报，DTCH 活动未加入",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27",
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -19893,8 +20118,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-11-27",
-          "lastAttemptAt": "2026-11-27"
+          "checkedAt": "2026-11-30",
+          "lastAttemptAt": "2026-11-30"
         },
         {
           "id": "emnlp26",
@@ -19907,12 +20132,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-11-27",
+          "checkedAt": "2026-11-30",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-11-27"
+          "lastAttemptAt": "2026-11-30"
         },
         {
           "id": "uist26",
@@ -19930,7 +20155,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "2026-11-27 七个系统会议目录未见题名增删；ACL Anthology 的部分摘要格式更新另存比对记录。NAACL 官方入口同步检查，UIST 仅保留历史补充。",
+        "period": "2026-11-30 七个系统会议目录未见题名增删；ICLR 按论文链接比较，避免排序或页面格式变化误报。NAACL 官方入口同步检查。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -19986,7 +20211,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-11-27T01:58:38.770398+00:00"
+        "executedAt": "2026-11-30T07:53:03.224666+00:00"
       },
       "methods": [
         {
@@ -251693,12 +251918,12 @@
             "arch"
           ],
           "sourceUrl": "https://neurips.cc/Downloads/2026",
-          "screening": "目录标题规则初筛；未逐篇读摘要",
-          "curated": false,
+          "screening": "原文方法、结果与署名已核读；NeurIPS 官方 Poster 确认",
+          "curated": true,
           "id": "idx-70d53327057b",
           "categories": "后训练与对齐 · 推理与验证 · 架构与生成范式",
-          "curatedId": "",
-          "reading": "仅题目初筛"
+          "curatedId": "dlm-distillation",
+          "reading": "正文重点核读（2026-11-30）"
         },
         {
           "title": "Rethinking Language Model Scaling under Transferable Hypersphere Optimization",
@@ -417331,7 +417556,7 @@
       ],
       "source": {
         "label": "20,606 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "2026-11-27 与前日官方目录比对未见题名增删或新增奖项／编辑部声明；旧匹配与核验日期保留。",
+        "period": "2026-11-30 官方会议题名目录无实质变动，仍为 20,606 条。旧匹配、获奖与声明核验日期保留。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -417404,7 +417629,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-11-27T01:58:38.770398+00:00"
+        "executedAt": "2026-11-30T07:53:03.224666+00:00"
       },
       "methods": [
         {
@@ -418580,7 +418805,7 @@
           "reportUrl": "https://mistral.ai/news/voxtral-3/",
           "reportType": "官方发布说明与模型卡；独立技术报告未核实",
           "releaseUrl": "https://mistral.ai/news/voxtral-3/",
-          "specUrl": "https://docs.mistral.ai/models/voxtral-small-transcribe-3",
+          "specUrl": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
           "price": {
             "input": null,
             "output": null,
@@ -418601,7 +418826,7 @@
             },
             {
               "label": "本型号模型卡与现价（2026-10-21）",
-              "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3"
+              "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0"
             }
           ],
           "parameterLabel": "未披露",
@@ -418634,9 +418859,17 @@
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-small-transcribe-3",
+          "technicalSource": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
-          "sourceLinksCheckedAt": "2026-11-25"
+          "sourceLinksCheckedAt": "2026-11-30",
+          "sourceLinkHistory": [
+            {
+              "previousUrl": "https://docs.mistral.ai/models/voxtral-small-transcribe-3",
+              "currentUrl": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+              "repairedAt": "2026-11-30",
+              "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
+            }
+          ]
         },
         {
           "id": "voxtral3-mini-transcribe",
@@ -418661,7 +418894,7 @@
           "reportUrl": "https://mistral.ai/news/voxtral-3/",
           "reportType": "官方发布说明与模型卡；独立技术报告未核实",
           "releaseUrl": "https://mistral.ai/news/voxtral-3/",
-          "specUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3",
+          "specUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
           "price": {
             "input": null,
             "output": null,
@@ -418682,7 +418915,7 @@
             },
             {
               "label": "本型号模型卡与现价（2026-10-21）",
-              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3"
+              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0"
             }
           ],
           "parameterLabel": "4B",
@@ -418715,9 +418948,17 @@
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3",
+          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
-          "sourceLinksCheckedAt": "2026-11-25"
+          "sourceLinksCheckedAt": "2026-11-30",
+          "sourceLinkHistory": [
+            {
+              "previousUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3",
+              "currentUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+              "repairedAt": "2026-11-30",
+              "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
+            }
+          ]
         },
         {
           "id": "voxtral3-realtime",
@@ -418742,7 +418983,7 @@
           "reportUrl": "https://mistral.ai/news/voxtral-3/",
           "reportType": "官方发布说明与模型卡；独立技术报告未核实",
           "releaseUrl": "https://mistral.ai/news/voxtral-3/",
-          "specUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3",
+          "specUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
           "price": {
             "input": null,
             "output": null,
@@ -418763,7 +419004,7 @@
             },
             {
               "label": "本型号模型卡与现价（2026-10-21）",
-              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3"
+              "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0"
             }
           ],
           "parameterLabel": "未披露",
@@ -418796,9 +419037,17 @@
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3",
+          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
-          "sourceLinksCheckedAt": "2026-11-25"
+          "sourceLinksCheckedAt": "2026-11-30",
+          "sourceLinkHistory": [
+            {
+              "previousUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3",
+              "currentUrl": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+              "repairedAt": "2026-11-30",
+              "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
+            }
+          ]
         },
         {
           "id": "voxtral3-tts",
@@ -428165,6 +428414,10 @@
             {
               "name": "披露与评测限制",
               "detail": "未披露参数、训练配方和独立技术报告，不能归入某个已知基础模型。关联《Decision Models》用于理解评测口径，该论文没有测试此 QwenCloud 服务。"
+            },
+            {
+              "name": "正式服务的地域规格扩展",
+              "detail": "11 月 30 日型号页除新加坡、北京外，还列德国法兰克福、中国香港、日本东京和美国弗吉尼亚，各区输入原价均为 USD 0.042／百万 tokens。地区价格表不等于全地域相同限流；输出 token 单价仍未单列。"
             }
           ],
           "technicalDisclosure": "API 行为与服务规格披露；训练细节未披露",
@@ -428194,14 +428447,31 @@
             {
               "label": "11 月 27 日图像请求协议与限制",
               "url": "https://docs.qwencloud.com/api-reference/decision-model-api"
+            },
+            {
+              "label": "11 月 30 日正式服务地域与价格规格",
+              "url": "https://docs.qwencloud.com/models/decision-model-stable"
             }
           ],
-          "technicalUpdatedAt": "2026-11-27"
+          "technicalUpdatedAt": "2026-11-30",
+          "regionalAvailability": {
+            "checkedAt": "2026-11-30",
+            "regions": [
+              "Singapore",
+              "China North 2 (Beijing)",
+              "Germany (Frankfurt)",
+              "China (Hong Kong)",
+              "Japan (Tokyo)",
+              "US (Virginia)"
+            ],
+            "source": "https://docs.qwencloud.com/models/decision-model-stable",
+            "note": "依据型号页逐区域价目，不推断地域级数据驻留或统一限流。"
+          }
         }
       ],
       "source": {
         "label": "113 个模型／服务版本",
-        "period": "2026-11-27 核实 Voxtral TTS 3 每百万字符计费单位、补充 Qwen 决策服务和 Grok 图像限制／别名；仍为 114 个模型／服务版本。旧价格依据日期保留。",
+        "period": "2026-11-30 补充 Qwen 决策服务地域规格；仍为 114 个模型／服务版本。其他型号逐条保留原技术和价格依据日期。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -429208,9 +429478,10 @@
           "2026-11-25：chat-latest 是会继续更新的 API 别名，400K 及 $5/$30 为当前 API 规格，不是 ChatGPT 订阅条件或固定权重快照。四个 healthcare 配置归入已有模型，不重复计为独立基础模型；专项优惠价与通用模型价分开。",
           "2026-11-26：decision-model 是类型化决策服务，基础权重与训练未知；预览别名不另计。部分厂商页面超时、拒绝访问或返回地区不可用提示，旧数据保留原日期；本次没有重新核实全部旧型号。",
           "2026-11-27：Voxtral TTS 3 前日单位冲突已消歧；Mistral Multimodal Embed 仅见预览规格，首发及权重等证据未齐，保留候选、不计入已整理。未重新核实全部旧型号。",
-          "2026-11-27 平台服务更新：OpenAI 将所有组织新建自助微调任务的截止日从 2027-01-06 提前至 2026-12-15；既有微调模型推理持续到对应基础模型退役。此为平台服务政策，不新增模型记录，也不推断任一旧型号当前均可微调。"
+          "2026-11-27 平台服务更新：OpenAI 将所有组织新建自助微调任务的截止日从 2027-01-06 提前至 2026-12-15；既有微调模型推理持续到对应基础模型退役。此为平台服务政策，不新增模型记录，也不推断任一旧型号当前均可微调。",
+          "2026-11-30：Mistral Multimodal Embed 的法律目录列今日发布日期，但此前预览卡现为 404、模型目录已无该项，权重与独立报告未核实；保留候选，不能凭日期到达就计为发布。"
         ],
-        "executedAt": "2026-11-27T01:58:38.770398+00:00"
+        "executedAt": "2026-11-30T07:53:03.224666+00:00"
       },
       "methods": [
         {
@@ -429808,35 +430079,32 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-11-30",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-11-26",
-    "windowStart": "2026-11-19",
-    "windowEnd": "2026-11-27T01:33:00Z",
+    "previousResearchCheck": "2026-11-27",
+    "windowStart": "2026-11-20",
+    "windowEnd": "2026-11-30T07:40:00Z",
     "papersAdded": 2,
     "papersRevised": [],
     "modelsAdded": 0,
     "modelsRevised": [
-      "voxtral3-tts",
-      "qwen-decision",
-      "grok47"
+      "qwen-decision"
     ],
     "catalogAdded": 0,
-    "coverageNote": "arXiv 日期查询六页取得 2,511 个唯一 ID；整月三分类八页共 9,407 个 ID，两者相比前批均无新 ID。168 个已收录 arXiv ID 未见新版本；消化旧队列补读两篇。会议题名、获奖与声明记录未见变化。",
+    "coverageNote": "补齐 11 月 28–29 日中断：日期 API 六页共 2,819 个 ID，较 27 日新见 748 条元数据；月目录原参数返回旧快照，重新分页核实八页共 10,184 个 ID、新增 777 条；额外 29 条已核实首版历史，均早于窗口。170 个已收录 arXiv ID 无新版本；旧候选补读 2 篇。",
     "limitations": [
-      "新增两篇为待核队列补读，不代表今日新发表；以前未读队列继续保留，不计入已整理。",
-      "部分厂商入口超时、403 或返回地区不可用页面，未恢复项保留旧版本，未统一刷新全部资料和价格日期。",
-      "Mistral Multimodal Embed 首发／权重等证据、Kimi 与 M3.1 首次权重公开日、若干别名和 4 篇旧论文署名仍待核。",
-      "PazaBench 的数据集—语言划分数量在正文与附录不一致，条目中明确保留。",
-      "浏览器交互未验收；使用 Data 源构建、实际组件服务端渲染、筛选与线上完整包核验。"
+      "748 条新元数据和历史未读队列继续保留，不计入已整理论文。",
+      "部分来源仍超时／403／404；最新可访问来源和各字段核验日期分别记录，不把部署视为全部资料重读。",
+      "Mistral Multimodal Embed 的发布状态证据冲突、首次权重公开日期与 4 篇旧论文署名等缺口仍待核。",
+      "浏览器交互未验收；执行 Data 源构建、实际组件服务端渲染、筛选与线上包核验。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-11-30",
     "scope": "curated-papers",
-    "verifiedPapers": 229,
+    "verifiedPapers": 231,
     "pendingPapers": 4,
-    "institutionCount": 262,
+    "institutionCount": 265,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }

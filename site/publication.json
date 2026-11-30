@@ -1,9 +1,9 @@
 {
   "appId": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
-  "dataGeneratedAt": "2026-11-27T01:58:38.770398+00:00",
-  "snapshotSha256": "68af9a314632167d7ff999342a128d8439b7763ec26e26163b02349e35ec418f",
+  "dataGeneratedAt": "2026-11-30T07:53:03.224666+00:00",
+  "snapshotSha256": "d67f6189c1eff9c6fef51c4da5216f40321f541c404bcdda69261a3772f1f07d",
   "counts": {
-    "papers": 233,
+    "papers": 235,
     "directions": 16,
     "coverage": 8,
     "catalog": 20606,
