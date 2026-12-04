@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-11-30T07:53:03.224666+00:00",
+  "generatedAt": "2026-12-04T05:56:57.926469+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -8277,12 +8277,35 @@
           "firstPublicDate": null,
           "dateSource": "https://neurips.cc/virtual/2026/poster/150957",
           "rank": 128,
-          "institutions": [],
-          "institutionLabels": "待核实",
-          "affiliationStatus": "pending",
-          "affiliationsCheckedAt": "2026-10-15",
-          "affiliationSources": [],
-          "affiliationNote": "会议目录已核验，但本次未取得含明确作者单位的原文；未根据作者姓名、邮箱或现任单位推断。"
+          "institutions": [
+            {
+              "id": "tsinghua",
+              "name": "清华大学",
+              "nameEn": "Tsinghua University",
+              "type": "university"
+            },
+            {
+              "id": "sun-yat-sen",
+              "name": "中山大学",
+              "nameEn": "Sun Yat-sen University",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "清华大学 · 中山大学",
+          "affiliationStatus": "verified",
+          "affiliationsCheckedAt": "2026-12-04",
+          "affiliationSources": [
+            {
+              "label": "arXiv v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2611.35707v1"
+            },
+            {
+              "label": "清华大学实验室归属说明",
+              "url": "https://www.sist.tsinghua.edu.cn/xinxixueyuan2024niansanzheye_zhongban.pdf"
+            }
+          ],
+          "affiliationNote": "核对 v1 PDF 首页三组署名；互联网体系结构全国重点实验室按清华官方组织图归并到清华大学。仅补单位，不提升原有摘要阅读深度；arXiv 后续上传日不用于推断此前会议公开日期。",
+          "affiliationsVerifiedAt": "2026-12-04"
         },
         {
           "id": "rlvrheel",
@@ -17074,6 +17097,10 @@
             {
               "label": "关联阅读",
               "url": "https://arxiv.org/abs/1706.03762"
+            },
+            {
+              "label": "v3 新增预算比较",
+              "url": "https://arxiv.org/html/2611.31094v3"
             }
           ],
           "categories": "架构与生成范式 · 推理与验证 · 效率与优化 · 后训练与对齐",
@@ -17094,7 +17121,8 @@
           "technicalPoints": [
             "在内容键之外加入 loop-aware keys，区分共享层在不同轮次的输出，避免残差注意力过早收敛到相似分配。",
             "仅让残差注意力读取最近 W 轮（默认 W=1），约束跨轮捷径，使后续轮更依赖逐步更新，同时限制残差来源数量。",
-            "循环模型的中间一半共享层，测试约 2 倍／4 倍计算配置；论文汇总覆盖九种数学与代码基准，不能把所有模型表的平均值直接跨表比较。"
+            "循环模型的中间一半共享层，测试约 2 倍／4 倍计算配置；论文汇总覆盖九种数学与代码基准，不能把所有模型表的平均值直接跨表比较。",
+            "v3 新增等输出 token 预算与更多骨干的测试时扩展比较；该配置每 token 仍花费约 2 倍 SFT 计算。等 token 与等计算预算是不同对照，不能把更短回答直接解读为同成本收益。"
           ],
           "institutions": [
             {
@@ -17124,7 +17152,10 @@
           "relatedPaperIds": [
             "loopahead",
             "transformer"
-          ]
+          ],
+          "comparedVersion": "v3",
+          "technicalUpdatedAt": "2026-12-04",
+          "revisionReviewDepth": "v1→v3 正文差异比较；重点核读新增 token 效率、附录 B.3/B.4 及局限，未复现；保留原 v1 全文重点核读日期。"
         },
         {
           "id": "empathy-threshold",
@@ -18178,11 +18209,202 @@
             "clinical-privacy-lm",
             "qlora"
           ]
+        },
+        {
+          "id": "stepjepa",
+          "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models",
+          "zh": "用步骤级预测目标学习潜在推理",
+          "titleZh": "用步骤级预测目标学习潜在推理",
+          "short": "StepJEPA",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 236,
+          "tags": [
+            "reason",
+            "arch",
+            "eff",
+            "mechanism",
+            "world"
+          ],
+          "url": "https://arxiv.org/abs/2611.40377",
+          "summary": "将每个有标注的逻辑步骤压缩为少量连续向量，用同一个因果 Transformer 预测下一步表征、决定何时停止并生成答案。JEPA 目标、防坍缩正则和多步自回馈训练改善部分深度外推任务；结果仍集中在 19M–164M 小模型，不能视作大模型通用推理突破。",
+          "why": "把潜在思维链、表征预测和自适应计算连接起来，并通过去掉 JEPA 的匹配对照检查训练目标的作用。",
+          "limit": "需要按步骤分段的训练轨迹，多角色编码和自回馈增加训练成本。主要是小模型和受控任务；深度外推仍会漂移，19M 的部分长迷宫／细胞自动机测试为零。MSE 可能平均掉多个合法下一步；未验证前沿大模型或真实物理世界建模。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-04 核读 v1 所列正文；未核实会议录用。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2611.40377v1"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2201.11903"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2106.09685"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2506.09985"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2611.31094"
+            }
+          ],
+          "categories": "推理与验证 · 架构与生成范式 · 效率与优化 · 能力机理与理论 · 世界模型与规划",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-11-30",
+          "submissionDate": "2026-11-30",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2611.40377",
+          "verifiedAt": "2026-12-04",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "一个共享因果骨干承担步骤编码、潜在预测、步骤解码和答案读出；每步通常压成 2–3 个向量，使用停止梯度目标与 SIGReg 防止表征坍缩。",
+            "训练包含预测轨迹自回馈、步骤重建和停止头；测试可在潜在空间逐步运行，按需解码思路，而非必须输出完整文字思维链。",
+            "124M GPT-2＋LoRA 的 GSM8k：自适应版准确率 44.96%，显式 CoT 为 43.06%，固定预算 PCCoT 为 48.60%；不是所有基线都被超过。",
+            "同一 A100、batch=1、fp32 的 300 例计时：自适应版 66.1 ms，显式 CoT 195.2 ms；并行 Jacobi 为 50.8 ms，但准确率降至 41.62%。输出 token 数不能替代前向计算量。"
+          ],
+          "institutions": [
+            {
+              "id": "mbzuai",
+              "name": "穆罕默德·本·扎耶德人工智能大学",
+              "nameEn": "Mohamed bin Zayed University of Artificial Intelligence / MBZUAI",
+              "type": "university"
+            },
+            {
+              "id": "nict",
+              "name": "日本信息通信研究机构",
+              "nameEn": "National Institute of Information and Communications Technology / NICT",
+              "type": "research"
+            }
+          ],
+          "institutionLabels": "穆罕默德·本·扎耶德人工智能大学 · 日本信息通信研究机构",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "原文 v1 作者署名",
+              "url": "https://arxiv.org/html/2611.40377v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-04",
+          "affiliationsVerifiedAt": "2026-12-04",
+          "affiliationNote": "依据原文署名，不从邮箱或现职推断；列出单位不表示牵头贡献。",
+          "relatedPaperIds": [
+            "cot",
+            "lora",
+            "vjepa2",
+            "loopres"
+          ]
+        },
+        {
+          "id": "millie2",
+          "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+          "zh": "用专家与注意力数据流式载入运行手机大模型",
+          "titleZh": "用专家与注意力数据流式载入运行手机大模型",
+          "short": "Millie 2",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 237,
+          "tags": [
+            "eff",
+            "context",
+            "arch",
+            "agents",
+            "multi"
+          ],
+          "url": "https://arxiv.org/abs/2611.41874",
+          "summary": "在 Qwen3.8-Flash-Next 派生模型上联合研究专家权重和注意力数据的分层存储：提前预测下一层需要的数据，偏向复用已在内存中的部分，并在受限路由下训练量化尺度。论文展示 12 GB 手机运行约 177B 文本参数及百万 token 历史，但大量权重与 KV 仍存于闪存。",
+          "why": "把 MoE、KV 管理、量化和手机实际部署联系起来；适合辨别模型参数规模、常驻内存、外存容量与生成吞吐的区别。",
+          "limit": "主要依赖单一父模型与两款手机，指标为作者实验。最快生成速度不含前缀恢复、问题处理或首次长文档 prefill，部分测试使用风扇。百万上下文 QA 仅 64 题且主要在 GPU 模拟驻留策略；重复缓存到更长长度不证明超长语义能力。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-04 核读 v1 所列正文；未核实会议录用。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2611.41874v1"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2610.42147"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2610.42116"
+            },
+            {
+              "label": "关联阅读",
+              "url": "https://arxiv.org/abs/2610.21594"
+            }
+          ],
+          "categories": "效率与优化 · 长上下文 · 架构与生成范式 · Agent 与工具 · 多模态与语音",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-11-30",
+          "submissionDate": "2026-11-30",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2611.41874",
+          "verifiedAt": "2026-12-04",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "177B 文本参数包括约 51.2B 的二／三元 n-gram 表及 125.7B 其余参数；另有独立 0.45B 视觉编码器。主 Q3 权重占外存约 56.3 GB，不能理解为全部放进 12 GB RAM。",
+            "专家预测提前安排读取并给常驻专家加分；Residency-Biased Attention 用早层状态扫描全历史紧凑索引，读取缺失 KV，目标层再以实际 query 对所选逐 token KV 做注意力。",
+            "Q3 在 iPhone 18 Pro 的所列最快短上下文测试为 14.1 tokens/s，保存的约 990K 前缀问答为 9.9 tokens/s；长期运行吞吐低于短窗口峰值，不代表整篇文档即时处理。",
+            "BABILong 派生 64 题实验中，64K 驻留 KV 策略答对 54/64、原生注意力为 51/64、16K 为 47/64；同一量化模型与原生 prefill，对照是小样本而非普遍超越。"
+          ],
+          "institutions": [
+            {
+              "id": "llms-for-all",
+              "name": "LLMs For All",
+              "nameEn": "LLMs For All",
+              "type": "other"
+            }
+          ],
+          "institutionLabels": "LLMs For All",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "原文 v1 作者署名",
+              "url": "https://arxiv.org/html/2611.41874v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-04",
+          "affiliationsVerifiedAt": "2026-12-04",
+          "affiliationNote": "署名明确为 LLMs For All；组织法律性质未独立确认，type=other，不猜测所属大学或企业。",
+          "relatedPaperIds": [
+            "latent-sparse-attention",
+            "acct-kv",
+            "loopahead"
+          ]
         }
       ],
       "source": {
-        "label": "235 篇精选论文（95 篇 2026 会议、74 篇预印本／报告、66 篇历史）",
-        "period": "2026-11-30 完成中断补查，补读 2 篇旧候选；窗口 11 月 20–30 日。各条原始提交日和旧阅读日期保留。",
+        "label": "237 篇精选论文（95 篇 2026 会议、76 篇预印本／报告、66 篇历史）",
+        "period": "2026-12-04 补查至 05:33 UTC：新增 StepJEPA、Millie 2，比较 LoopRes v3 新增预算实验；旧核读日期保留。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -19700,6 +19922,14 @@
           {
             "label": "Deletion You Can Check: Auditing LLM Unlearning",
             "url": "https://arxiv.org/abs/2611.33525"
+          },
+          {
+            "label": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models",
+            "url": "https://arxiv.org/abs/2611.40377"
+          },
+          {
+            "label": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+            "url": "https://arxiv.org/abs/2611.41874"
           }
         ],
         "filters": [
@@ -19787,7 +20017,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-11-30T07:53:03.224666+00:00"
+        "executedAt": "2026-12-04T05:56:57.926469+00:00"
       },
       "methods": [
         {
@@ -20045,8 +20275,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30",
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -20060,8 +20290,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30",
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -20075,8 +20305,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30"
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04"
         },
         {
           "id": "icml26",
@@ -20089,8 +20319,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30"
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04"
         },
         {
           "id": "neurips26",
@@ -20103,8 +20333,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "9,146 个 Poster 目录条目；已整理 10 篇论文；索引中 1 条已核为活动海报，DTCH 活动未加入",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30",
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -20118,8 +20348,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-11-30",
-          "lastAttemptAt": "2026-11-30"
+          "checkedAt": "2026-12-04",
+          "lastAttemptAt": "2026-12-04"
         },
         {
           "id": "emnlp26",
@@ -20132,12 +20362,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-11-30",
+          "checkedAt": "2026-12-04",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-11-30"
+          "lastAttemptAt": "2026-12-04"
         },
         {
           "id": "uist26",
@@ -20155,7 +20385,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "2026-11-30 七个系统会议目录未见题名增删；ICLR 按论文链接比较，避免排序或页面格式变化误报。NAACL 官方入口同步检查。",
+        "period": "2026-12-04 七个系统会议及 NAACL 入口复查；题名数量未见实质增删，Anthology 作者元数据与 PDF 修订另存待核队列。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -20211,7 +20441,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-11-30T07:53:03.224666+00:00"
+        "executedAt": "2026-12-04T05:56:57.926469+00:00"
       },
       "methods": [
         {
@@ -417556,7 +417786,7 @@
       ],
       "source": {
         "label": "20,606 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "2026-11-30 官方会议题名目录无实质变动，仍为 20,606 条。旧匹配、获奖与声明核验日期保留。",
+        "period": "2026-12-04 官方题名索引仍为 20,606 条；PDF 修订与作者元数据变化不冒充新增论文或重新核读。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -417629,7 +417859,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-11-30T07:53:03.224666+00:00"
+        "executedAt": "2026-12-04T05:56:57.926469+00:00"
       },
       "methods": [
         {
@@ -418248,22 +418478,22 @@
           "multimodal": "多模态理解",
           "openness": "预告开放权重",
           "license": "厂商服务条款；未核实开放权重",
-          "openNote": "Coding Plan／ZCode／Chat 已可用；官方计划完成安全加固后开放权重，Model API 仍待安全评估，不能标为已开放。",
+          "openNote": "Coding Plan／ZCode／Chat 与 Model API 已可用；仍未核实公开权重，保留预告开放状态。",
           "reportUrl": "https://docs.z.ai/guides/llm/glm-5.4.md",
           "reportType": "官方技术／服务说明；未核实独立完整训练报告",
           "releaseUrl": "https://z.ai/blog/glm-5.4",
           "specUrl": "https://docs.z.ai/guides/llm/glm-5.4.md",
           "price": {
-            "input": null,
-            "output": null,
+            "input": 1.4,
+            "output": 4.4,
             "currency": "USD",
-            "basis": "API 待开放；未公布可核单价",
-            "unit": "API 每 token 单价未披露",
-            "asOf": "2026-11-24",
-            "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
-            "note": "Coding Plan 套餐配额不是 API 单价；本次不记录促销或将未知填零。"
+            "basis": "当前官方标准价；不含促销",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-04",
+            "url": "https://docs.z.ai/guides/overview/pricing",
+            "note": "原厂缓存读取 USD 0.26／百万 tokens；第三方 Mistral 为 0.14，供应商口径不同。"
           },
-          "priceLabel": "API 待开放／单价未披露",
+          "priceLabel": "USD 1.40 / 4.40",
           "verifiedAt": "2026-11-24",
           "specificationCheckedAt": "2026-11-24",
           "technicalDisclosure": "官方技术／服务文档核读",
@@ -418288,11 +418518,19 @@
             {
               "label": "11 月 23 日 AutoClaw 接入",
               "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/"
+            },
+            {
+              "label": "原厂 API 已开放（2026-12-04）",
+              "url": "https://docs.z.ai/guides/llm/glm-5.4.md"
+            },
+            {
+              "label": "Mistral 第三方上线与报价",
+              "url": "https://mistral.ai/news/glm-5-4/"
             }
           ],
           "innovation": "把预训练基座的一组共享层循环执行，用分轮门控、混合 KV 缓存和索引复用控制额外开销。",
           "generationChange": "从常规单次前向转向共享 28 层、两次迭代；部分推理由显式输出转入隐状态深度。官方的 2T–3T 是能力比较，非本模型参数量。",
-          "notes": "11 月 23 日产品发布，API 尚未开放；750B 为官方基座尺度。厂商披露可能出现过长思考。30B 消融的约 10% 训练计算增加及 10–14% 输出缩短不能直接外推到 750B 正式模型。",
+          "notes": "保留 11 月 23 日产品首发日；12 月 2 日 Mistral Cloud 开放第三方托管，不另计基础模型。Mistral 页的 750B Active 表述与原厂基座尺度口径不同，不采作激活参数。",
           "technicalTopics": [
             "arch",
             "reason",
@@ -418326,9 +418564,26 @@
             {
               "name": "证据与开放问题",
               "detail": "公开消融主要展示 30B 模型；自适应迭代仍是后续探索。厂商报告长链推理提升，也承认可能陷入冗长思考；未独立验证速度或跨模型能力比较。"
+            },
+            {
+              "name": "原厂 API 已开放",
+              "detail": "当前文档提供 glm-5.4 调用方式、图像输入与 thinking 设置；不再沿用 API 待安全评估的旧提示。Mistral Cloud 的 zai-glm-5-4 为第三方服务，保留原厂身份。"
             }
           ],
-          "technicalSource": "https://docs.z.ai/guides/llm/glm-5.4.md"
+          "technicalSource": "https://docs.z.ai/guides/llm/glm-5.4.md",
+          "technicalUpdatedAt": "2026-12-04",
+          "priceHistory": [
+            {
+              "input": null,
+              "output": null,
+              "currency": "USD",
+              "basis": "API 待开放；未公布可核单价",
+              "unit": "API 每 token 单价未披露",
+              "asOf": "2026-11-24",
+              "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
+              "note": "Coding Plan 套餐配额不是 API 单价；本次不记录促销或将未知填零。"
+            }
+          ]
         },
         {
           "id": "qwen-audio31-live",
@@ -418827,6 +419082,10 @@
             {
               "label": "本型号模型卡与现价（2026-10-21）",
               "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0"
+            },
+            {
+              "label": "12 月 1 日架构与训练详解",
+              "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
             }
           ],
           "parameterLabel": "未披露",
@@ -418851,15 +419110,23 @@
             {
               "name": "能力与架构边界",
               "detail": "模型页另列翻译、语音问答、摘要与函数调用；未公开参数规模或可复现训练配方。不能把 SDK 的完整代理能力都归因于此模型。"
+            },
+            {
+              "name": "离线架构与训练阶段",
+              "detail": "双向音频编码器、MLP 适配器与语言解码器端到端训练；Small 初始化自 Mistral Small 4，Mini 自 Ministral 3B。训练分预训练、YaRN 长上下文、学习率冷却及离线 DPO。"
+            },
+            {
+              "name": "评测与新增披露边界",
+              "detail": "详解列 53 种语言，并强调多语言文本归一化和基于转写的说话人区分指标。WER、时序指标与不同数据集结果不能不加区分地横比；这是既有型号新技术披露，首发日与旧价格不改。"
             }
           ],
-          "technicalDisclosure": "能力／服务披露",
+          "technicalDisclosure": "官方技术详解重点核读（架构、分阶段训练、评测口径与限制）",
           "relatedPaperIds": [
             "attention2014",
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+          "technicalSource": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
           "sourceLinksCheckedAt": "2026-11-30",
           "sourceLinkHistory": [
@@ -418869,7 +419136,8 @@
               "repairedAt": "2026-11-30",
               "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "voxtral3-mini-transcribe",
@@ -418916,6 +419184,10 @@
             {
               "label": "本型号模型卡与现价（2026-10-21）",
               "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0"
+            },
+            {
+              "label": "12 月 1 日架构与训练详解",
+              "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
             }
           ],
           "parameterLabel": "4B",
@@ -418940,15 +419212,23 @@
             {
               "name": "评估边界",
               "detail": "厂商报告 FLEURS 及说话人分离结果；语种、错误率口径和数据集不同，不据此推断任意录音上全面优于其他模型。"
+            },
+            {
+              "name": "离线架构与训练阶段",
+              "detail": "双向音频编码器、MLP 适配器与语言解码器端到端训练；Small 初始化自 Mistral Small 4，Mini 自 Ministral 3B。训练分预训练、YaRN 长上下文、学习率冷却及离线 DPO。"
+            },
+            {
+              "name": "评测与新增披露边界",
+              "detail": "详解列 53 种语言，并强调多语言文本归一化和基于转写的说话人区分指标。WER、时序指标与不同数据集结果不能不加区分地横比；这是既有型号新技术披露，首发日与旧价格不改。"
             }
           ],
-          "technicalDisclosure": "能力／服务披露",
+          "technicalDisclosure": "官方技术详解重点核读（架构、分阶段训练、评测口径与限制）",
           "relatedPaperIds": [
             "attention2014",
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+          "technicalSource": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
           "sourceLinksCheckedAt": "2026-11-30",
           "sourceLinkHistory": [
@@ -418958,7 +419238,8 @@
               "repairedAt": "2026-11-30",
               "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "voxtral3-realtime",
@@ -419005,6 +419286,10 @@
             {
               "label": "本型号模型卡与现价（2026-10-21）",
               "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0"
+            },
+            {
+              "label": "12 月 1 日架构与训练详解",
+              "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
             }
           ],
           "parameterLabel": "未披露",
@@ -419029,15 +419314,23 @@
             {
               "name": "流式组合接口",
               "detail": "转录、说话人分离和上下文偏置在同一会话使用；独立最大上下文和参数量本次未核实。"
+            },
+            {
+              "name": "实时架构与结束检测",
+              "detail": "因果音频编码器配合 Ada-RMS Norm 延迟条件与独立语义 VAD 头，再映射到用户话轮结束检测；不同于离线双向编码。"
+            },
+            {
+              "name": "评测与新增披露边界",
+              "detail": "详解列 53 种语言，并强调多语言文本归一化和基于转写的说话人区分指标。WER、时序指标与不同数据集结果不能不加区分地横比；这是既有型号新技术披露，首发日与旧价格不改。"
             }
           ],
-          "technicalDisclosure": "能力／服务披露",
+          "technicalDisclosure": "官方技术详解重点核读（架构、分阶段训练、评测口径与限制）",
           "relatedPaperIds": [
             "attention2014",
             "transformer",
             "realcli"
           ],
-          "technicalSource": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+          "technicalSource": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
           "technicalNote": "依据官方发布与模型卡；模型结构、权重和许可未核实的部分明确保留未知。关联论文为概念阅读，不代表厂商实际采用。",
           "sourceLinksCheckedAt": "2026-11-30",
           "sourceLinkHistory": [
@@ -419047,7 +419340,8 @@
               "repairedAt": "2026-11-30",
               "reason": "官方导航恢复 -3-0 路径，旧 -3 页面 404；不刷新原技术或价格日期。"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "voxtral3-tts",
@@ -420046,6 +420340,10 @@
             {
               "label": "官方支持型号及接入说明",
               "url": "https://ai.google.dev/gemini-api/docs/computer-use"
+            },
+            {
+              "label": "Argon 后续迁移预告（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/deprecations#gemini-4-models"
             }
           ],
           "parameterLabel": "未公开",
@@ -420070,6 +420368,10 @@
             {
               "name": "专业推理与开放阶段变化",
               "detail": "发布说明展示软件工程、科学和专业文档任务；10 月 13 日开放 API。公开材料以能力、评测和安全说明为主，未披露可复现的架构和训练配方。"
+            },
+            {
+              "name": "Argon 后续迁移预告",
+              "detail": "当前文档预告 12 月 15 日 gemini-4-argon 将路由至 Carbon 并按 Carbon 计费；截至本次仍是未来计划，不写成已经切换。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -420093,7 +420395,8 @@
             "scope": "Gemini Developer API 所有付费档；不是 Vertex AI 配额",
             "source": "https://ai.google.dev/gemini-api/docs/pricing#pricing-for-tools"
           },
-          "serviceRevisionCheckedAt": "2026-11-02"
+          "serviceRevisionCheckedAt": "2026-11-02",
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "gpt61",
@@ -422665,11 +422968,15 @@
             {
               "label": "API 价格来源",
               "url": "https://www.anthropic.com/news/claude-sonnet-4-5"
+            },
+            {
+              "label": "原厂 API 已退役（2026-12-04）",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview"
             }
           ],
           "parameterLabel": "未公开",
           "activeLabel": "未公开",
-          "priceLabel": "USD 3 / 15",
+          "priceLabel": "历史发布价 USD 3 / 15（原厂 API 已退役）",
           "generationChange": "相对早期 Sonnet 4，进一步增强持续编码、电脑操作和复杂 Agent 工作。",
           "technicalTopics": [
             "agents",
@@ -422688,6 +422995,10 @@
             {
               "name": "运行产品配套",
               "detail": "Claude Code 检查点和 Agent SDK 是配套系统功能，不能当成模型内部架构。"
+            },
+            {
+              "name": "原厂 API 已退役",
+              "detail": "Anthropic 11 月 30 日公告 Sonnet 4.5 的原厂 API 请求会报错；Amazon Bedrock bedrock-runtime 的时间表不同。保留历史发布价格，不能解读为当前原厂可购。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -422697,7 +423008,8 @@
             "swereplay"
           ],
           "technicalSource": "https://www.anthropic.com/news/claude-sonnet-4-5",
-          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。"
+          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。",
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "qwen3next",
@@ -423983,7 +424295,7 @@
             "url": "https://ai.google.dev/gemini-api/docs/pricing"
           },
           "verifiedAt": "2026-10-13",
-          "notes": " 11 月 2 日起已弃用，Google AI Studio 不再提供新选择，过渡期 API 仅面向曾活跃使用的用户。官方预告 12 月 1 日起原 ID 将路由到 Gemini 3.8 Flash 并按后者计费；不是本日已切换，也不是新模型发布。",
+          "notes": "当前官方退役文档确认原 gemini-2.5-pro 请求自动路由 Gemini 3.8 Flash 并按后者计费。原模型规格与历史报价保留；不是新模型发布。",
           "sources": [
             {
               "label": "技术报告",
@@ -424004,11 +424316,15 @@
             {
               "label": "弃用与未来路由日期",
               "url": "https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-pro-models"
+            },
+            {
+              "label": "旧 ID 路由已生效（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/deprecations#gemini-2.5-pro-models"
             }
           ],
           "parameterLabel": "未公开",
           "activeLabel": "未公开",
-          "priceLabel": "USD 1.25 / 10（原型号价格）",
+          "priceLabel": "历史原型号 USD 1.25 / 10；当前路由按 3.8 Flash 计费",
           "generationChange": "将显式思考、稀疏 MoE、长上下文与原生多模态更紧密结合。",
           "technicalTopics": [
             "reason",
@@ -424028,6 +424344,10 @@
             {
               "name": "代码数据与任务扩展",
               "detail": "预训练加强仓库和网页代码覆盖，后训练使用多样工程任务；与执行框架共同影响 Agent 表现。"
+            },
+            {
+              "name": "旧 ID 路由已生效",
+              "detail": "当前文档已使用 automatically route 描述原 ID 的替代服务；不再将 12 月 1 日计划当成未来事件。"
             }
           ],
           "technicalDisclosure": "部分方法披露",
@@ -424044,8 +424364,11 @@
             "effective": "2026-12-01",
             "model": "gemini-2.5-pro",
             "target": "gemini-3.8-flash",
-            "source": "https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-pro-models"
-          }
+            "source": "https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-pro-models",
+            "status": "effective_per_current_official_docs",
+            "checkedAt": "2026-12-04"
+          },
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "claude37",
@@ -427679,16 +428002,16 @@
           "releaseUrl": "https://ai.google.dev/gemini-api/docs/changelog",
           "specUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
           "price": {
-            "input": 2,
-            "output": 10,
+            "input": 4,
+            "output": 20,
             "currency": "USD",
-            "basis": "现价",
+            "basis": "当前官方标准价；不含促销",
             "unit": "每百万 tokens；未缓存输入／文本输出",
-            "asOf": "2026-11-23",
-            "url": "https://ai.google.dev/gemini-api/docs/pricing",
-            "note": "Standard；输出含思考 tokens，工具费另计。上市优惠至 2026-11-30，12 月 1 日起 4 / 20；缓存 0.10 后为 0.20。"
+            "asOf": "2026-12-04",
+            "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+            "note": "12 月 1 日起标准现价；隐式缓存 0.20，Batch 输入／输出 2／10。保留旧上市优惠历史。"
           },
-          "priceLabel": "USD 2 / 10",
+          "priceLabel": "USD 4 / 20",
           "verifiedAt": "2026-11-23",
           "specificationCheckedAt": "2026-11-23",
           "notes": "",
@@ -427716,6 +428039,14 @@
             {
               "name": "量子程序形式化发现案例",
               "detail": "《Discovering formally verified quantum programs with AI》v3 明确大规模实验使用 Gemini 4 Carbon，配合 Agent 协作与独立 Lean 检查器搜索量子程序。收益为形式化资源成本改善，不是物理硬件实测；该案例不表示新增模型架构。"
+            },
+            {
+              "name": "上市优惠已结束",
+              "detail": "当前型号卡与总价目均为标准输入 4／输出 20 美元每百万 tokens，12 月 1 日生效；旧 2／10 仍保留在价格历史。"
+            },
+            {
+              "name": "会话中指令更新（公共预览）",
+              "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -427742,9 +428073,29 @@
             {
               "label": "量子程序研究 v3（应用案例）",
               "url": "https://arxiv.org/pdf/2611.09822v3"
+            },
+            {
+              "label": "上市优惠已结束（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+            },
+            {
+              "label": "会话中指令更新（公共预览）（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
           ],
-          "technicalUpdatedAt": "2026-11-26"
+          "technicalUpdatedAt": "2026-12-04",
+          "priceHistory": [
+            {
+              "input": 2,
+              "output": 10,
+              "currency": "USD",
+              "basis": "现价",
+              "unit": "每百万 tokens；未缓存输入／文本输出",
+              "asOf": "2026-11-23",
+              "url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "note": "Standard；输出含思考 tokens，工具费另计。上市优惠至 2026-11-30，12 月 1 日起 4 / 20；缓存 0.10 后为 0.20。"
+            }
+          ]
         },
         {
           "id": "gemini4-hydrogen",
@@ -427806,6 +428157,10 @@
             {
               "name": "推理等级",
               "detail": "支持 low／medium／high／xhigh；默认 high。"
+            },
+            {
+              "name": "会话中指令更新（公共预览）",
+              "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -427827,8 +428182,13 @@
             {
               "label": "价格依据",
               "url": "https://ai.google.dev/gemini-api/docs/pricing"
+            },
+            {
+              "label": "会话中指令更新（公共预览）（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "gemini4-neon",
@@ -427890,6 +428250,10 @@
             {
               "name": "推理等级",
               "detail": "支持 low／medium／high／xhigh；默认 high。"
+            },
+            {
+              "name": "会话中指令更新（公共预览）",
+              "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -427911,8 +428275,13 @@
             {
               "label": "价格依据",
               "url": "https://ai.google.dev/gemini-api/docs/pricing"
+            },
+            {
+              "label": "会话中指令更新（公共预览）（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "gemini-decision1",
@@ -428134,8 +428503,8 @@
               "detail": "1.2 增加原生同步音频和更长片段；首尾帧插值与每轮延长限 3–10 秒，总延长最多 30 秒。"
             },
             {
-              "name": "服务迁移",
-              "detail": "旧 1.1 型号计划于 2026-12-03 路由到 1.2；不将计划写成已经发生。"
+              "name": "旧 1.1 ID 的服务迁移",
+              "detail": "12 月 3 日起官方退役文档将旧 1.1 请求列为路由至 1.2，按 1.2 计费；保留 1.2 原始发布日期和价格核验日。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428156,8 +428525,13 @@
             {
               "label": "价格依据",
               "url": "https://ai.google.dev/gemini-api/docs/pricing"
+            },
+            {
+              "label": "旧 1.1 ID 的服务迁移（2026-12-04）",
+              "url": "https://aistudio.google.com/docs/deprecations"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-04"
         },
         {
           "id": "qwen4-max",
@@ -428224,6 +428598,10 @@
             {
               "name": "11 月 25 日：预览别名转正式路由",
               "detail": "北京时间 10:00 起 qwen4-max-preview 停止独立预览，现有调用自动路由到 qwen4-max，并按正式版计费与抵扣额度；预览折扣结束。这是服务路由变化，不是新基础模型或训练版本。"
+            },
+            {
+              "name": "北京 Batch 服务",
+              "detail": "当前规格新增北京 Batch File／Batch Chat；文件异步价为标准价的 50%，同步 Batch Chat 原价等于实时价，限时折扣不作为长期单价。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428249,10 +428627,14 @@
             {
               "label": "预览路由及计费切换记录",
               "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "北京 Batch 服务（2026-12-04）",
+              "url": "https://docs.qwencloud.com/developer-guides/getting-started/latest-model"
             }
           ],
           "generalAvailabilityDate": "2026-11-16",
-          "technicalUpdatedAt": "2026-11-26",
+          "technicalUpdatedAt": "2026-12-04",
           "apiRoutingChange": {
             "effectiveAt": "2026-11-25T10:00:00+08:00",
             "oldId": "qwen4-max-preview",
@@ -428408,8 +428790,8 @@
               "detail": "支持文本和图像输入、268,288 token 输入窗口。未支持工具调用、联网、流式、缓存、Batch 或微调；类型化决策结果不等于通用 Structured Outputs 功能。"
             },
             {
-              "name": "图像数量与 SDK 限制",
-              "detail": "11 月 27 日 API 文档明确：每个问题最多 4 张图、每次请求最多 16 张，可用公网 URL 或 Base64 Data URL。图像输入需使用 HTTP；DashScope Python SDK 2.0.1 的 client.decision.create 尚无 images 参数。"
+              "name": "图像输入与 SDK 更新",
+              "detail": "当前协议支持互斥的 image／images／assets；assets 用 ID 将图像绑定到问题。Python SDK 2.1.0+ 可经 extra_body 传入，Java SDK 尚需 HTTP。旧 2.0.1 无 images 参数的说明保留为历史；原 4／16 图数量上限未在新页确认，不继续宣称。"
             },
             {
               "name": "披露与评测限制",
@@ -428418,6 +428800,10 @@
             {
               "name": "正式服务的地域规格扩展",
               "detail": "11 月 30 日型号页除新加坡、北京外，还列德国法兰克福、中国香港、日本东京和美国弗吉尼亚，各区输入原价均为 USD 0.042／百万 tokens。地区价格表不等于全地域相同限流；输出 token 单价仍未单列。"
+            },
+            {
+              "name": "预览型号退役预告",
+              "detail": "API 文档标 decision-model-preview 将于 12 月 14 日退役；尚未查到其独立首发事件，仍不重复计为新模型。"
             }
           ],
           "technicalDisclosure": "API 行为与服务规格披露；训练细节未披露",
@@ -428451,9 +428837,13 @@
             {
               "label": "11 月 30 日正式服务地域与价格规格",
               "url": "https://docs.qwencloud.com/models/decision-model-stable"
+            },
+            {
+              "label": "预览型号退役预告（2026-12-04）",
+              "url": "https://docs.qwencloud.com/api-reference/decision-model-api"
             }
           ],
-          "technicalUpdatedAt": "2026-11-30",
+          "technicalUpdatedAt": "2026-12-04",
           "regionalAvailability": {
             "checkedAt": "2026-11-30",
             "regions": [
@@ -428466,12 +428856,508 @@
             ],
             "source": "https://docs.qwencloud.com/models/decision-model-stable",
             "note": "依据型号页逐区域价目，不推断地域级数据驻留或统一限流。"
-          }
+          },
+          "technicalHistory": [
+            {
+              "asOf": "2026-11-27",
+              "point": {
+                "name": "图像数量与 SDK 限制",
+                "detail": "11 月 27 日 API 文档明确：每个问题最多 4 张图、每次请求最多 16 张，可用公网 URL 或 Base64 Data URL。图像输入需使用 HTTP；DashScope Python SDK 2.0.1 的 client.decision.create 尚无 images 参数。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "clipstral",
+          "name": "Mistral Multimodal Embed（Clipstral）",
+          "vendor": "Mistral AI",
+          "releaseDate": "2026-11-30",
+          "year": "2026",
+          "dateBasis": "官方发布／型号更新记录；不以仓库创建时间代替公开日",
+          "datePrecision": "日",
+          "parameters": 1.24,
+          "activeParameters": null,
+          "parameterLabel": "1.24B（409M 视觉＋50M 视频时空＋783M 文本）",
+          "activeLabel": "未披露／不适用",
+          "architecture": "CLIP 式双编码器＋轻量视频时空编码器",
+          "context": "无固定文本截断上限",
+          "contextNote": "架构称无固定文本上下文上限，不等于无限计算或任意长度均已验证；1,024 是输出向量维度，不是上下文长度。",
+          "inputModalities": "文本、图像、视频（分别编码）",
+          "outputModalities": "1,024 维归一化向量",
+          "multimodal": "多模态理解",
+          "openness": "开放权重",
+          "license": "Apache 2.0",
+          "openNote": "官方 Hugging Face 权重、推理代码及许可证可访问；不把早期预览卡或仓库创建日当正式发布日。",
+          "reportUrl": "https://arxiv.org/abs/2611.40240",
+          "reportType": "技术论文重点核读（架构、训练、统一评测与局限）",
+          "releaseUrl": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "specUrl": "https://docs.mistral.ai/models/mistral-multimodal-embed",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "basis": "当前官方标准价；不含促销",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-04",
+            "url": "https://docs.mistral.ai/inference/pricing",
+            "note": "已核当前价目，未列可确认的 Clipstral 单价；本地权重可用不代表托管 API 免费。"
+          },
+          "priceLabel": "托管 API 单价未披露",
+          "verifiedAt": "2026-12-04",
+          "specificationCheckedAt": "2026-12-04",
+          "technicalDisclosure": "技术论文重点核读（架构、训练、统一评测与局限）",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "sources": [
+            {
+              "label": "技术报告／说明",
+              "url": "https://arxiv.org/abs/2611.40240"
+            },
+            {
+              "label": "官方发布记录",
+              "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+            },
+            {
+              "label": "型号规格",
+              "url": "https://docs.mistral.ai/models/mistral-multimodal-embed"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.mistral.ai/inference/pricing"
+            },
+            {
+              "label": "官方权重与模型卡",
+              "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+            },
+            {
+              "label": "权重许可",
+              "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/main/LICENSE"
+            }
+          ],
+          "innovation": "一个紧凑模型将多语言文本、变分辨率图像和短视频映射到共享检索空间。",
+          "generationChange": "从图文双编码扩展到视频时空联合编码，兼顾长文本与原始宽高比；属于嵌入模型，不是聊天生成模型。",
+          "technicalPoints": [
+            {
+              "name": "双塔与共享空间",
+              "detail": "409M ViT 使用 patch merge、二维 RoPE 与 max pooling；783M 因果文本塔取结束 token 表征，投影并归一化到 1,024 维。"
+            },
+            {
+              "name": "轻量视频编码",
+              "detail": "每帧先经同一视觉塔，再由 4 层、50M 参数的时空编码器联合关注所有帧的 patch；训练与主要评测采样 16 帧。"
+            },
+            {
+              "name": "两阶段对比训练",
+              "detail": "先训练图文，再加入视频，使用对称 InfoNCE；架构和训练配方来自论文第 3 节，不将原有 CLIP 目标称为本代发明。"
+            },
+            {
+              "name": "统一评测与限制",
+              "detail": "37 项测试按各数据集选四种分辨率与三种变换中的最佳分数；检索领先的比较限于所测开放模型。191 项细节识别中整图 40.3%、随机 36.0%，裁剪为 67.5%，细节理解仍弱。"
+            },
+            {
+              "name": "模态与时长边界",
+              "detail": "各模态单独编码，不支持任意图文混合查询；视频训练主要为约一分钟内短片，未验证无限长视频。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "rag",
+            "language",
+            "eff",
+            "eval"
+          ],
+          "relatedPaperIds": [
+            "llava",
+            "transformer",
+            "vjepa2"
+          ],
+          "technicalSource": "https://arxiv.org/abs/2611.40240",
+          "notes": "11 月 30 日早间曾因预览页失效而保留候选；本次正式发布页、技术报告和可访问权重交叉核实后转正，保留原冲突历史。",
+          "candidateHistory": [
+            {
+              "date": "2026-11-30",
+              "status": "release_evidence_conflict",
+              "note": "早间模型卡 404、目录缺项；后续正式发布与权重已核实。"
+            }
+          ]
+        },
+        {
+          "id": "minimax-m4",
+          "name": "MiniMax M4",
+          "vendor": "MiniMax",
+          "releaseDate": "2026-12-04",
+          "year": "2026",
+          "dateBasis": "官方发布／型号更新记录；不以仓库创建时间代替公开日",
+          "datePrecision": "日",
+          "parameters": 2740,
+          "activeParameters": 66,
+          "parameterLabel": "2.74T 总参数／66B 激活",
+          "activeLabel": "66B",
+          "architecture": "68 层 MSA2 稀疏注意力与 MoE；MFlashKV 分层 KV 存储",
+          "context": "1M",
+          "contextNote": "官方 API 窗口 1,000,000 tokens；本次未核实独立最大输出限制。",
+          "inputModalities": "文本、视觉输入（原生多模态；具体格式依 API）",
+          "outputModalities": "文本",
+          "multimodal": "多模态理解",
+          "openness": "预告开放权重",
+          "license": "API 服务条款；权重许可证未公布",
+          "openNote": "API、M Plan 与 MiniMax Code 已上线；官方仓库仍写 weights soon，Hugging Face 未见 M4 权重，不能标为已开源。",
+          "reportUrl": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+          "reportType": "PDF 报告重点核读（架构、MOPD、摘要及局限）；未逐项复核全部评测",
+          "releaseUrl": "https://www.minimax.io/blog/m4",
+          "specUrl": "https://platform.minimax.io/docs/guides/text-generation",
+          "price": {
+            "input": 0.8,
+            "output": 3.1,
+            "currency": "USD",
+            "basis": "当前官方标准价；不含促销",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-04",
+            "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+            "note": "缓存命中输入 USD 0.05／百万 tokens；套餐额度不当作 API 单价。"
+          },
+          "priceLabel": "USD 0.80 / 3.10",
+          "verifiedAt": "2026-12-04",
+          "specificationCheckedAt": "2026-12-04",
+          "technicalDisclosure": "PDF 报告重点核读（架构、MOPD、摘要及局限）；未逐项复核全部评测",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "sources": [
+            {
+              "label": "技术报告／说明",
+              "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf"
+            },
+            {
+              "label": "官方发布记录",
+              "url": "https://www.minimax.io/blog/m4"
+            },
+            {
+              "label": "型号规格",
+              "url": "https://platform.minimax.io/docs/guides/text-generation"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
+            },
+            {
+              "label": "官方仓库与实际发布状态",
+              "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+            }
+          ],
+          "innovation": "将稀疏注意力、SSD KV 管理与多领域强化学习专家蒸馏组合，降低大规模训练／推理对 HBM 的依赖。",
+          "generationChange": "MSA2 取代上一代 MSA；多领域专家先分别训练，再由学生轨迹上的多教师蒸馏整合，扩展长期 Agent 任务。",
+          "technicalPoints": [
+            {
+              "name": "MSA2 与提前取数",
+              "detail": "共享 KV 的 MQA、16-token 细粒度块与两层提前索引；所选 128 块维持 2,048-token 注意力预算。MFlashKV 将大量 KV 放到 SSD，热块与索引留在 HBM。"
+            },
+            {
+              "name": "多教师 on-policy 蒸馏",
+              "detail": "28 个领域专家分别训练；学生生成轨迹，匹配领域教师对相同已采样 token 打分，以截断的 log-prob 差配合 CISPO 更新，不要求教师也生成整条轨迹。"
+            },
+            {
+              "name": "分阶段扩展上下文",
+              "detail": "预训练采用 24K，mid-training 先至 192K 再到 1M，并加入 Agent 轨迹；不能把所有训练阶段都称为百万上下文。"
+            },
+            {
+              "name": "披露边界与实践局限",
+              "detail": "异构芯片吞吐为特定部署配置的厂商比较；报告承认实际电脑操作可能慢于人工、专家整合会损失某些领域能力，生成结果与自述也可能不一致。"
+            }
+          ],
+          "technicalTopics": [
+            "arch",
+            "eff",
+            "context",
+            "post",
+            "agents",
+            "multi"
+          ],
+          "relatedPaperIds": [
+            "latent-sparse-attention",
+            "fopd",
+            "millie2",
+            "react"
+          ],
+          "technicalSource": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+          "notes": "发布页日历日为 12 月 4 日；嵌入元数据的精确时刻晚于本次抓取，不采用小时精度。报告称 open-weight 是目标状态，以当前仓库 weights soon 为实际开放依据。"
+        },
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B",
+          "vendor": "阿里巴巴 Qwen",
+          "releaseDate": "2026-12-04",
+          "year": "2026",
+          "dateBasis": "官方发布／型号更新记录；不以仓库创建时间代替公开日",
+          "datePrecision": "日",
+          "parameters": 35,
+          "activeParameters": 3,
+          "parameterLabel": "35B 主干＋20B n-gram 表＋2B MTP（按模型卡分项）",
+          "activeLabel": "3B",
+          "architecture": "40 层混合 Gated DeltaNet／Qwen Sparse Attention＋MoE＋四分支门控残差",
+          "context": "1M 服务／1,048,576 原生",
+          "contextNote": "模型卡原生长度 1,048,576；托管 API 总窗口 1,000,000，Batch 256K。输入与输出不能同时取各自最大值。",
+          "inputModalities": "文本、图像、视频",
+          "outputModalities": "文本",
+          "multimodal": "多模态理解",
+          "openness": "开放权重",
+          "license": "Apache 2.0",
+          "openNote": "官方权重、配置及 LICENSE 已核对；35B 命名不包含模型卡另列的 n-gram 和 MTP 部件。",
+          "reportUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "reportType": "官方模型卡、配置及服务规格核读；未核实独立训练报告",
+          "releaseUrl": "https://docs.qwencloud.com/changelog/models",
+          "specUrl": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+          "price": {
+            "input": 0.06,
+            "output": 0.36,
+            "currency": "USD",
+            "basis": "当前官方标准价；不含促销",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-04",
+            "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+            "note": "北京及 Global 标准价 USD 0.057 / 0.339；缓存命中 0.003。显式写入另计、不同地区费用不能混用。"
+          },
+          "priceLabel": "新加坡 USD 0.06 / 0.36",
+          "verifiedAt": "2026-12-04",
+          "specificationCheckedAt": "2026-12-04",
+          "technicalDisclosure": "官方模型卡、配置及服务规格核读；未核实独立训练报告",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "sources": [
+            {
+              "label": "技术报告／说明",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            },
+            {
+              "label": "官方发布记录",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "型号规格",
+              "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+            },
+            {
+              "label": "权重许可",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE"
+            },
+            {
+              "label": "模型配置",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json"
+            }
+          ],
+          "innovation": "把 Qwen4 的混合注意力、n-gram 表与多分支残差落到可本地部署的较小 MoE 型号。",
+          "generationChange": "延续 Qwen4 家族设计并开放 35B-A3B 权重，强化长程任务与 token 效率；不是所有架构组件首次在此提出。",
+          "technicalPoints": [
+            {
+              "name": "混合注意力与稀疏专家",
+              "detail": "10 组「3 层 Gated DeltaNet＋1 层 Qwen Sparse Attention」，每层 MoE；256 个专家中每 token 激活 8 个路由专家加 1 个共享专家。"
+            },
+            {
+              "name": "注意力索引与参数口径",
+              "detail": "稀疏索引每次选择 512 块／2,048 tokens；主干 35B、激活约 3B，另列 20B n-gram 表和 2B MTP，不能只看型号名称估算全部权重存储。"
+            },
+            {
+              "name": "原生配置与托管边界",
+              "detail": "模型配置原生百万级长度；托管服务支持思考／非思考、工具调用、JSON Object 与缓存，单次请求须满足总窗口。"
+            },
+            {
+              "name": "服务与基准限制",
+              "detail": "Batch File 在新加坡／北京可用，Batch Chat 仅北京；均限 256K。模型卡混合列外部排行榜与内部 Work360，本次未复现，也未把内部成绩当独立评估。"
+            }
+          ],
+          "technicalTopics": [
+            "arch",
+            "eff",
+            "context",
+            "agents",
+            "multi"
+          ],
+          "relatedPaperIds": [
+            "transformer",
+            "millie2",
+            "react"
+          ],
+          "technicalSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "首发按官方 12 月 4 日模型更新记录；仓库创建于前日不等于权重已公开。"
+        },
+        {
+          "id": "gemini4-live",
+          "name": "Gemini 4 Live",
+          "vendor": "Google DeepMind",
+          "releaseDate": "2026-12-02",
+          "year": "2026",
+          "dateBasis": "官方发布／型号更新记录；不以仓库创建时间代替公开日",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "原生实时多模态；内部参数与训练配方未披露",
+          "context": "131,072 输入",
+          "contextNote": "最大输出 65,536；输入／输出限制与实时会话压缩机制应分别理解。",
+          "inputModalities": "文本、图像、音频、视频",
+          "outputModalities": "文本、音频",
+          "multimodal": "多模态理解",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "已核官方稳定 API 型号；无公开权重或独立完整训练报告。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "reportType": "官方型号卡与迁移／能力说明核读",
+          "releaseUrl": "https://aistudio.google.com/docs/changelog",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "price": {
+            "input": 0.75,
+            "output": 4.5,
+            "currency": "USD",
+            "basis": "当前官方标准价；不含促销",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-04",
+            "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+            "note": "均为每百万 tokens：图像／视频输入 1；音频输入 3、输出 12。工具费用另计，不把每分钟估算与 token 单价混为一谈。"
+          },
+          "priceLabel": "文本 USD 0.75 / 4.50；音频 3 / 12",
+          "verifiedAt": "2026-12-04",
+          "specificationCheckedAt": "2026-12-04",
+          "technicalDisclosure": "官方型号卡与迁移／能力说明核读",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "sources": [
+            {
+              "label": "技术报告／说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+            },
+            {
+              "label": "官方发布记录",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "型号规格",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+            }
+          ],
+          "innovation": "同一实时端点统一低延迟对话与后台多步推理，并支持视频主动响应和会话中修改指令／工具。",
+          "generationChange": "合并 Gemini 3.8 Live 与 Extended Thinking 两种使用方式；官方称默认首音频延迟改善，未披露内部架构代际变化。",
+          "technicalPoints": [
+            {
+              "name": "推理档与异步工具",
+              "detail": "默认 MINIMAL；LOW／MEDIUM／HIGH 开启更深后台推理及非阻塞工具，未支持 XHIGH 或 thinking_budget。"
+            },
+            {
+              "name": "声音能力",
+              "detail": "超过 2,000 个预设声音；Tier 3 可使用自定义声音复制。设计声音不支持，不能与复制声音混淆。"
+            },
+            {
+              "name": "会话内上下文更新",
+              "detail": "send_context_update 可更新系统指令或工具而不重新连接；Proactive Video 可在摄像头／屏幕变化时主动说话。"
+            },
+            {
+              "name": "验证限制",
+              "detail": "型号页称默认首音频延迟较 3.8 Live 改善超过 3 倍，属厂商服务指标；没有公开参数、训练消融或本次独立延迟测量。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "eff"
+          ],
+          "relatedPaperIds": [
+            "transformer",
+            "react"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "notes": ""
+        },
+        {
+          "id": "gemini4-live-translate",
+          "name": "Gemini 4 Live Translate",
+          "vendor": "Google DeepMind",
+          "releaseDate": "2026-12-02",
+          "year": "2026",
+          "dateBasis": "官方发布／型号更新记录；不以仓库创建时间代替公开日",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "实时语音翻译；内部架构未披露",
+          "context": "16,384 输入",
+          "contextNote": "最大输出 32,768；不支持 thinking、函数调用与普通结构化输出。",
+          "inputModalities": "语音",
+          "outputModalities": "翻译语音、转写文本",
+          "multimodal": "多模态理解",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "已核稳定 API 型号；未找到公开权重或独立训练报告。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+          "reportType": "官方型号卡与迁移说明核读",
+          "releaseUrl": "https://aistudio.google.com/docs/changelog",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "basis": "当前官方标准价；不含促销",
+            "unit": "音频输入／输出分别计费",
+            "asOf": "2026-12-04",
+            "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+            "note": "每百万音频输入／输出 tokens 为 3.50／21；25 tokens/s 换算。文字输出单价未独立列出，不填零。"
+          },
+          "priceLabel": "音频 USD 3.50 / 21.00",
+          "verifiedAt": "2026-12-04",
+          "specificationCheckedAt": "2026-12-04",
+          "technicalDisclosure": "官方型号卡与迁移说明核读",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "sources": [
+            {
+              "label": "技术报告／说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
+            },
+            {
+              "label": "官方发布记录",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "型号规格",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
+            }
+          ],
+          "innovation": "改进跨语言实时语音翻译的首段等待、说话人风格保持与扬声器回声处理。",
+          "generationChange": "替换 Gemini 3.5 Live Translate Preview 的型号字符串；计费单价未变，主要是服务能力与延迟改进。",
+          "technicalPoints": [
+            {
+              "name": "语言与延迟",
+              "detail": "官方列 70+ 语言、4,900+ 语言对，起始等待小于两秒、约为前代一半；缺少本次独立跨语言测试。"
+            },
+            {
+              "name": "风格与预设声音",
+              "detail": "默认即时复制说话人的音色、节奏与音高，也可选 2,000+ 预设音色；不支持通过 Voices API 创建的声音。"
+            },
+            {
+              "name": "任务边界",
+              "detail": "专用于语音到语音翻译，可输出转写；无函数调用、思考或检索接地，不能将其当作通用 Agent 模型。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "language",
+            "eff"
+          ],
+          "relatedPaperIds": [
+            "transformer"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+          "notes": ""
         }
       ],
       "source": {
         "label": "113 个模型／服务版本",
-        "period": "2026-11-30 补充 Qwen 决策服务地域规格；仍为 114 个模型／服务版本。其他型号逐条保留原技术和价格依据日期。",
+        "period": "2026-12-04：新增 5 个型号／服务版本，共 119 个；补充 GLM-5.4 API、当前报价与迁移状态，各条历史证据日期分别保留。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -429479,9 +430365,10 @@
           "2026-11-26：decision-model 是类型化决策服务，基础权重与训练未知；预览别名不另计。部分厂商页面超时、拒绝访问或返回地区不可用提示，旧数据保留原日期；本次没有重新核实全部旧型号。",
           "2026-11-27：Voxtral TTS 3 前日单位冲突已消歧；Mistral Multimodal Embed 仅见预览规格，首发及权重等证据未齐，保留候选、不计入已整理。未重新核实全部旧型号。",
           "2026-11-27 平台服务更新：OpenAI 将所有组织新建自助微调任务的截止日从 2027-01-06 提前至 2026-12-15；既有微调模型推理持续到对应基础模型退役。此为平台服务政策，不新增模型记录，也不推断任一旧型号当前均可微调。",
-          "2026-11-30：Mistral Multimodal Embed 的法律目录列今日发布日期，但此前预览卡现为 404、模型目录已无该项，权重与独立报告未核实；保留候选，不能凭日期到达就计为发布。"
+          "2026-11-30：Mistral Multimodal Embed 的法律目录列今日发布日期，但此前预览卡现为 404、模型目录已无该项，权重与独立报告未核实；保留候选，不能凭日期到达就计为发布。",
+          "2026-12-04：Clipstral 的早期发布证据冲突已由正式发布、报告和开放权重解决。MiniMax M4 与 GLM-5.4 的 API 可用不等于权重已公开；Qwen4-35B-A3B 参数须包含模型卡另列部件。"
         ],
-        "executedAt": "2026-11-30T07:53:03.224666+00:00"
+        "executedAt": "2026-12-04T05:56:57.926469+00:00"
       },
       "methods": [
         {
@@ -430079,32 +430966,46 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-04",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-11-27",
-    "windowStart": "2026-11-20",
-    "windowEnd": "2026-11-30T07:40:00Z",
+    "previousResearchCheck": "2026-11-30",
+    "windowStart": "2026-11-23",
+    "windowEnd": "2026-12-04T05:33:00Z",
     "papersAdded": 2,
-    "papersRevised": [],
-    "modelsAdded": 0,
+    "papersRevised": [
+      "loopres"
+    ],
+    "modelsAdded": 5,
     "modelsRevised": [
-      "qwen-decision"
+      "glm54",
+      "gemini4-carbon",
+      "gemini4-neon",
+      "gemini4-hydrogen",
+      "gemini25",
+      "gemini-omni12",
+      "gemini4",
+      "claude45",
+      "qwen-decision",
+      "qwen4-max",
+      "voxtral3-small-transcribe",
+      "voxtral3-mini-transcribe",
+      "voxtral3-realtime"
     ],
     "catalogAdded": 0,
-    "coverageNote": "补齐 11 月 28–29 日中断：日期 API 六页共 2,819 个 ID，较 27 日新见 748 条元数据；月目录原参数返回旧快照，重新分页核实八页共 10,184 个 ID、新增 777 条；额外 29 条已核实首版历史，均早于窗口。170 个已收录 arXiv ID 无新版本；旧候选补读 2 篇。",
+    "coverageNote": "从 12 月 1 日中断继续：日期 API 10 页 4,639 个 ID；11/12 月目录 12,850 个 ID，较上批新见 2,667，其中 61 条提交早于窗口。172 个已有 arXiv ID 中 3 项新修订，LoopRes v3 重点比较，其余保留待核。",
     "limitations": [
-      "748 条新元数据和历史未读队列继续保留，不计入已整理论文。",
-      "部分来源仍超时／403／404；最新可访问来源和各字段核验日期分别记录，不把部署视为全部资料重读。",
-      "Mistral Multimodal Embed 的发布状态证据冲突、首次权重公开日期与 4 篇旧论文署名等缺口仍待核。",
-      "浏览器交互未验收；执行 Data 源构建、实际组件服务端渲染、筛选与线上包核验。"
+      "新见元数据与历史未读队列保留，不计入已整理论文；会议 PDF 修订另存候选。",
+      "部分来源限流、403或页面不完整；不把失败源和旧数据标成当日已核。",
+      "MiniMax M4／GLM-5.4 权重仍未核实开放，首次开放日期及 3 篇旧论文署名等继续待核。",
+      "浏览器交互未测试；执行实际组件 SSR、筛选／时间线、Data 源构建及线上完整包校验。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-04",
     "scope": "curated-papers",
-    "verifiedPapers": 231,
-    "pendingPapers": 4,
-    "institutionCount": 265,
+    "verifiedPapers": 234,
+    "pendingPapers": 3,
+    "institutionCount": 268,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }
