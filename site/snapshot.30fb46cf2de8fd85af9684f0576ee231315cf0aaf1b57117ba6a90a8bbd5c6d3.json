@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-08T01:56:36.697579+00:00",
+  "generatedAt": "2026-12-08T02:16:42.004771+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -18491,11 +18491,272 @@
             "acct-kv",
             "loopahead"
           ]
+        },
+        {
+          "id": "doubtmem",
+          "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+          "zh": "在记忆写入环节直接训练忠实性",
+          "titleZh": "在记忆写入环节直接训练忠实性",
+          "short": "DoubtMem",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 238,
+          "tags": [
+            "memory",
+            "agents",
+            "post",
+            "eval"
+          ],
+          "url": "https://arxiv.org/abs/2612.06943",
+          "summary": "将写入、更新、拒绝三类记忆操作分别评分，先核对候选记忆的来源、冲突和事实依据，再把组内相对优势分配给对应操作 token。训练不使用最终问答奖励，目标是在错误进入长期记忆库之前阻断污染。",
+          "why": "把长期记忆可靠性与 RL 的信用分配联系起来；有独立操作消融，适合和只用最终 QA 奖励的方法比较。A 为编辑性阅读建议，不是会议等级或获奖。",
+          "limit": "主要证据来自 HaluMem-Medium 和单一 4B 策略；奖励及评测依赖大模型裁判与标注，尚无广泛真实用户长期验证。QA 幻觉率并非所有基线中最低，近乎不存记忆也可能降低该指标，需同时看召回与遗漏。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-08 核读 v1 正文相关章节及 PDF 首页署名；排版模板或版权脚注不作为会议录用证据。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.06943v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.06943v1"
+            }
+          ],
+          "categories": "长期记忆 · Agent 与工具 · 后训练与对齐 · 评测与可靠性",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-04",
+          "submissionDate": "2026-12-04",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.06943",
+          "verifiedAt": "2026-12-08",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "Qwen3-4B-Instruct-2507 经 LoRA 冷启动，每会话采样 8 条轨迹；Qwen3-32B 产生忠实性反馈，GPT-4o-mini 判问答，不能视为无模型裁判偏差。",
+            "写入、更新、拒绝分别计算精确率／召回率及 F1，再单独归一化优势；不将三种操作先合为单一奖励。",
+            "HaluMem-Medium 中 QA 正确率 68.00%、幻觉率 11.83%；对应单一全局奖励版本为 62.37%／17.97%，是作者设置下的对照。",
+            "训练按会话顺序使用自己已提交的记忆，只有规范选定轨迹进入下一状态；QA 仅评估，不直接作为训练奖励。"
+          ],
+          "institutions": [
+            {
+              "id": "wuhan",
+              "name": "武汉大学",
+              "nameEn": "Wuhan University",
+              "type": "university"
+            },
+            {
+              "id": "meituan",
+              "name": "美团",
+              "nameEn": "Meituan",
+              "type": "company"
+            }
+          ],
+          "institutionLabels": "武汉大学 · 美团",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.06943v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-08",
+          "affiliationsVerifiedAt": "2026-12-08",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "agemem",
+            "memrl",
+            "amemguard"
+          ]
+        },
+        {
+          "id": "critical-batch-grpo",
+          "title": "Critical Batch Size for LLM Policy Optimization",
+          "zh": "GRPO 扩批时应区分题目数与每题采样数",
+          "titleZh": "GRPO 扩批时应区分题目数与每题采样数",
+          "short": "GRPO 临界批量",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 239,
+          "tags": [
+            "post",
+            "eff",
+            "mechanism",
+            "reason"
+          ],
+          "url": "https://arxiv.org/abs/2612.07110",
+          "summary": "将策略梯度噪声拆为题目之间和同题采样内部两项，解释增加题目数为何比只增加每题回答数更能扩大有效并行范围。通过单模型数学训练扫描批量和学习率，并区分达到目标所需步数与固定硬件上的实际时间。",
+          "why": "为后训练算力分配给出可检验的噪声分析及系统测量；阅读时重点区分理论局部假设与经验训练曲线。A 为编辑性建议。",
+          "limit": "实证集中在 Qwen2.5-Math-1.5B-Instruct、DAPO 训练和 AIME 评估。局部曲率模型分析单次 SGD 更新，实验使用 AdamW；不能直接外推所有 GRPO 实现、模型规模或任务，也不能将步数缩短当作同倍墙钟提速。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-08 核读 v1 正文相关章节及 PDF 首页署名；排版模板或版权脚注不作为会议录用证据。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.07110v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.07110v1"
+            }
+          ],
+          "categories": "后训练与对齐 · 效率与优化 · 能力机理与理论 · 推理与验证",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-04",
+          "submissionDate": "2026-12-04",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.07110",
+          "verifiedAt": "2026-12-08",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "固定优势下，梯度协方差包含题间项除以题目数 B，以及题内项除以 B×K；增大 B 同时降低两项，增大每题采样 K 只降低后一项。",
+            "以 AIME-1983–2024 mean@1 达 50% 为目标，在每步同为 16,384 条序列时，(B,K)=(1024,16) 用 21 步，对比 (128,128) 的 62 步。",
+            "题目扩批时，所测较优学习率大致按根号 B 增长至临界区；只扩每题采样时近乎不变，未建立普适学习率定律。",
+            "固定四 GPU 的时间非单调：K=16 时 B=128 至 1024 约 2.5–2.8 小时，继续扩批可能更慢；生成饱和和样本效率共同决定收益。"
+          ],
+          "institutions": [
+            {
+              "id": "harvard",
+              "name": "哈佛大学",
+              "nameEn": "Harvard University",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "哈佛大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.07110v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-08",
+          "affiliationsVerifiedAt": "2026-12-08",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "deepseekmath",
+            "r1",
+            "rlvrheel"
+          ]
+        },
+        {
+          "id": "audio-text-first",
+          "title": "Rethinking Text-First Pretraining for Audio Language Models",
+          "zh": "语音模型是否应该先学文本",
+          "titleZh": "语音模型是否应该先学文本",
+          "short": "Text-first vs Joint",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 240,
+          "tags": [
+            "multi",
+            "data",
+            "eff",
+            "mechanism"
+          ],
+          "url": "https://arxiv.org/abs/2612.06721",
+          "summary": "在把文本基座训练也计入总预算的条件下，对比先文本后语音的继续预训练与从头联合训练，匹配累计文本／音频配比。多数设置中联合训练取得更好的文本—音频折中，但两模态仍可能互相干扰，不能归结为普遍正迁移。",
+          "why": "将训练顺序、数据预算和多模态干扰放在同一对照框架；有模型规模、学习率过渡、MoE 和语音生成扩展。A 为编辑性建议。",
+          "limit": "主体为 0.5B／1.5B 架构及英语数据、离散语音 token；不直接代表前沿多语言模型。主实验三个随机种子，MoE／生成扩展仅一个。TTS 用转写 WER，不测自然度或音色；若已有合适文本权重，继续预训练仍可能更实用。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-08 核读 v1 正文相关章节及 PDF 首页署名；排版模板或版权脚注不作为会议录用证据。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.06721v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.06721v1"
+            }
+          ],
+          "categories": "多模态与语音 · 预训练与数据 · 效率与优化 · 能力机理与理论",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-04",
+          "submissionDate": "2026-12-04",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.06721",
+          "verifiedAt": "2026-12-08",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "Qwen2.5 架构配文本 tokenizer 和 CosyVoice 3 的离散语音 token；固定 decoder-only 架构、公共数据及累计配比，对比 60B／100B／200B 等 token 预算。",
+            "提前引入音频、保留优化器状态或调整阶段学习率可以缩小差距；结论不能简单写成文本回放浪费预算。",
+            "MoE 扩展为约 5.62B 总量／0.66B 激活，联合训练优势仍在但变小；作者未直接验证专家按模态分工的机制。",
+            "等预算且同样 LibriSQA 微调后，联合训练在七项评估中五项最好、一项并列；已有高质量外部文本基座的实用情形不在主因果对照之内。"
+          ],
+          "institutions": [
+            {
+              "id": "naver-cloud",
+              "name": "NAVER Cloud",
+              "nameEn": "NAVER Cloud",
+              "type": "company"
+            },
+            {
+              "id": "kaist",
+              "name": "韩国科学技术院",
+              "nameEn": "KAIST",
+              "type": "university"
+            },
+            {
+              "id": "richmond",
+              "name": "里士满大学",
+              "nameEn": "University of Richmond",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "NAVER Cloud · 韩国科学技术院 · 里士满大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.06721v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-08",
+          "affiliationsVerifiedAt": "2026-12-08",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "chinchilla",
+            "dsmoe",
+            "basque-speech-lm"
+          ]
         }
       ],
       "source": {
-        "label": "237 篇精选论文（95 篇 2026 会议、76 篇预印本／报告、66 篇历史）",
-        "period": "12 月 5 日批次于 12 月 6 日完成：Verifier Error 补读 v3 正文；LoopAhead v2 文本比对；6 篇补 SAC Highlight 标签。237 篇总量不变，未提升其他条目阅读深度。",
+        "label": "240 篇精选论文（95 篇 2026 会议、79 篇预印本／报告、66 篇历史）",
+        "period": "12 月 8 日补入 DoubtMem、GRPO 临界批量、Text-first vs Joint 三篇正文重点核读预印本；仅这三篇新增技术与署名核验日。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -20021,6 +20282,18 @@
           {
             "label": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
             "url": "https://arxiv.org/abs/2611.41874"
+          },
+          {
+            "label": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+            "url": "https://arxiv.org/abs/2612.06943"
+          },
+          {
+            "label": "Critical Batch Size for LLM Policy Optimization",
+            "url": "https://arxiv.org/abs/2612.07110"
+          },
+          {
+            "label": "Rethinking Text-First Pretraining for Audio Language Models",
+            "url": "https://arxiv.org/abs/2612.06721"
           }
         ],
         "filters": [
@@ -20108,7 +20381,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-08T01:53:16.366828+00:00"
+        "executedAt": "2026-12-08T02:16:42.004771+00:00"
       },
       "methods": [
         {
@@ -20366,8 +20639,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06",
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -20381,8 +20654,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06",
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -20396,8 +20669,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06"
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08"
         },
         {
           "id": "icml26",
@@ -20410,8 +20683,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06"
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08"
         },
         {
           "id": "neurips26",
@@ -20424,8 +20697,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "9,146 个 Poster 目录条目；已整理 10 篇论文；索引中 1 条已核为活动海报，DTCH 活动未加入",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06",
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -20439,8 +20712,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-06",
-          "lastAttemptAt": "2026-12-06"
+          "checkedAt": "2026-12-08",
+          "lastAttemptAt": "2026-12-08"
         },
         {
           "id": "emnlp26",
@@ -20453,12 +20726,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-06",
+          "checkedAt": "2026-12-08",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-06"
+          "lastAttemptAt": "2026-12-08"
         },
         {
           "id": "uist26",
@@ -20476,7 +20749,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 5 日目录检查、12 月 6 日补完失败入口；无论文题名新增。ACL Anthology 新增 SAC Highlight 元数据不作新论文或重新核读。",
+        "period": "12 月 8 日复查官方目录；未见论文题名新增，Anthology 变动为视频链接及少量作者标识／姓名，未据此刷新技术阅读日期。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -20532,7 +20805,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-08T01:53:16.366828+00:00"
+        "executedAt": "2026-12-08T02:16:42.004771+00:00"
       },
       "methods": [
         {
@@ -418491,7 +418764,7 @@
       ],
       "source": {
         "label": "20,606 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "12 月 5 日批次仍为 20,606 条题目；67 条补官方 SAC Highlight 标签。未核读的目录条目保留题目级标记。",
+        "period": "12 月 8 日复查，保留 20,606 条题目索引及既有奖项；目录元数据核对不计为正文阅读。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -418564,7 +418837,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-08T01:53:16.366828+00:00"
+        "executedAt": "2026-12-08T02:16:42.004771+00:00"
       },
       "methods": [
         {
@@ -420818,6 +421091,10 @@
             {
               "name": "内置 DSpark 草稿头",
               "detail": "官方权重包含可选的推测解码头，服务示例每次提议 3 个 token；不保证所有硬件或批量下均加速，也不将其与同名论文自动认定为同一实现。"
+            },
+            {
+              "name": "推理预算接口取值",
+              "detail": "官方更新记录补列 10 月 29 日起 reasoning_effort 只接受 low、medium、high；评测框架的 max 配置名不能当成同名 API 参数支持。此次补录不改变模型首发或权重开放日。"
             }
           ],
           "relatedPaperIds": [
@@ -420861,6 +421138,10 @@
             {
               "label": "11 月 2 日核对当前价格",
               "url": "https://docs.mistral.ai/models/mistral-large-4-0"
+            },
+            {
+              "label": "官方接口更新记录",
+              "url": "https://docs.mistral.ai/resources/changelogs"
             }
           ],
           "priceHistory": [
@@ -420888,7 +421169,9 @@
           ],
           "parameterDisclosureCheckedAt": "2026-10-28",
           "openStatusCheckedAt": "2026-11-02",
-          "weightsReleaseDate": "2026-10-29"
+          "weightsReleaseDate": "2026-10-29",
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "year": "2026",
@@ -421723,6 +422006,10 @@
             {
               "label": "Grok 4.7 型号与别名",
               "url": "https://docs.x.ai/developers/models/grok-4.7"
+            },
+            {
+              "label": "Grok 型号与加密内容说明",
+              "url": "https://docs.x.ai/developers/models"
             }
           ],
           "parameterLabel": "未公开",
@@ -421750,6 +422037,10 @@
             {
               "name": "图像接口约束与滚动别名",
               "detail": "当前图像输入上限为每张 25 MiB，支持 JPEG、PNG、WebP、ICO；宽高至少 8 像素且面积至少 512 像素。图像 URL 需为可公开读取的 HTTPS，并在 5 秒内下载完成。Grok 4.7 模型页列出 grok-4.7-latest 别名；这些是接口规格，不表示新权重版本。"
+            },
+            {
+              "name": "加密推理内容接口",
+              "detail": "Responses API 文档区分推理／非推理模型：推理模型默认返回 reasoning.encrypted_content，仍建议显式 include；非推理模型不返回该字段。此为接口说明，不意味着公开明文内部推理或新模型权重。"
             }
           ],
           "technicalDisclosure": "部分方法披露",
@@ -421760,7 +422051,8 @@
           ],
           "technicalSource": "https://x.ai/news/grok-4-7",
           "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。",
-          "technicalUpdatedAt": "2026-11-27"
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "dsv41",
@@ -428302,6 +428594,10 @@
             {
               "name": "披露范围",
               "detail": "官方给出服务能力与接入要求，未披露安全专用训练配方或模型参数。"
+            },
+            {
+              "name": "ZDR／MAM 的 PSP 前置条件",
+              "detail": "官方指南要求使用 Zero Data Retention 或 Modified Abuse Monitoring 的项目先启用 Private Safety Processing；标准保留项目不需要。选中记录加密写入客户云存储、TTL 30 天，受证明的运行环境自动审查；不能将 ZDR 简写成任何位置都不保存内容。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428323,8 +428619,14 @@
             {
               "label": "价格依据",
               "url": "https://developers.openai.com/api/docs/models/gpt-6-cyber.md"
+            },
+            {
+              "label": "Private Safety Processing 原文",
+              "url": "https://developers.openai.com/api/docs/guides/private-safety-processing"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "gpt-image26-sunburst",
@@ -428760,6 +429062,10 @@
             {
               "name": "Office／OpenDocument 文件处理",
               "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
+            },
+            {
+              "name": "回合间指令更新的边界",
+              "detail": "system_input 不能与 function_result 同次请求，即使另加合成 user_input 也不行；须先完成工具循环并得到 model_output。无状态模式需 store=false，并原样保留历史步骤／思考签名及正确的原始 tools 列表；这属于 API 协议修订。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428810,9 +429116,13 @@
             {
               "label": "ZDR 与持久缓存",
               "url": "https://aistudio.google.com/docs/zdr"
+            },
+            {
+              "label": "会话中途配置更新",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
           ],
-          "technicalUpdatedAt": "2026-12-06",
+          "technicalUpdatedAt": "2026-12-08",
           "priceHistory": [
             {
               "input": 2,
@@ -428825,7 +429135,7 @@
               "note": "Standard；输出含思考 tokens，工具费另计。上市优惠至 2026-11-30，12 月 1 日起 4 / 20；缓存 0.10 后为 0.20。"
             }
           ],
-          "serviceSpecificationObservedAt": "2026-12-05"
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "gemini4-hydrogen",
@@ -428899,6 +429209,10 @@
             {
               "name": "Office／OpenDocument 文件处理",
               "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
+            },
+            {
+              "name": "回合间指令更新的边界",
+              "detail": "system_input 不能与 function_result 同次请求，即使另加合成 user_input 也不行；须先完成工具循环并得到 model_output。无状态模式需 store=false，并原样保留历史步骤／思考签名及正确的原始 tools 列表；这属于 API 协议修订。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428940,10 +429254,14 @@
             {
               "label": "ZDR 与持久缓存",
               "url": "https://aistudio.google.com/docs/zdr"
+            },
+            {
+              "label": "会话中途配置更新",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
           ],
-          "technicalUpdatedAt": "2026-12-06",
-          "serviceSpecificationObservedAt": "2026-12-05"
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "gemini4-neon",
@@ -429017,6 +429335,10 @@
             {
               "name": "Office／OpenDocument 文件处理",
               "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
+            },
+            {
+              "name": "回合间指令更新的边界",
+              "detail": "system_input 不能与 function_result 同次请求，即使另加合成 user_input 也不行；须先完成工具循环并得到 model_output。无状态模式需 store=false，并原样保留历史步骤／思考签名及正确的原始 tools 列表；这属于 API 协议修订。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -429058,10 +429380,14 @@
             {
               "label": "ZDR 与持久缓存",
               "url": "https://aistudio.google.com/docs/zdr"
+            },
+            {
+              "label": "会话中途配置更新",
+              "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
             }
           ],
-          "technicalUpdatedAt": "2026-12-06",
-          "serviceSpecificationObservedAt": "2026-12-05"
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "gemini-decision1",
@@ -429382,6 +429708,10 @@
             {
               "name": "北京 Batch 服务",
               "detail": "当前规格新增北京 Batch File／Batch Chat；文件异步价为标准价的 50%，同步 Batch Chat 原价等于实时价，限时折扣不作为长期单价。"
+            },
+            {
+              "name": "12 月 7 日新加坡 Global",
+              "detail": "官方更新记录新增新加坡 Global 部署范围；这是服务区域更新，不修改原始模型发布日期或既有价格依据日。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -429411,17 +429741,22 @@
             {
               "label": "北京 Batch 服务（2026-12-04）",
               "url": "https://docs.qwencloud.com/developer-guides/getting-started/latest-model"
+            },
+            {
+              "label": "区域更新记录",
+              "url": "https://docs.qwencloud.com/changelog/models"
             }
           ],
           "generalAvailabilityDate": "2026-11-16",
-          "technicalUpdatedAt": "2026-12-04",
+          "technicalUpdatedAt": "2026-12-08",
           "apiRoutingChange": {
             "effectiveAt": "2026-11-25T10:00:00+08:00",
             "oldId": "qwen4-max-preview",
             "targetId": "qwen4-max",
             "source": "https://docs.qwencloud.com/changelog/models",
             "checkedAt": "2026-11-26"
-          }
+          },
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "minimax-h3-image",
@@ -429798,7 +430133,7 @@
           "verifiedAt": "2026-12-04",
           "specificationCheckedAt": "2026-12-04",
           "technicalDisclosure": "PDF 报告重点核读（架构、MOPD、摘要及局限）；未逐项复核全部评测",
-          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。",
+          "technicalNote": "核读下列官方原文及相关方法／限制；未调用 API 或复现。关联论文用于概念阅读，不推定实际采用。 12 月 8 日补读 MSA2 首页、3.1–3.2 节与 4.2.4 性能段，结合官方仓库说明；未通读全部 52 页。",
           "sources": [
             {
               "label": "技术报告／说明",
@@ -429819,6 +430154,14 @@
             {
               "label": "官方仓库与实际发布状态",
               "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+            },
+            {
+              "label": "MSA2 专项报告",
+              "url": "https://github.com/MiniMax-AI/MSA/blob/main/docs/MiniMax_Sparse_Attention_v2.pdf"
+            },
+            {
+              "label": "代码维护范围说明",
+              "url": "https://github.com/MiniMax-AI/MSA"
             }
           ],
           "innovation": "将稀疏注意力、SSD KV 管理与多领域强化学习专家蒸馏组合，降低大规模训练／推理对 HBM 的依赖。",
@@ -429839,6 +430182,14 @@
             {
               "name": "披露边界与实践局限",
               "detail": "异构芯片吞吐为特定部署配置的厂商比较；报告承认实际电脑操作可能慢于人工、专家整合会损失某些领域能力，生成结果与自述也可能不一致。"
+            },
+            {
+              "name": "MSA2 专项报告补充",
+              "detail": "专项报告以共享 KV 的宽头 MQA 提高算术强度，索引器用跨头／块内最大 logit 排序，并在训练时约束跨头归一化尺度；两层提前索引用于重叠选择与 KV 读取。"
+            },
+            {
+              "name": "吞吐与开放范围",
+              "detail": "报告 Figure 13 对比各自模型头配置下的稀疏注意力 TFLOP/s，不等于整模型端到端速度倍数。MSA 仓库注明 NVIDIA nv_dev 由社区独立维护；不能称为 MiniMax 官方内核发布，更不能据此认定 M4 权重已开放。"
             }
           ],
           "technicalTopics": [
@@ -429856,7 +430207,9 @@
             "react"
           ],
           "technicalSource": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
-          "notes": "发布页日历日为 12 月 4 日；嵌入元数据的精确时刻晚于本次抓取，不采用小时精度。报告称 open-weight 是目标状态，以当前仓库 weights soon 为实际开放依据。"
+          "notes": "发布页日历日为 12 月 4 日；嵌入元数据的精确时刻晚于本次抓取，不采用小时精度。报告称 open-weight 是目标状态，以当前仓库 weights soon 为实际开放依据。",
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08"
         },
         {
           "id": "qwen4-35b-a3b",
@@ -429926,6 +430279,10 @@
             {
               "label": "当前服务区域与 Batch 规格",
               "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b"
+            },
+            {
+              "label": "当前权重卡的 MTP 更新说明",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
             }
           ],
           "innovation": "把 Qwen4 的混合注意力、n-gram 表与多分支残差落到可本地部署的较小 MoE 型号。",
@@ -429950,6 +430307,10 @@
             {
               "name": "新增美国弗吉尼亚区域",
               "detail": "现行价目／限流表列新加坡、北京、法兰克福、香港、东京、弗吉尼亚；不同地区原价、缓存写入费和配额应分别查询。当前数字与已记录标准单价一致，保留旧价格依据日期。"
+            },
+            {
+              "name": "MTP 模块更新",
+              "detail": "当前模型卡明确 MTP 模块已更新以改善生成速度，主模型权重未变，官方预计输出质量不受影响；具体更新日与独立性能验证未披露。"
             }
           ],
           "technicalTopics": [
@@ -429966,8 +430327,8 @@
           ],
           "technicalSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "notes": "首发按官方 12 月 4 日模型更新记录；仓库创建于前日不等于权重已公开。",
-          "technicalUpdatedAt": "2026-12-06",
-          "serviceSpecificationObservedAt": "2026-12-05",
+          "technicalUpdatedAt": "2026-12-08",
+          "serviceSpecificationObservedAt": "2026-12-08",
           "technicalHistory": [
             {
               "asOf": "2026-12-04",
@@ -430153,11 +430514,342 @@
           ],
           "technicalSource": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
           "notes": ""
+        },
+        {
+          "id": "happywan",
+          "name": "HappyWan（含 Prime 速度档）",
+          "vendor": "阿里巴巴 Qwen",
+          "releaseDate": "2026-12-07",
+          "year": "2026",
+          "dateBasis": "官方模型更新记录的服务发布日期；本次历史补录不作为今日首发。",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "内部训练架构未披露",
+          "context": "未按 token 披露",
+          "contextNote": "视频最长 45 秒；480P／720P／1080P。",
+          "inputModalities": "文本、图像、视频、音频参考",
+          "outputModalities": "视频，可含音频",
+          "multimodal": "多模态生成",
+          "openness": "API；权重未核实",
+          "license": "厂商服务条款；未核实独立权重许可",
+          "openNote": "已核官方型号卡与服务发布；Qwen／Wan-AI 相应官方仓库检索未见该型号权重，不据此断言永不开放。",
+          "reportUrl": "https://docs.qwencloud.com/models/happywan",
+          "reportType": "官方服务规格；未核实独立技术报告",
+          "releaseUrl": "https://docs.qwencloud.com/changelog/models",
+          "specUrl": "https://docs.qwencloud.com/models/happywan",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "basis": "新加坡官方原价；不含促销",
+            "unit": "视频秒；输入／输出分别计费",
+            "asOf": "2026-12-08",
+            "url": "https://docs.qwencloud.com/models/happywan",
+            "note": "标准档 480P／720P／1080P 输入与输出各为 0.05／0.10／0.20 美元/秒。Prime 输入 0.0408／0.084／0.168，输出 0.068／0.14／0.28。输入和输出视频分别按秒计费，两种费率均随输出分辨率变化；不提供免费额度。"
+          },
+          "priceLabel": "标准 USD 0.05–0.20/秒；Prime 见分项",
+          "verifiedAt": "2026-12-08",
+          "specificationCheckedAt": "2026-12-08",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方服务规格",
+              "url": "https://docs.qwencloud.com/models/happywan"
+            },
+            {
+              "label": "官方发布／区域更新",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.qwencloud.com/models/happywan"
+            },
+            {
+              "label": "Prime 型号与独立费率",
+              "url": "https://docs.qwencloud.com/models/happywan-prime"
+            }
+          ],
+          "innovation": "以同一视频服务支持生成、参考、编辑与续接。",
+          "generationChange": "标准档与 Prime 快速档任务相同；未披露是否共用权重或具体加速实现，合并列价，不重复计基础模型。",
+          "technicalPoints": [
+            {
+              "name": "统一任务接口",
+              "detail": "支持文本生成视频、首／尾帧控制、图像／视频／音频参考、文本指令编辑及视频续接；属于官方服务能力说明。"
+            },
+            {
+              "name": "长度与输出",
+              "detail": "最高 1080P、最长 45 秒，可有音频或无音频；未披露训练数据、参数或独立架构报告。"
+            },
+            {
+              "name": "Prime 与部署边界",
+              "detail": "Prime 宣称更快，缺少本次独立延迟对照；实际可用区域为新加坡 International，其他地区的价目标签不证明已部署。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "eff"
+          ],
+          "relatedPaperIds": [
+            "transformer"
+          ],
+          "technicalSource": "https://docs.qwencloud.com/models/happywan",
+          "notes": "",
+          "serviceVariants": [
+            "happywan",
+            "happywan-prime"
+          ]
+        },
+        {
+          "id": "qwen38-omni-flash",
+          "name": "Qwen3.8-Omni-Flash",
+          "vendor": "阿里巴巴 Qwen",
+          "releaseDate": "2026-09-18",
+          "year": "2026",
+          "dateBasis": "官方模型更新记录的服务发布日期；本次历史补录不作为今日首发。",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "继承 Qwen3.8-Flash-Next；本型号训练细节未披露",
+          "context": "1M tokens",
+          "contextNote": "非思考最大输入 991,808、思考输入 983,616；最大输出 131,072，实际请求仍受总窗口限制。",
+          "inputModalities": "文本、图像、音频、视频",
+          "outputModalities": "文本",
+          "multimodal": "多模态理解",
+          "openness": "API；权重未核实",
+          "license": "厂商服务条款；未核实独立权重许可",
+          "openNote": "已核官方型号卡与服务发布；Qwen／Wan-AI 相应官方仓库检索未见该型号权重，不据此断言永不开放。",
+          "reportUrl": "https://docs.qwencloud.com/models/qwen3-8-omni-flash",
+          "reportType": "官方服务规格；未核实独立技术报告",
+          "releaseUrl": "https://docs.qwencloud.com/changelog/models",
+          "specUrl": "https://docs.qwencloud.com/models/qwen3-8-omni-flash",
+          "price": {
+            "input": 0.15,
+            "output": 0.47,
+            "currency": "USD",
+            "basis": "新加坡官方原价；不含促销",
+            "unit": "每百万 tokens",
+            "asOf": "2026-12-08",
+            "url": "https://docs.qwencloud.com/models/qwen3-8-omni-flash",
+            "note": "新加坡每百万输入／输出 tokens 0.15／0.47，缓存命中输入 0.016；区域价不同，不能用该数字代表所有地区。"
+          },
+          "priceLabel": "USD 0.15 / 0.47",
+          "verifiedAt": "2026-12-08",
+          "specificationCheckedAt": "2026-12-08",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方服务规格",
+              "url": "https://docs.qwencloud.com/models/qwen3-8-omni-flash"
+            },
+            {
+              "label": "官方发布／区域更新",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.qwencloud.com/models/qwen3-8-omni-flash"
+            }
+          ],
+          "innovation": "面向音视频内容分析的原生多模态理解服务，加入空间音频与工具协作。",
+          "generationChange": "9 月 18 日服务历史补录；12 月 7 日为新加坡 Global 范围更新，不是模型首发。不同于已收录的 Realtime 语音输出型号。",
+          "technicalPoints": [
+            {
+              "name": "继承架构与披露",
+              "detail": "发布记录称基于 Qwen3.8-Flash-Next 架构；本型号参数与详细训练配方未披露，不直接继承父型号的总参数。"
+            },
+            {
+              "name": "空间音频与语言",
+              "detail": "支持 2／4 声道空间音频，规格列 113 种语言及方言；输出为文本，不能理解为可直接生成语音或视频。"
+            },
+            {
+              "name": "工具和上下文",
+              "detail": "支持思考／非思考、函数调用、结构化输出、联网搜索及缓存；Chat Completions／Responses 接口可用。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "context",
+            "language"
+          ],
+          "relatedPaperIds": [
+            "audio-text-first",
+            "transformer"
+          ],
+          "technicalSource": "https://docs.qwencloud.com/models/qwen3-8-omni-flash",
+          "notes": ""
+        },
+        {
+          "id": "qwen-image3",
+          "name": "Qwen-Image-3.0",
+          "vendor": "阿里巴巴 Qwen",
+          "releaseDate": "2026-08-04",
+          "year": "2026",
+          "dateBasis": "官方模型更新记录的服务发布日期；本次历史补录不作为今日首发。",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "内部训练架构未披露",
+          "context": "提示输入最多 4,500 tokens",
+          "contextNote": "官方上下文表未给独立窗口／输出 token 上限；输入提示能力不能解释成通用对话窗口。",
+          "inputModalities": "文本、图像",
+          "outputModalities": "图像",
+          "multimodal": "多模态生成",
+          "openness": "API；权重未核实",
+          "license": "厂商服务条款；未核实独立权重许可",
+          "openNote": "已核官方型号卡与服务发布；Qwen／Wan-AI 相应官方仓库检索未见该型号权重，不据此断言永不开放。",
+          "reportUrl": "https://docs.qwencloud.com/models/qwen-image-3-0",
+          "reportType": "官方服务规格；未核实独立技术报告",
+          "releaseUrl": "https://docs.qwencloud.com/changelog/models",
+          "specUrl": "https://docs.qwencloud.com/models/qwen-image-3-0",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "basis": "新加坡官方原价；不含促销",
+            "unit": "每张图像；输入／输出分别计费",
+            "asOf": "2026-12-08",
+            "url": "https://docs.qwencloud.com/models/qwen-image-3-0",
+            "note": "新加坡 International：1K／2K 输入均 0.003 美元/图；1K／2K 输出均 0.03。输入素材和输出图像分项计费，不与文本 token 单价直接排序。"
+          },
+          "priceLabel": "USD 0.03/输出图",
+          "verifiedAt": "2026-12-08",
+          "specificationCheckedAt": "2026-12-08",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方服务规格",
+              "url": "https://docs.qwencloud.com/models/qwen-image-3-0"
+            },
+            {
+              "label": "官方发布／区域更新",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.qwencloud.com/models/qwen-image-3-0"
+            }
+          ],
+          "innovation": "强调复杂版式、细小文字与细节呈现的图像生成服务。",
+          "generationChange": "8 月 4 日历史补录。Pro 偏重细节与复杂布局，标准版平衡质量和速度；未披露二者权重关系或完整训练创新。",
+          "technicalPoints": [
+            {
+              "name": "密集版式与文字",
+              "detail": "官方称支持长提示一次生成报纸、菜单、分镜等密集布局，渲染最小 10 像素文字及 12 种语言；属于厂商能力宣称，未独立复测。"
+            },
+            {
+              "name": "服务输入与控制",
+              "detail": "文本／图像输入，图像输出；支持负面提示和提示扩展，型号卡不支持函数调用、Web Search、微调或 Batch API。"
+            },
+            {
+              "name": "披露与地区口径",
+              "detail": "未披露参数与独立训练报告。新加坡型号卡价目列 International；标准版 12 月 7 日更新记录另称新增 Global，范围口径尚待统一，当前展示价明确取 International 表。"
+            }
+          ],
+          "technicalTopics": [
+            "multi"
+          ],
+          "relatedPaperIds": [
+            "transformer",
+            "llada"
+          ],
+          "technicalSource": "https://docs.qwencloud.com/models/qwen-image-3-0",
+          "notes": ""
+        },
+        {
+          "id": "qwen-image3-pro",
+          "name": "Qwen-Image-3.0-Pro",
+          "vendor": "阿里巴巴 Qwen",
+          "releaseDate": "2026-08-04",
+          "year": "2026",
+          "dateBasis": "官方模型更新记录的服务发布日期；本次历史补录不作为今日首发。",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "内部训练架构未披露",
+          "context": "提示输入最多 4,500 tokens",
+          "contextNote": "官方上下文表未给独立窗口／输出 token 上限；输入提示能力不能解释成通用对话窗口。",
+          "inputModalities": "文本、图像",
+          "outputModalities": "图像",
+          "multimodal": "多模态生成",
+          "openness": "API；权重未核实",
+          "license": "厂商服务条款；未核实独立权重许可",
+          "openNote": "已核官方型号卡与服务发布；Qwen／Wan-AI 相应官方仓库检索未见该型号权重，不据此断言永不开放。",
+          "reportUrl": "https://docs.qwencloud.com/models/qwen-image-3-0-pro",
+          "reportType": "官方服务规格；未核实独立技术报告",
+          "releaseUrl": "https://docs.qwencloud.com/changelog/models",
+          "specUrl": "https://docs.qwencloud.com/models/qwen-image-3-0-pro",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "basis": "新加坡官方原价；不含促销",
+            "unit": "每张图像；输入／输出分别计费",
+            "asOf": "2026-12-08",
+            "url": "https://docs.qwencloud.com/models/qwen-image-3-0-pro",
+            "note": "新加坡 International：1K／2K 输入均 0.003 美元/图；1K 输出 0.04，2K 输出 0.075。输入素材和输出图像分项计费，不与文本 token 单价直接排序。"
+          },
+          "priceLabel": "USD 0.04 / 0.075/输出图",
+          "verifiedAt": "2026-12-08",
+          "specificationCheckedAt": "2026-12-08",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方服务规格",
+              "url": "https://docs.qwencloud.com/models/qwen-image-3-0-pro"
+            },
+            {
+              "label": "官方发布／区域更新",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.qwencloud.com/models/qwen-image-3-0-pro"
+            }
+          ],
+          "innovation": "强调复杂版式、细小文字与细节呈现的图像生成服务。",
+          "generationChange": "8 月 4 日历史补录。Pro 偏重细节与复杂布局，标准版平衡质量和速度；未披露二者权重关系或完整训练创新。",
+          "technicalPoints": [
+            {
+              "name": "密集版式与文字",
+              "detail": "官方称支持长提示一次生成报纸、菜单、分镜等密集布局，渲染最小 10 像素文字及 12 种语言；属于厂商能力宣称，未独立复测。"
+            },
+            {
+              "name": "服务输入与控制",
+              "detail": "文本／图像输入，图像输出；支持负面提示和提示扩展，型号卡不支持函数调用、Web Search、微调或 Batch API。"
+            },
+            {
+              "name": "披露与地区口径",
+              "detail": "未披露参数与独立训练报告。新加坡型号卡价目列 International；按 1K／2K 输出分别计费，未将其他地区价推定为新加坡价。"
+            }
+          ],
+          "technicalTopics": [
+            "multi"
+          ],
+          "relatedPaperIds": [
+            "transformer",
+            "llada"
+          ],
+          "technicalSource": "https://docs.qwencloud.com/models/qwen-image-3-0-pro",
+          "notes": ""
         }
       ],
       "source": {
-        "label": "113 个模型／服务版本",
-        "period": "12 月 5 日批次：119 个型号／服务版本不变，补充三项 Gemini 4 缓存／文档服务说明及 Qwen4-35B-A3B 区域修订；原始发布与价格日期保持。",
+        "label": "123 个模型／服务版本",
+        "period": "12 月 8 日新增 HappyWan（含 Prime 速度档），历史补录 Qwen3.8-Omni-Flash、Qwen-Image-3.0／Pro；9 个既有条目补充方法或服务边界。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -431135,6 +431827,26 @@
           {
             "label": "OpenAI 自助微调新建任务截止日期",
             "url": "https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning"
+          },
+          {
+            "label": "Private Inference 专项附加价",
+            "url": "https://developers.openai.com/api/docs/pricing"
+          },
+          {
+            "label": "HappyWan（含 Prime 速度档）",
+            "url": "https://docs.qwencloud.com/models/happywan"
+          },
+          {
+            "label": "Qwen3.8-Omni-Flash",
+            "url": "https://docs.qwencloud.com/models/qwen3-8-omni-flash"
+          },
+          {
+            "label": "Qwen-Image-3.0",
+            "url": "https://docs.qwencloud.com/models/qwen-image-3-0"
+          },
+          {
+            "label": "Qwen-Image-3.0-Pro",
+            "url": "https://docs.qwencloud.com/models/qwen-image-3-0-pro"
           }
         ],
         "caveats": [
@@ -431166,9 +431878,11 @@
           "2026-11-27：Voxtral TTS 3 前日单位冲突已消歧；Mistral Multimodal Embed 仅见预览规格，首发及权重等证据未齐，保留候选、不计入已整理。未重新核实全部旧型号。",
           "2026-11-27 平台服务更新：OpenAI 将所有组织新建自助微调任务的截止日从 2027-01-06 提前至 2026-12-15；既有微调模型推理持续到对应基础模型退役。此为平台服务政策，不新增模型记录，也不推断任一旧型号当前均可微调。",
           "2026-11-30：Mistral Multimodal Embed 的法律目录列今日发布日期，但此前预览卡现为 404、模型目录已无该项，权重与独立报告未核实；保留候选，不能凭日期到达就计为发布。",
-          "2026-12-04：Clipstral 的早期发布证据冲突已由正式发布、报告和开放权重解决。MiniMax M4 与 GLM-5.4 的 API 可用不等于权重已公开；Qwen4-35B-A3B 参数须包含模型卡另列部件。"
+          "2026-12-04：Clipstral 的早期发布证据冲突已由正式发布、报告和开放权重解决。MiniMax M4 与 GLM-5.4 的 API 可用不等于权重已公开；Qwen4-35B-A3B 参数须包含模型卡另列部件。",
+          "2026-12-08：HappyWan Prime 同行列速度档及独立价格，不重复计基础模型。Qwen 图像／Omni 历史补录按 8／9 月首发归位；图像标准版新加坡 Global 更新与规格页 International 口径冲突已保留。",
+          "2026-12-08：OpenAI 总价目新增 Private Inference 对标准 token 单价上浮 40%，需联系厂商；这不是通用模型标准价上涨，不覆盖任何既有价格，适用型号需另核。"
         ],
-        "executedAt": "2026-12-08T01:53:16.366828+00:00"
+        "executedAt": "2026-12-08T02:16:42.004771+00:00"
       },
       "methods": [
         {
@@ -431766,42 +432480,40 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-05",
+    "checkedAt": "2026-12-08",
     "completedOn": "2026-12-08",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-04",
-    "windowStart": "2026-11-27",
-    "windowEnd": "2026-12-05T01:34:00Z",
-    "papersAdded": 0,
-    "papersRevised": [
-      "verifiererror"
-    ],
-    "papersCompared": [
-      "loopahead"
-    ],
-    "paperAwardsUpdated": 6,
-    "modelsAdded": 0,
+    "previousResearchCheck": "2026-12-05",
+    "windowStart": "2026-11-28",
+    "windowEnd": "2026-12-08T02:02:00Z",
+    "papersAdded": 3,
+    "papersRevised": [],
+    "modelsAdded": 4,
     "modelsRevised": [
+      "qwen4-35b-a3b",
+      "qwen4-max",
+      "minimax-m4",
+      "gpt6-cyber",
       "gemini4-carbon",
       "gemini4-neon",
       "gemini4-hydrogen",
-      "qwen4-35b-a3b"
+      "mistral-large4-preview",
+      "grok47"
     ],
     "catalogAdded": 0,
-    "catalogAwardsUpdated": 67,
-    "coverageNote": "日期窗口六页 2,861 个 ID；11／12 月目录去重 12,850 个，均未见上批之外新 ID。174 个既有 arXiv ID 未见新版本。只追加已核实技术／服务和奖项变化，保留历史待核队列。",
+    "coverageNote": "日期窗口四页 3,049 个 ID；11／12 月目录 13,262 个 ID。两类源快照不同，取去重并集新见 585 条（含 20 条窗口前历史提交），只整理其中 3 篇，其余保留待读。175 个既有 arXiv ID 未见新版。",
     "limitations": [
-      "本批 arXiv 检索固定截止 12 月 5 日 01:34 UTC；12 月 6 日补完核读与失败源重试，12 月 8 日完成发布准备，不代表覆盖至发布时刻的全部新论文。",
-      "部分官方入口不可读；MiniMax M4 与 GLM-5.4 开放权重、3 篇论文机构等仍待核。",
-      "浏览器交互未测试；使用实际组件 SSR、筛选与时间线逻辑、Data 源构建和线上完整文件哈希验收。"
+      "检索截止 12 月 8 日 02:02 UTC；元数据检索不等于通读，历史未读与修订队列继续保留。",
+      "Grok 新闻、NeurIPS Awards、GLM-Legal 挑战页等源不可读，相关缺项保留；新加坡 Qwen 图像部署范围口径仍冲突。",
+      "浏览器交互未测试；以实际组件 SSR、筛选／排序逻辑、Data 源构建和线上文件哈希验收。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-08",
     "scope": "curated-papers",
-    "verifiedPapers": 234,
+    "verifiedPapers": 237,
     "pendingPapers": 3,
-    "institutionCount": 268,
+    "institutionCount": 270,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }
