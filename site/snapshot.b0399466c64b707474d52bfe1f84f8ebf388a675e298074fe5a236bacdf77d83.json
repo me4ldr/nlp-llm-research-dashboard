@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-04T05:56:57.926469+00:00",
+  "generatedAt": "2026-12-08T01:56:36.697579+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -173,11 +173,11 @@
           "summary": "从形式语言和有限精度的设定研究局部注意力。结果表明，局部与全局机制具有互补的表达能力；在相应假设下，混合结构能覆盖更多模式，并以实验补充理论分析。",
           "why": "把「局部只是全局的近似」转变为可分析的结构差异；理论选题价值高。",
           "limit": "位置编码、精度等假设很关键；表达能力结论不等于实际训练一定更好。",
-          "award": "Best Paper",
+          "award": "Best Paper · SAC Highlight Award",
           "depth": "正文重点核查",
           "verification": "官方论文页／会议信息已核对",
           "extra": [],
-          "awardUrl": "https://2026.aclweb.org/program/best_papers/",
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1739/",
           "categories": "架构与生成范式 · 长上下文 · 能力机理与理论",
           "conference": "ACL 2026 · 主会长文",
           "recommendation": "S",
@@ -208,7 +208,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": "论文首页以 ETH Zürich 标志署名；已核对该标志，不仅依据邮箱域名判断。"
+          "affiliationNote": "论文首页以 ETH Zürich 标志署名；已核对该标志，不仅依据邮箱域名判断。",
+          "awards": [
+            "Best Paper",
+            "SAC Highlight Award"
+          ],
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "memorize",
@@ -1588,11 +1596,11 @@
           "summary": "用车载工具场景测试 Agent 面对含糊需求、缺失信息或工具限制时的行为。除了是否完成任务，还强调多次运行的一致性，以及模型是否知道应当澄清而非直接行动。",
           "why": "把真实使用中的边界意识纳入可测框架，对 Agent 可靠性选题很直接。",
           "limit": "场景和用户模拟器有局限；结论不能无条件迁移到所有工具环境。",
-          "award": "Outstanding Paper",
+          "award": "Outstanding Paper · SAC Highlight Award",
           "depth": "摘要初读",
           "verification": "官方论文页／会议信息已核对",
           "extra": [],
-          "awardUrl": "https://2026.aclweb.org/program/best_papers/",
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1886/",
           "categories": "Agent 与工具 · 评测与可靠性 · 安全、隐私与遗忘 · 领域任务与科学",
           "conference": "ACL 2026 · 主会长文",
           "recommendation": "A+",
@@ -1629,7 +1637,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": ""
+          "affiliationNote": "",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "veritas",
@@ -1993,11 +2009,11 @@
           "summary": "通过学习、干扰、测试等阶段，评估模型是否表现出程序性记忆、启动或条件化等行为适应。研究试图区分显式复述历史与首次行动方式真的发生变化。",
           "why": "拓宽长期记忆的评估对象，为「记住了是否有用」提供新的研究入口。",
           "limit": "这些是操作化的行为指标；术语中的无意识不能当作模型有意识的证据。",
-          "award": "Best Resource Paper",
+          "award": "Best Resource Paper · SAC Highlight Award",
           "depth": "摘要初读",
           "verification": "官方论文页／会议信息已核对",
           "extra": [],
-          "awardUrl": "https://2026.aclweb.org/program/best_papers/",
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1301/",
           "categories": "长期记忆 · 评测与可靠性 · 能力机理与理论",
           "conference": "ACL 2026 · 主会长文／资源",
           "recommendation": "A+",
@@ -2034,7 +2050,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": ""
+          "affiliationNote": "",
+          "awards": [
+            "Best Resource Paper",
+            "SAC Highlight Award"
+          ],
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "hs",
@@ -2298,11 +2322,11 @@
           "summary": "让注意力头和 MLP 等结构的剪枝重要性对齐全局损失，通过归一化与迭代剪枝组织可嵌套的子网络，并减少中间微调需求。重点在结构级压缩的选择依据。",
           "why": "比简单局部打分更系统，适合部署效率与压缩方法研究。",
           "limit": "压缩比例不能等同真实加速；须在目标硬件和任务质量约束下测量。",
-          "award": "Outstanding Paper",
+          "award": "Outstanding Paper · SAC Highlight Award",
           "depth": "摘要初读",
           "verification": "官方论文页／会议信息已核对",
           "extra": [],
-          "awardUrl": "https://2026.aclweb.org/program/best_papers/",
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1653/",
           "categories": "效率与优化 · 架构与生成范式",
           "conference": "ACL 2026 · 主会长文",
           "recommendation": "A+",
@@ -2351,7 +2375,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": "DreamSoul 名称已见署名，机构性质待核实，暂列其他。"
+          "affiliationNote": "DreamSoul 名称已见署名，机构性质待核实，暂列其他。",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "lychee",
@@ -2497,11 +2529,11 @@
           "summary": "以母语使用者标注的非洲语言文化问答，组合文本、图像和语音测试。通过控制语言和模态，区分是语言理解不足还是文化知识不足，揭示文本能力与语音能力的迁移差异。",
           "why": "能纠正只用高资源语言推断通用能力的盲点，具有研究和社会价值。",
           "limit": "覆盖的语言与文化仍有限；不宜将聚合分数泛化为整个地区。",
-          "award": "Best Social Impact Paper",
+          "award": "Best Social Impact Paper · SAC Highlight Award",
           "depth": "摘要初读",
           "verification": "官方论文页／会议信息已核对",
           "extra": [],
-          "awardUrl": "https://2026.aclweb.org/program/best_papers/",
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1869/",
           "categories": "语言学与多语言 · 多模态与语音 · 评测与可靠性",
           "conference": "ACL 2026 · 主会长文／资源",
           "recommendation": "A+",
@@ -2628,7 +2660,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": "CIFAR AI Chair 未另计为机构；Digital Umuganda 的机构性质尚待核实，暂列其他。"
+          "affiliationNote": "CIFAR AI Chair 未另计为机构；Digital Umuganda 的机构性质尚待核实，暂列其他。",
+          "awards": [
+            "Best Social Impact Paper",
+            "SAC Highlight Award"
+          ],
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "mixagent",
@@ -6013,7 +6053,7 @@
           "cohort": "2026 会议",
           "role": "方向拓展",
           "curated": true,
-          "award": "",
+          "award": "SAC Highlight Award",
           "depth": "原始摘要初读",
           "verification": "原始摘要已阅读；会议信息与日期依据分别保留，未复现实验",
           "extra": [],
@@ -6051,7 +6091,15 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": ""
+          "affiliationNote": "",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.981/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "id": "razor",
@@ -6684,9 +6732,9 @@
             "reason"
           ],
           "tier": "A+",
-          "summary": "在可控算术环境中区分随机错误、系统性漏判和系统性误判。发现错误模式比平均错误率更关键：把某类错误答案稳定判对，可能诱导策略停滞甚至崩溃。",
+          "summary": "在可精确计算答案的浮点加减链任务中，向验证器注入不同错误模式，再分别跟踪模型的真实任务奖励与有噪奖励。研究发现：一些随机错误或可绕开的假阴性主要拖慢学习；可利用的系统性假阳性则可能造成次优平台甚至崩溃，初始平均错误率不足以预测结果。",
           "why": "解释“奖励可验证”仍不等于“奖励可靠”，适合接在 GRPO 和 RLVR 方法之后读。",
-          "limit": "主要结论来自受控任务；迁移到代码或开放式验证器需要独立实验。",
+          "limit": "主实验为手工构造触发规则的算术任务、1.7B／7B 基座模型；真实验证器可能有多个相互作用且依赖输入的错误模式。条件优势诊断和交替验证实验依赖正确 oracle，尚不能直接迁移到没有完整真值的代码、形式推理或 rubric 场景；未复现实验。",
           "venue": "COLM",
           "year": 2026,
           "track": "官方录用目录；逐篇链接待补",
@@ -6695,12 +6743,20 @@
           "role": "方向拓展",
           "curated": true,
           "award": "",
-          "depth": "原始摘要初读",
-          "verification": "原始摘要已阅读；会议信息与日期依据分别保留，未复现实验",
+          "depth": "正文重点核读 v3（第 3 节定义、第 4.1–4.6 节实验、第 5–6 节讨论与局限）；未复现",
+          "verification": "2026-12-06 补读已保存的完整 v3 原文；12 月 5 日版本 API 核对 v3 未再更新。保留原有会议、日期和机构证据。",
           "extra": [
             {
               "label": "官方录用／论文集页面",
               "url": "https://colm.eventhosts.cc/Conferences/2026/AcceptedPapers"
+            },
+            {
+              "label": "本次核读 v3 原文",
+              "url": "https://arxiv.org/html/2605.02909v3"
+            },
+            {
+              "label": "作者实验代码",
+              "url": "https://github.com/eth-sri/llm-verifier-noise"
             }
           ],
           "categories": "后训练与对齐 · 评测与可靠性 · 安全、隐私与遗忘 · 推理与验证",
@@ -6737,7 +6793,31 @@
             }
           ],
           "affiliationsVerifiedAt": "2026-10-15",
-          "affiliationNote": ""
+          "affiliationNote": "",
+          "readingHistory": [
+            {
+              "summary": "在可控算术环境中区分随机错误、系统性漏判和系统性误判。发现错误模式比平均错误率更关键：把某类错误答案稳定判对，可能诱导策略停滞甚至崩溃。",
+              "limit": "主要结论来自受控任务；迁移到代码或开放式验证器需要独立实验。",
+              "depth": "原始摘要初读",
+              "verification": "原始摘要已阅读；会议信息与日期依据分别保留，未复现实验"
+            }
+          ],
+          "verifiedAt": "2026-12-06",
+          "reviewedVersion": "v3",
+          "technicalUpdatedAt": "2026-12-06",
+          "technicalPoints": [
+            "主实验采用 Reasoning Gym 的多项浮点加减任务、Qwen3-1.7B-Base 与 OLMo3-7B；TRL 默认 DAPO 式损失归一化，每步 64 题各 4 次采样，共 256 条轨迹，只训练一轮。",
+            "分开记录 oracle reward、训练所见 verifier reward、FPR 和 FNR；模型会学会触发或规避规则，因此验证器错误率会随策略分布变化，不能只做训练前静态评估。",
+            "所测相对误差假阳性导致次优平台；关键词 Certainly 常与正确推理共存，而 python 触发会强化伪造代码输出并导致接近零真实奖励。结论针对这些实验设置，不是说使用 Python 必然有害。",
+            "提出条件优势：用真实奖励计算组内优势，再对包含某触发模式的输出取平均。初始触发频率及其与真实成功的关联共同影响后续动力学，不是一个已获普遍保证的预测器。",
+            "把对称容差区间缩到真值一侧，虽然初始误判率更低，却可能造成更差训练结果；说明错误的方向性不能由单一平均错误率替代。",
+            "交替加入真值验证：每 10 步一次在所测平台案例中大幅缓解问题，崩溃案例仍不够；每 2 步一次可阻止该案例崩溃，但触发行为和高 FPR 往往仍然存在。"
+          ],
+          "relatedPaperIds": [
+            "rlvrheel",
+            "rlvr-decontam-cost",
+            "cros-reward"
+          ]
         },
         {
           "id": "deita",
@@ -10162,6 +10242,14 @@
             {
               "label": "核读的原文版本",
               "url": "https://arxiv.org/html/2610.21594v1"
+            },
+            {
+              "label": "v2 原文（文本比对）",
+              "url": "https://arxiv.org/html/2610.21594v2"
+            },
+            {
+              "label": "作者代码仓库",
+              "url": "https://github.com/zixuan264/LoopAhead"
             }
           ],
           "categories": "架构与生成范式 · 效率与优化",
@@ -10201,7 +10289,10 @@
           ],
           "affiliationsCheckedAt": "2026-10-16",
           "affiliationsVerifiedAt": "2026-10-16",
-          "affiliationNote": "按 v1 作者署名／单位脚注整理；联合署名次序不表示牵头或贡献排名。"
+          "affiliationNote": "按 v1 作者署名／单位脚注整理；联合署名次序不表示牵头或贡献排名。",
+          "comparedVersion": "v2",
+          "versionComparedAt": "2026-12-06",
+          "revisionReviewDepth": "完整 article 文本（含表格／公式／图注）与 v1 比对，仅摘要新增代码仓库链接；保留 v1 原核读日期与阅读版本。"
         },
         {
           "id": "waypoint-opd",
@@ -18404,7 +18495,7 @@
       ],
       "source": {
         "label": "237 篇精选论文（95 篇 2026 会议、76 篇预印本／报告、66 篇历史）",
-        "period": "2026-12-04 补查至 05:33 UTC：新增 StepJEPA、Millie 2，比较 LoopRes v3 新增预算实验；旧核读日期保留。",
+        "period": "12 月 5 日批次于 12 月 6 日完成：Verifier Error 补读 v3 正文；LoopAhead v2 文本比对；6 篇补 SAC Highlight 标签。237 篇总量不变，未提升其他条目阅读深度。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -20017,7 +20108,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-04T05:56:57.926469+00:00"
+        "executedAt": "2026-12-08T01:53:16.366828+00:00"
       },
       "methods": [
         {
@@ -20275,8 +20366,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04",
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -20290,8 +20381,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04",
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -20305,8 +20396,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04"
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06"
         },
         {
           "id": "icml26",
@@ -20319,8 +20410,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04"
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06"
         },
         {
           "id": "neurips26",
@@ -20333,8 +20424,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "9,146 个 Poster 目录条目；已整理 10 篇论文；索引中 1 条已核为活动海报，DTCH 活动未加入",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04",
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -20348,8 +20439,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-04",
-          "lastAttemptAt": "2026-12-04"
+          "checkedAt": "2026-12-06",
+          "lastAttemptAt": "2026-12-06"
         },
         {
           "id": "emnlp26",
@@ -20362,12 +20453,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-04",
+          "checkedAt": "2026-12-06",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-04"
+          "lastAttemptAt": "2026-12-06"
         },
         {
           "id": "uist26",
@@ -20385,7 +20476,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "2026-12-04 七个系统会议及 NAACL 入口复查；题名数量未见实质增删，Anthology 作者元数据与 PDF 修订另存待核队列。",
+        "period": "12 月 5 日目录检查、12 月 6 日补完失败入口；无论文题名新增。ACL Anthology 新增 SAC Highlight 元数据不作新论文或重新核读。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -20441,7 +20532,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-04T05:56:57.926469+00:00"
+        "executedAt": "2026-12-08T01:53:16.366828+00:00"
       },
       "methods": [
         {
@@ -20610,7 +20701,16 @@
           "id": "idx-b0a216ca0294",
           "categories": "后训练与对齐",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.9/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "EASE: Entity-Aware Sub-table Generation for Real-world Multi-table QA",
@@ -21047,7 +21147,16 @@
           "id": "idx-67f38beb9d4a",
           "categories": "预训练与数据 · 多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.34/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "ReEx-SQL: Reasoning with Execution-Aware Reinforcement Learning for Text-to-SQL",
@@ -21982,7 +22091,16 @@
           "id": "idx-2f5ddc1b8068",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.87/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Erasing Without Remembering: Implicit Knowledge Forgetting in Large Language Models",
@@ -22491,7 +22609,16 @@
           "id": "idx-40171bda7152",
           "categories": "预训练与数据 · 语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.117/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Thinking beyond the anthropomorphic paradigm benefits LLM research",
@@ -22578,7 +22705,16 @@
           "id": "idx-a3b2843780e2",
           "categories": "推理与验证",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.122/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "OneRec-Think: In-Text Reasoning for Generative Recommendation",
@@ -23336,7 +23472,16 @@
           "id": "idx-6001202dc304",
           "categories": "架构与生成范式 · 效率与优化 · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.165/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Debiased Orthogonal Boundary-Driven Efficient Noise Mitigation",
@@ -23640,7 +23785,16 @@
           "id": "idx-642d3637a28b",
           "categories": "Agent 与工具",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.182/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "IMPACT: Importance-Aware Activation Space Reconstruction",
@@ -24351,7 +24505,16 @@
           "id": "idx-711621cc0498",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.222/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Simple-VGC: Enhancing Visual Grounding in Multimodal Reasoning via Adaptive Tool Composition",
@@ -24384,7 +24547,16 @@
           "id": "idx-ab9cab3aa85c",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.224/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Look Less, Reason More: Rollout-Guided Adaptive Pixel-Space Reasoning",
@@ -24570,7 +24742,17 @@
           "id": "idx-8867a6ba0eed",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.235/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "PILOT: Planning via Internalized Latent Optimization Trajectories for Large Language Models",
@@ -25094,7 +25276,16 @@
           "id": "idx-e2aa28ae2b5a",
           "categories": "知识检索与 RAG · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.265/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Dual-Cluster Memory Agent: Resolving Multi-Paradigm Ambiguity in Optimization Problem Solving",
@@ -25440,7 +25631,16 @@
           "id": "idx-ba5dc611ebe5",
           "categories": "效率与优化 · 评测与可靠性 · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.285/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Logical Consistency as a Bridge: Improving LLM Hallucination Detection via Label Constraint Modeling between Responses and Self-Judgments",
@@ -26049,7 +26249,16 @@
           "id": "idx-04ee6a4fb827",
           "categories": "推理与验证",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.320/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "STRIDE-ED: A Strategy-Grounded Stepwise Reasoning Framework for Empathetic Dialogue Systems",
@@ -26439,7 +26648,16 @@
           "id": "idx-be9632b640fe",
           "categories": "安全、隐私与遗忘 · 语言学与多语言 · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.342/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Boundary-Guided Policy Optimization for Memory-efficient RL of Diffusion Large Language Models",
@@ -26974,7 +27192,16 @@
           "id": "idx-2519a7b06419",
           "categories": "多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.372/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Taming \"Zombie\" Agents: A Markov State-Aware Framework for Resilient Multi-Agent Evolution",
@@ -28844,7 +29071,17 @@
           "id": "idx-943c508da046",
           "categories": "推理与验证",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.479/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Beyond Single-View Detection: A Dual-Space Reasoning Framework for Interpretable Harmful Meme Understanding",
@@ -29316,7 +29553,16 @@
           "id": "idx-c601433899e3",
           "categories": "后训练与对齐 · 预训练与数据",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.506/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Limited Linguistic Diversity in Embodied AI Datasets",
@@ -29419,7 +29665,16 @@
           "id": "idx-7a13933072c2",
           "categories": "知识检索与 RAG · 评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.512/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Sherry: Hardware-Efficient 1.25-Bit Ternary Quantization via Fine-grained Sparsification",
@@ -29773,7 +30028,16 @@
           "id": "idx-b97494adad39",
           "categories": "语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.532/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "From Verbatim to Gist: Distilling Pyramidal Multimodal Memory via Semantic Information Bottleneck for Long-Horizon Video Agents",
@@ -30195,7 +30459,16 @@
           "id": "idx-088d51e7dd28",
           "categories": "评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.557/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "RouteMoA: Dynamic Routing without Pre-Inference Boosts Efficient Mixture-of-Agents",
@@ -31105,7 +31378,16 @@
           "id": "idx-1f22516dd263",
           "categories": "Agent 与工具 · 知识检索与 RAG · 评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.609/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "FinCall-Surprise: A Large Scale Multi-modal Benchmark for Earning Surprise Prediction",
@@ -31564,7 +31846,16 @@
           "id": "idx-b7c14c137b76",
           "categories": "预训练与数据 · 评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.635/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Omni-RewardBench: Toward a Comprehensive Evaluation of Generative Reward Models Across Modalities",
@@ -32182,7 +32473,16 @@
           "id": "idx-59e244b8c883",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.671/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "XMark: Reliable Multi-Bit Watermarking for LLM-Generated Texts",
@@ -32607,7 +32907,16 @@
           "id": "idx-02a653605be8",
           "categories": "安全、隐私与遗忘",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.695/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Robertha: Eigenspectrum Regularized Attention for Robust Natural Language Understanding",
@@ -32901,7 +33210,16 @@
           "id": "idx-0ed78b1da29e",
           "categories": "评测与可靠性 · 安全、隐私与遗忘 · 多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.712/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "BiMind: A Dual-Head Reasoning Model with Attention-Geometry Adapter for Incorrect Information Detection",
@@ -33122,7 +33440,16 @@
           "id": "idx-ebac2d4aea10",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.725/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Not All Tokens Matter: Towards Efficient LLM Reasoning via Token Significance in Reinforcement Learning",
@@ -35725,7 +36052,17 @@
           "id": "idx-c5d84853c104",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Best Social Impact Paper · SAC Highlight Award",
+          "awards": [
+            "Best Social Impact Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.875/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Cut Your Losses! Learning to Prune Paths Early for Efficient Parallel Reasoning",
@@ -35794,7 +36131,16 @@
           "id": "idx-ae6ba295c510",
           "categories": "知识检索与 RAG · 效率与优化",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.879/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "BWLA: Breaking the Barrier of W1AX Post-Training Quantization for LLMs",
@@ -35848,7 +36194,16 @@
           "id": "idx-0d58b1be594b",
           "categories": "安全、隐私与遗忘",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.882/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Triviality Corrected Endogenous Reward",
@@ -36078,7 +36433,16 @@
           "id": "idx-4603e15e9e5a",
           "categories": "语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.895/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "CAML: A Conflict-Aware Molecular Language Model Merging Framework for Multi-Constraint Molecular Generation",
@@ -37208,7 +37572,16 @@
           "id": "idx-b14f46f26cf3",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.959/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Measure Twice, Click Once: Co-evolving Proposer and Visual Critic via Reinforcement Learning for GUI Grounding",
@@ -37597,7 +37970,16 @@
           "id": "idx-7530e6ee0d53",
           "categories": "长期记忆 · Agent 与工具 · 后训练与对齐 · 长上下文",
           "curatedId": "agemem",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.981/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Profiling-Free Mixed-Precision Quantization for MoE LLMs via Fuzzy Rule Interpolation",
@@ -38768,7 +39150,16 @@
           "id": "idx-675660747b8e",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1048/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Nested Browser-Use Learning for Agentic Information Seeking",
@@ -38969,7 +39360,16 @@
           "id": "idx-c913011c2ba5",
           "categories": "推理与验证 · 多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1060/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Automated Creativity Evaluation of Language Models Across Open-Ended Tasks",
@@ -42276,7 +42676,16 @@
           "id": "idx-3f3f989f1c71",
           "categories": "Agent 与工具 · 知识检索与 RAG · 评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1249/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Question Tells You Where the Answer Is: Intention-aware Long-Context KV Cache Compression",
@@ -42866,7 +43275,16 @@
           "id": "idx-562b45a41036",
           "categories": "推理与验证 · Agent 与工具 · 效率与优化",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1283/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "MemBuilder: Reinforcing LLMs for Long-Term Memory Construction via Attributed Dense Rewards",
@@ -43004,7 +43422,16 @@
           "id": "idx-d44d2cb9d2bd",
           "categories": "语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1291/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Process Reward Models Meet Planning: Generating Precise and Scalable Datasets for Step-Level Rewards",
@@ -43178,7 +43605,17 @@
           "id": "idx-8cd483e12b21",
           "categories": "长期记忆 · 评测与可靠性 · 能力机理与理论",
           "curatedId": "implicit",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "Best Resource Paper · SAC Highlight Award",
+          "awards": [
+            "Best Resource Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1301/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Semantic Hardness Is Not Visual Hardness: Sign-Aware Hard Negative Mining for Sign Language Retrieval",
@@ -44418,7 +44855,16 @@
           "id": "idx-25e8dc9ba674",
           "categories": "语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1373/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Understanding and Mitigating Political Stance Cross-topic Generalization in Large Language Models",
@@ -45270,7 +45716,16 @@
           "id": "idx-fa3f87b1e6d7",
           "categories": "Agent 与工具 · 多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1422/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "QuantumQA: Enhancing Scientific Reasoning via Physics-Consistent Dataset and Verification-Aware Reinforcement Learning",
@@ -45528,7 +45983,16 @@
           "id": "idx-0aedf681ebed",
           "categories": "评测与可靠性 · 语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1437/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Seeing but Not Thinking: Routing Distraction in Multimodal Mixture-of-Experts",
@@ -46031,7 +46495,16 @@
           "id": "idx-1170587bcda8",
           "categories": "多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1466/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Optimizing User Profiles via Contextual Bandits for Retrieval-Augmented LLM Personalization",
@@ -46299,7 +46772,16 @@
           "id": "idx-b728cccf0709",
           "categories": "后训练与对齐 · 推理与验证 · 预训练与数据 · 安全、隐私与遗忘",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1481/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "HiddenGuard: Fine-Grained Safe Generation with Specialized Representation Router",
@@ -46847,7 +47329,16 @@
           "id": "idx-f48af894f217",
           "categories": "推理与验证",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1513/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Diagnosing Spatial Consistency across Perspectives and Viewpoints in Large Vision-Language Models",
@@ -47469,7 +47960,16 @@
           "id": "idx-ea82acc9885c",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1548/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "CloneMem: Benchmarking Long-Term Memory for AI Clones",
@@ -47506,7 +48006,17 @@
           "id": "idx-8656196d957f",
           "categories": "长期记忆 · 效率与优化 · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Best Paper · SAC Highlight Award",
+          "awards": [
+            "Best Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1550/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "PRISM: Probing Reasoning, Instruction, and Source Memory in LLM Hallucinations",
@@ -49334,7 +49844,17 @@
           "id": "idx-24749dd25d5c",
           "categories": "效率与优化 · 架构与生成范式",
           "curatedId": "gisp",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1653/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Audio MultiChallenge: A Multi-Turn Evaluation of Spoken Dialogue Systems on Natural Human Interaction",
@@ -49512,7 +50032,16 @@
           "id": "idx-e49ed1c56a3f",
           "categories": "效率与优化",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1663/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Structured Semantic Information Helps Retrieve Better Examples for In-Context Learning Applied to Few-Shot Relation Extraction",
@@ -50548,7 +51077,16 @@
           "id": "idx-e9705437ee35",
           "categories": "长上下文 · 效率与优化 · 预训练与数据",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1722/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "TA-GRPO-d: Trajectory-Aware GRPO for Optimizing Denoising Trajectories in Diffusion LLMs",
@@ -50566,7 +51104,16 @@
           "id": "idx-c91dd55c9c33",
           "categories": "后训练与对齐 · 效率与优化",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1723/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "AG-GRPO: Answer-Guided GRPO for Masked Diffusion Language Models",
@@ -50853,7 +51400,17 @@
           "id": "idx-7e5439808e7e",
           "categories": "架构与生成范式 · 长上下文 · 能力机理与理论",
           "curatedId": "local",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "Best Paper · SAC Highlight Award",
+          "awards": [
+            "Best Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1739/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "TH-RAG : Topic-Based Hierarchical Knowledge Graphs for Robust Multi-hop Reasoning in Graph-based RAG Systems",
@@ -51000,7 +51557,16 @@
           "id": "idx-b768ce67a859",
           "categories": "推理与验证",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1747/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Zero-Shot Detection of LLM-Generated Text using Temperature Sensitivity",
@@ -51379,7 +51945,16 @@
           "id": "idx-b1dfd8a92db2",
           "categories": "评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1769/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Emergent Misalignment via In-Context Learning: Narrow in-context examples can produce broadly misaligned LLMs",
@@ -51815,7 +52390,16 @@
           "id": "idx-7f131b7986cd",
           "categories": "后训练与对齐 · 评测与可靠性 · 语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1794/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "SciCoQA: Quality Assurance for Scientific Paper–Code Alignment",
@@ -51833,7 +52417,16 @@
           "id": "idx-21959403d8a5",
           "categories": "后训练与对齐 · 领域任务与科学",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1795/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "ImpRIF: Stronger Implicit Reasoning Leads to Better Complex Instruction Following",
@@ -52593,7 +53186,16 @@
           "id": "idx-cc85c68f1177",
           "categories": "评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1838/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "DARM: Distribution-Aware Reward Modeling by Alleviating Biases from Low Preference-Context Dependency Data",
@@ -52681,7 +53283,16 @@
           "id": "idx-8e107367c61a",
           "categories": "知识检索与 RAG · 安全、隐私与遗忘",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1843/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "LLM Safety From Within: Detecting Harmful Content with Internal Representations",
@@ -52981,7 +53592,16 @@
           "id": "idx-faf7e47e4fcd",
           "categories": "",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1860/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Textual Steering Vectors Can Improve Visual Understanding in Multimodal Large Language Models",
@@ -53136,7 +53756,17 @@
           "id": "idx-0f792ab73e42",
           "categories": "语言学与多语言 · 多模态与语音 · 评测与可靠性",
           "curatedId": "afri",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "Best Social Impact Paper · SAC Highlight Award",
+          "awards": [
+            "Best Social Impact Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1869/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "E-ViC: Reasoning Beyond Text via Embodied Visual Chain for Spatial Intelligence",
@@ -53442,7 +54072,17 @@
           "id": "idx-821c7f7c8a9e",
           "categories": "Agent 与工具 · 评测与可靠性 · 安全、隐私与遗忘 · 领域任务与科学",
           "curatedId": "car",
-          "reading": "已整理摘要"
+          "reading": "已整理摘要",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1886/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Tiny Scales, Great Challenges: The Limits of Multimodal LLMs in Scale Recognition",
@@ -54031,7 +54671,16 @@
           "id": "idx-bed225b357e2",
           "categories": "能力机理与理论",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1919/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "SafeMT: Multi-turn Safety for Multimodal Language Models",
@@ -54260,7 +54909,16 @@
           "id": "idx-d022038d7d0b",
           "categories": "后训练与对齐 · 能力机理与理论",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1932/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Where Paths Split: Localized, Calibrated Control of Moral Reasoning in Large Language Models",
@@ -54835,7 +55493,16 @@
           "id": "idx-dd019774c4a7",
           "categories": "语言学与多语言",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.1965/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "LogosKG: Hardware-Optimized Scalable and Interpretable Knowledge Graph Retrieval",
@@ -55501,7 +56168,17 @@
           "id": "idx-c5373fcfdf15",
           "categories": "知识检索与 RAG · 多模态与语音",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.2003/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "From Trajectories to Graphs: Contract-Checked Editing for Verifier-Guided LLM Reasoning",
@@ -58738,7 +59415,16 @@
           "id": "idx-007fe94077de",
           "categories": "评测与可靠性",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.2189/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Solve-Detect-Verify: Inference-Time Scaling with Flexible Generative Verifier",
@@ -58984,7 +59670,17 @@
           "id": "idx-ff19ea3964c3",
           "categories": "长期记忆",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "Outstanding Paper · SAC Highlight Award",
+          "awards": [
+            "Outstanding Paper",
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.acl-long.2203/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "A Multilingual Social Bias Benchmark Incorporating Thinking Processes",
@@ -70357,7 +71053,16 @@
           "id": "idx-f0f0a905cf02",
           "categories": "后训练与对齐 · Agent 与工具",
           "curatedId": "",
-          "reading": "仅题目初筛"
+          "reading": "仅题目初筛",
+          "award": "SAC Highlight Award",
+          "awards": [
+            "SAC Highlight Award"
+          ],
+          "awardUrl": "https://aclanthology.org/2026.findings-acl.325/",
+          "awardsCheckedAt": "2026-12-06",
+          "awardMetadataObservedAt": "2026-12-05",
+          "awardDatePrecision": "未核实具体授奖日",
+          "awardNote": "官方 Anthology 新增 SAC Highlight 元数据；保留已有奖项，不代表今日授奖或重新核读，也不自动更改编辑性阅读等级。"
         },
         {
           "title": "Towards Modern Topic Models: A Survey of Taxonomies and Paradigm Shifts from Algorithm-Centric to LLM-Centered Topic Analysis",
@@ -417786,7 +418491,7 @@
       ],
       "source": {
         "label": "20,606 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "2026-12-04 官方题名索引仍为 20,606 条；PDF 修订与作者元数据变化不冒充新增论文或重新核读。",
+        "period": "12 月 5 日批次仍为 20,606 条题目；67 条补官方 SAC Highlight 标签。未核读的目录条目保留题目级标记。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -417859,7 +418564,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-04T05:56:57.926469+00:00"
+        "executedAt": "2026-12-08T01:53:16.366828+00:00"
       },
       "methods": [
         {
@@ -428047,6 +428752,14 @@
             {
               "name": "会话中指令更新（公共预览）",
               "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
+            },
+            {
+              "name": "SSD 隐式缓存（服务更新）",
+              "detail": "官方 12 月 4 日更新：可把从内存移出的前缀保存在加密 SSD，最长 12 小时（自创建起），可能提前淘汰，不保证命中或节省费用；不另收存储费。获批 ZDR 例外的项目仍仅用 RAM，store=false 不等于关闭隐式缓存。"
+            },
+            {
+              "name": "Office／OpenDocument 文件处理",
+              "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428081,9 +428794,25 @@
             {
               "label": "会话中指令更新（公共预览）（2026-12-04）",
               "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
+            },
+            {
+              "label": "12 月 4 日缓存更新",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "缓存机制与边界",
+              "url": "https://aistudio.google.com/docs/caching"
+            },
+            {
+              "label": "文件处理规范",
+              "url": "https://aistudio.google.com/docs/document-processing"
+            },
+            {
+              "label": "ZDR 与持久缓存",
+              "url": "https://aistudio.google.com/docs/zdr"
             }
           ],
-          "technicalUpdatedAt": "2026-12-04",
+          "technicalUpdatedAt": "2026-12-06",
           "priceHistory": [
             {
               "input": 2,
@@ -428095,7 +428824,8 @@
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
               "note": "Standard；输出含思考 tokens，工具费另计。上市优惠至 2026-11-30，12 月 1 日起 4 / 20；缓存 0.10 后为 0.20。"
             }
-          ]
+          ],
+          "serviceSpecificationObservedAt": "2026-12-05"
         },
         {
           "id": "gemini4-hydrogen",
@@ -428161,6 +428891,14 @@
             {
               "name": "会话中指令更新（公共预览）",
               "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
+            },
+            {
+              "name": "SSD 隐式缓存（服务更新）",
+              "detail": "官方 12 月 4 日更新：可把从内存移出的前缀保存在加密 SSD，最长 12 小时（自创建起），可能提前淘汰，不保证命中或节省费用；不另收存储费。获批 ZDR 例外的项目仍仅用 RAM，store=false 不等于关闭隐式缓存。"
+            },
+            {
+              "name": "Office／OpenDocument 文件处理",
+              "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428186,9 +428924,26 @@
             {
               "label": "会话中指令更新（公共预览）（2026-12-04）",
               "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
+            },
+            {
+              "label": "12 月 4 日缓存更新",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "缓存机制与边界",
+              "url": "https://aistudio.google.com/docs/caching"
+            },
+            {
+              "label": "文件处理规范",
+              "url": "https://aistudio.google.com/docs/document-processing"
+            },
+            {
+              "label": "ZDR 与持久缓存",
+              "url": "https://aistudio.google.com/docs/zdr"
             }
           ],
-          "technicalUpdatedAt": "2026-12-04"
+          "technicalUpdatedAt": "2026-12-06",
+          "serviceSpecificationObservedAt": "2026-12-05"
         },
         {
           "id": "gemini4-neon",
@@ -428254,6 +429009,14 @@
             {
               "name": "会话中指令更新（公共预览）",
               "detail": "12 月 3 日 Interactions API v1beta 增加 system_input，可在会话中更新系统指令并增删工具、保留提示缓存；这是服务协议变化，未证明底层权重更新。"
+            },
+            {
+              "name": "SSD 隐式缓存（服务更新）",
+              "detail": "官方 12 月 4 日更新：可把从内存移出的前缀保存在加密 SSD，最长 12 小时（自创建起），可能提前淘汰，不保证命中或节省费用；不另收存储费。获批 ZDR 例外的项目仍仅用 RAM，store=false 不等于关闭隐式缓存。"
+            },
+            {
+              "name": "Office／OpenDocument 文件处理",
+              "detail": "当前型号卡与文档列明 PDF、Office 和 OpenDocument；PDF 上限 1,000 页，Office／OpenDocument 上限 2,000 页或幻灯片，表格可处理值、公式和渲染图表。TXT／Markdown／HTML 仅按文本读取；这是服务支持范围，未证明底层模型重新训练。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428279,9 +429042,26 @@
             {
               "label": "会话中指令更新（公共预览）（2026-12-04）",
               "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
+            },
+            {
+              "label": "12 月 4 日缓存更新",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "缓存机制与边界",
+              "url": "https://aistudio.google.com/docs/caching"
+            },
+            {
+              "label": "文件处理规范",
+              "url": "https://aistudio.google.com/docs/document-processing"
+            },
+            {
+              "label": "ZDR 与持久缓存",
+              "url": "https://aistudio.google.com/docs/zdr"
             }
           ],
-          "technicalUpdatedAt": "2026-12-04"
+          "technicalUpdatedAt": "2026-12-06",
+          "serviceSpecificationObservedAt": "2026-12-05"
         },
         {
           "id": "gemini-decision1",
@@ -429092,7 +429872,7 @@
           "activeLabel": "3B",
           "architecture": "40 层混合 Gated DeltaNet／Qwen Sparse Attention＋MoE＋四分支门控残差",
           "context": "1M 服务／1,048,576 原生",
-          "contextNote": "模型卡原生长度 1,048,576；托管 API 总窗口 1,000,000，Batch 256K。输入与输出不能同时取各自最大值。",
+          "contextNote": "模型卡原生长度 1,048,576；托管 API 总窗口 1,000,000，输入与输出不能同时取各自最大值。此前 Batch 256K 说明已保留历史，新规格未再次明确。",
           "inputModalities": "文本、图像、视频",
           "outputModalities": "文本",
           "multimodal": "多模态理解",
@@ -429142,6 +429922,10 @@
             {
               "label": "模型配置",
               "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json"
+            },
+            {
+              "label": "当前服务区域与 Batch 规格",
+              "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b"
             }
           ],
           "innovation": "把 Qwen4 的混合注意力、n-gram 表与多分支残差落到可本地部署的较小 MoE 型号。",
@@ -429161,7 +429945,11 @@
             },
             {
               "name": "服务与基准限制",
-              "detail": "Batch File 在新加坡／北京可用，Batch Chat 仅北京；均限 256K。模型卡混合列外部排行榜与内部 Work360，本次未复现，也未把内部成绩当独立评估。"
+              "detail": "当前规格仅列北京支持 Batch inference／Batch Chat，新加坡不再列为可用；新页未单列 Batch 的 256K 上限，不继续作为当前限制。模型卡所列内部评测与独立榜单口径分开，本次未复现。"
+            },
+            {
+              "name": "新增美国弗吉尼亚区域",
+              "detail": "现行价目／限流表列新加坡、北京、法兰克福、香港、东京、弗吉尼亚；不同地区原价、缓存写入费和配额应分别查询。当前数字与已记录标准单价一致，保留旧价格依据日期。"
             }
           ],
           "technicalTopics": [
@@ -429177,7 +429965,19 @@
             "react"
           ],
           "technicalSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-          "notes": "首发按官方 12 月 4 日模型更新记录；仓库创建于前日不等于权重已公开。"
+          "notes": "首发按官方 12 月 4 日模型更新记录；仓库创建于前日不等于权重已公开。",
+          "technicalUpdatedAt": "2026-12-06",
+          "serviceSpecificationObservedAt": "2026-12-05",
+          "technicalHistory": [
+            {
+              "asOf": "2026-12-04",
+              "point": {
+                "name": "服务与基准限制",
+                "detail": "Batch File 在新加坡／北京可用，Batch Chat 仅北京；均限 256K。模型卡混合列外部排行榜与内部 Work360，本次未复现，也未把内部成绩当独立评估。"
+              },
+              "contextNote": "模型卡原生长度 1,048,576；托管 API 总窗口 1,000,000，Batch 256K。输入与输出不能同时取各自最大值。"
+            }
+          ]
         },
         {
           "id": "gemini4-live",
@@ -429357,7 +430157,7 @@
       ],
       "source": {
         "label": "113 个模型／服务版本",
-        "period": "2026-12-04：新增 5 个型号／服务版本，共 119 个；补充 GLM-5.4 API、当前报价与迁移状态，各条历史证据日期分别保留。",
+        "period": "12 月 5 日批次：119 个型号／服务版本不变，补充三项 Gemini 4 缓存／文档服务说明及 Qwen4-35B-A3B 区域修订；原始发布与价格日期保持。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -430368,7 +431168,7 @@
           "2026-11-30：Mistral Multimodal Embed 的法律目录列今日发布日期，但此前预览卡现为 404、模型目录已无该项，权重与独立报告未核实；保留候选，不能凭日期到达就计为发布。",
           "2026-12-04：Clipstral 的早期发布证据冲突已由正式发布、报告和开放权重解决。MiniMax M4 与 GLM-5.4 的 API 可用不等于权重已公开；Qwen4-35B-A3B 参数须包含模型卡另列部件。"
         ],
-        "executedAt": "2026-12-04T05:56:57.926469+00:00"
+        "executedAt": "2026-12-08T01:53:16.366828+00:00"
       },
       "methods": [
         {
@@ -430966,38 +431766,34 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
+    "completedOn": "2026-12-08",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-11-30",
-    "windowStart": "2026-11-23",
-    "windowEnd": "2026-12-04T05:33:00Z",
-    "papersAdded": 2,
+    "previousResearchCheck": "2026-12-04",
+    "windowStart": "2026-11-27",
+    "windowEnd": "2026-12-05T01:34:00Z",
+    "papersAdded": 0,
     "papersRevised": [
-      "loopres"
+      "verifiererror"
     ],
-    "modelsAdded": 5,
+    "papersCompared": [
+      "loopahead"
+    ],
+    "paperAwardsUpdated": 6,
+    "modelsAdded": 0,
     "modelsRevised": [
-      "glm54",
       "gemini4-carbon",
       "gemini4-neon",
       "gemini4-hydrogen",
-      "gemini25",
-      "gemini-omni12",
-      "gemini4",
-      "claude45",
-      "qwen-decision",
-      "qwen4-max",
-      "voxtral3-small-transcribe",
-      "voxtral3-mini-transcribe",
-      "voxtral3-realtime"
+      "qwen4-35b-a3b"
     ],
     "catalogAdded": 0,
-    "coverageNote": "从 12 月 1 日中断继续：日期 API 10 页 4,639 个 ID；11/12 月目录 12,850 个 ID，较上批新见 2,667，其中 61 条提交早于窗口。172 个已有 arXiv ID 中 3 项新修订，LoopRes v3 重点比较，其余保留待核。",
+    "catalogAwardsUpdated": 67,
+    "coverageNote": "日期窗口六页 2,861 个 ID；11／12 月目录去重 12,850 个，均未见上批之外新 ID。174 个既有 arXiv ID 未见新版本。只追加已核实技术／服务和奖项变化，保留历史待核队列。",
     "limitations": [
-      "新见元数据与历史未读队列保留，不计入已整理论文；会议 PDF 修订另存候选。",
-      "部分来源限流、403或页面不完整；不把失败源和旧数据标成当日已核。",
-      "MiniMax M4／GLM-5.4 权重仍未核实开放，首次开放日期及 3 篇旧论文署名等继续待核。",
-      "浏览器交互未测试；执行实际组件 SSR、筛选／时间线、Data 源构建及线上完整包校验。"
+      "本批 arXiv 检索固定截止 12 月 5 日 01:34 UTC；12 月 6 日补完核读与失败源重试，12 月 8 日完成发布准备，不代表覆盖至发布时刻的全部新论文。",
+      "部分官方入口不可读；MiniMax M4 与 GLM-5.4 开放权重、3 篇论文机构等仍待核。",
+      "浏览器交互未测试；使用实际组件 SSR、筛选与时间线逻辑、Data 源构建和线上完整文件哈希验收。"
     ]
   },
   "affiliationEnrichment": {

@@ -1,7 +1,7 @@
 {
   "appId": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
-  "dataGeneratedAt": "2026-12-04T05:56:57.926469+00:00",
-  "snapshotSha256": "96f07b584779a8a4e416326d42c0029d9a82ce319c57ef07f97ffcbf1a9b48aa",
+  "dataGeneratedAt": "2026-12-08T01:56:36.697579+00:00",
+  "snapshotSha256": "b0399466c64b707474d52bfe1f84f8ebf388a675e298074fe5a236bacdf77d83",
   "counts": {
     "papers": 237,
     "directions": 16,
