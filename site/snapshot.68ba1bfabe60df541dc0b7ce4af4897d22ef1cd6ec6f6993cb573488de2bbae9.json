@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-09T01:42:45.599187+00:00",
+  "generatedAt": "2026-12-11T08:50:36.949803+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -18303,7 +18303,7 @@
         },
         {
           "id": "stepjepa",
-          "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models",
+          "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models",
           "zh": "用步骤级预测目标学习潜在推理",
           "titleZh": "用步骤级预测目标学习潜在推理",
           "short": "StepJEPA",
@@ -18320,13 +18320,13 @@
             "world"
           ],
           "url": "https://arxiv.org/abs/2611.40377",
-          "summary": "将每个有标注的逻辑步骤压缩为少量连续向量，用同一个因果 Transformer 预测下一步表征、决定何时停止并生成答案。JEPA 目标、防坍缩正则和多步自回馈训练改善部分深度外推任务；结果仍集中在 19M–164M 小模型，不能视作大模型通用推理突破。",
+          "summary": "将逻辑步骤编码为连续向量，以 JEPA 预测下一步表征，配合步骤解码和自适应停止。v3 将实验扩展至 1B，加入匹配训练预算与多种捷径审计；深度外推和效率有优势，但自然语言数学准确率仍低于显式 CoT。",
           "why": "把潜在思维链、表征预测和自适应计算连接起来，并通过去掉 JEPA 的匹配对照检查训练目标的作用。",
-          "limit": "需要按步骤分段的训练轨迹，多角色编码和自回馈增加训练成本。主要是小模型和受控任务；深度外推仍会漂移，19M 的部分长迷宫／细胞自动机测试为零。MSE 可能平均掉多个合法下一步；未验证前沿大模型或真实物理世界建模。",
+          "limit": "仍需要分段步骤监督，多角色编码与自回馈增加训练成本；最高主实验为 1B，不能外推到前沿大模型。确定性 MSE、超出训练数值范围及长链漂移仍有限制。可解码的步骤不保证完整解释内部状态；速度依赖硬件、缓存与批量。",
           "award": "",
           "awardUrl": "",
-          "depth": "正文重点核读（方法、实验设置、主要结果及局限）；未复现",
-          "verification": "2026-12-04 核读 v1 所列正文；未核实会议录用。",
+          "depth": "正文重点核读 v3（方法、主实验表、机制分析与局限）；未复现",
+          "verification": "2026-12-11 对比 v1 与 12 月 9 日提交的 v3，重点核读扩展实验、匹配基线、缓存计时与局限；未核实会议录用。",
           "extra": [
             {
               "label": "核读原文 v1",
@@ -18347,6 +18347,10 @@
             {
               "label": "关联阅读",
               "url": "https://arxiv.org/abs/2611.31094"
+            },
+            {
+              "label": "本次核读 v3",
+              "url": "https://arxiv.org/html/2611.40377v3"
             }
           ],
           "categories": "推理与验证 · 架构与生成范式 · 效率与优化 · 能力机理与理论 · 世界模型与规划",
@@ -18362,13 +18366,13 @@
           "datePrecision": "日",
           "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
           "dateSource": "https://arxiv.org/abs/2611.40377",
-          "verifiedAt": "2026-12-04",
-          "reviewedVersion": "v1",
+          "verifiedAt": "2026-12-11",
+          "reviewedVersion": "v3",
           "technicalPoints": [
-            "一个共享因果骨干承担步骤编码、潜在预测、步骤解码和答案读出；每步通常压成 2–3 个向量，使用停止梯度目标与 SIGReg 防止表征坍缩。",
-            "训练包含预测轨迹自回馈、步骤重建和停止头；测试可在潜在空间逐步运行，按需解码思路，而非必须输出完整文字思维链。",
-            "124M GPT-2＋LoRA 的 GSM8k：自适应版准确率 44.96%，显式 CoT 为 43.06%，固定预算 PCCoT 为 48.60%；不是所有基线都被超过。",
-            "同一 A100、batch=1、fp32 的 300 例计时：自适应版 66.1 ms，显式 CoT 195.2 ms；并行 Jacobi 为 50.8 ms，但准确率降至 41.62%。输出 token 数不能替代前向计算量。"
+            "保留共享骨干的步骤编码、潜在预测、步骤解码和答案读出；v3 加入 1B Llama-3.2，并用直接回答、打乱／清零潜在状态等检查捷径。",
+            "v3 Table 2 的三种子匹配 LoRA 实验：GSM8k 上 124M 为 45.4±0.5%，1B 为 46.7±0.8%；显式 CoT 分别为 48.5±1.3%／62.0±0.8%。胜过所测潜在基线不等于胜过显式 CoT。",
+            "v3 Table 3 在 A100-40GB、fp32、合并 LoRA 下，增量 KV 缓存使 124M 的 batch=1／64 单题延迟为 67.7／4.11 ms，对比 CoT 195.2／9.88 ms，约 2.9／2.4 倍；不将前向次数减少直接等同实际速度。",
+            "v3 的基线配方与多种子结果已重整，旧 v1 数值存于版本记录，不能跨版本拼成同一对照。JEPA 消融并非所有设置均提升，推理链解码可见错误与答案读出不一致。"
           ],
           "institutions": [
             {
@@ -18390,16 +18394,57 @@
             {
               "label": "原文 v1 作者署名",
               "url": "https://arxiv.org/html/2611.40377v1"
+            },
+            {
+              "label": "v3 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2611.40377v3"
             }
           ],
-          "affiliationsCheckedAt": "2026-12-04",
-          "affiliationsVerifiedAt": "2026-12-04",
+          "affiliationsCheckedAt": "2026-12-11",
+          "affiliationsVerifiedAt": "2026-12-11",
           "affiliationNote": "依据原文署名，不从邮箱或现职推断；列出单位不表示牵头贡献。",
           "relatedPaperIds": [
             "cot",
             "lora",
             "vjepa2",
             "loopres"
+          ],
+          "revisionHistory": [
+            {
+              "reviewedVersion": "v1",
+              "verifiedAt": "2026-12-04",
+              "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models",
+              "summary": "将每个有标注的逻辑步骤压缩为少量连续向量，用同一个因果 Transformer 预测下一步表征、决定何时停止并生成答案。JEPA 目标、防坍缩正则和多步自回馈训练改善部分深度外推任务；结果仍集中在 19M–164M 小模型，不能视作大模型通用推理突破。",
+              "limit": "需要按步骤分段的训练轨迹，多角色编码和自回馈增加训练成本。主要是小模型和受控任务；深度外推仍会漂移，19M 的部分长迷宫／细胞自动机测试为零。MSE 可能平均掉多个合法下一步；未验证前沿大模型或真实物理世界建模。",
+              "technicalPoints": [
+                "一个共享因果骨干承担步骤编码、潜在预测、步骤解码和答案读出；每步通常压成 2–3 个向量，使用停止梯度目标与 SIGReg 防止表征坍缩。",
+                "训练包含预测轨迹自回馈、步骤重建和停止头；测试可在潜在空间逐步运行，按需解码思路，而非必须输出完整文字思维链。",
+                "124M GPT-2＋LoRA 的 GSM8k：自适应版准确率 44.96%，显式 CoT 为 43.06%，固定预算 PCCoT 为 48.60%；不是所有基线都被超过。",
+                "同一 A100、batch=1、fp32 的 300 例计时：自适应版 66.1 ms，显式 CoT 195.2 ms；并行 Jacobi 为 50.8 ms，但准确率降至 41.62%。输出 token 数不能替代前向计算量。"
+              ],
+              "sources": [
+                {
+                  "label": "核读原文 v1",
+                  "url": "https://arxiv.org/html/2611.40377v1"
+                },
+                {
+                  "label": "关联阅读",
+                  "url": "https://arxiv.org/abs/2201.11903"
+                },
+                {
+                  "label": "关联阅读",
+                  "url": "https://arxiv.org/abs/2106.09685"
+                },
+                {
+                  "label": "关联阅读",
+                  "url": "https://arxiv.org/abs/2506.09985"
+                },
+                {
+                  "label": "关联阅读",
+                  "url": "https://arxiv.org/abs/2611.31094"
+                }
+              ]
+            }
           ]
         },
         {
@@ -19022,11 +19067,209 @@
             "memrl",
             "doubtmem"
           ]
+        },
+        {
+          "id": "mini-frontier-lab",
+          "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+          "zh": "用完整训练链评估 AI 研发 Agent",
+          "titleZh": "用完整训练链评估 AI 研发 Agent",
+          "short": "Mini-Frontier-Lab",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 244,
+          "tags": [
+            "agents",
+            "eval",
+            "data",
+            "post"
+          ],
+          "url": "https://arxiv.org/abs/2612.17333",
+          "summary": "把预训练、中期训练、SFT、RL、RLHF 等研发任务串成环境链，让前一任务的模型、数据或脚本成为后一任务的输入。29 项开放式任务在单个八 GPU 节点上运行，以专家定义的前沿标准衡量 Agent 是否超越已有方案。",
+          "why": "将短代码任务扩展到长时间真实训练流程，并区分达到前沿标准的比例和离标准还有多远；适合研究自动化研发的能力边界。A 为编辑性阅读优先级。",
+          "limit": "任务限单节点、公开方法和固定预算；不能代表多机训练故障或完整自主科研。每模型每任务仅两次运行，前六名连续分数区间重叠，不宜断言确定排序。前沿标准将动态提高，跨期比较需要重评分；未核实顶会录用。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-11 核读 v1 正文相关章节及 PDF 首页署名；排版模板或版权脚注不作为会议录用证据。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.17333v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.17333v1"
+            }
+          ],
+          "categories": "Agent 与工具 · 评测与可靠性 · 预训练与数据 · 后训练与对齐",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-10",
+          "submissionDate": "2026-12-10",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.17333",
+          "verifiedAt": "2026-12-11",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "八个模型配各自厂商 Agent 框架，共 464 次任务试验、3,390 Agent 小时；离线执行后封存产物，在独立容器以隐藏评分器评估。",
+            "最高达到前沿标准的比例为 3.4%，即 Fable 5.2 的 58 次试验中两次；这不是所有任务一般成功率，也不等于训练完整模型的成功率。",
+            "五阶段 full-loop 另由七个 Agent 执行，总预算 54 小时；五个产出可用的约 0.97–2.14B 对话模型，仍远非从零研发前沿模型。",
+            "连续 Frontier score 衡量相对基线与专家标准的进展；任务差异大于模型间差异，后续需区分框架贡献、模型贡献和算力投入。"
+          ],
+          "institutions": [
+            {
+              "id": "meta",
+              "name": "Meta / Facebook AI",
+              "nameEn": "Meta / Facebook AI / FAIR",
+              "type": "company"
+            },
+            {
+              "id": "stanford",
+              "name": "斯坦福大学",
+              "nameEn": "Stanford University",
+              "type": "university"
+            },
+            {
+              "id": "berkeley",
+              "name": "加州大学伯克利分校",
+              "nameEn": "University of California, Berkeley / UC Berkeley / UCB",
+              "type": "university"
+            },
+            {
+              "id": "princeton",
+              "name": "普林斯顿大学",
+              "nameEn": "Princeton University",
+              "type": "university"
+            },
+            {
+              "id": "washington",
+              "name": "华盛顿大学",
+              "nameEn": "University of Washington",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "Meta / Facebook AI · 斯坦福大学 · 加州大学伯克利分校 · 普林斯顿大学 · 华盛顿大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.17333v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-11",
+          "affiliationsVerifiedAt": "2026-12-11",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "hilo-rd",
+            "dgm",
+            "react"
+          ]
+        },
+        {
+          "id": "opsd-automatisation",
+          "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+          "zh": "自蒸馏为何缩短思考却损害迁移",
+          "titleZh": "自蒸馏为何缩短思考却损害迁移",
+          "short": "OPSD Automatisation",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 245,
+          "tags": [
+            "post",
+            "reason",
+            "mechanism",
+            "safety"
+          ],
+          "url": "https://arxiv.org/abs/2612.17319",
+          "summary": "固定训练目标，改变仅教师可见的答案、解题过程或模型采样轨迹，分析在线自蒸馏何时导致过度缩短推理。模型自身轨迹引发的退化最明显；缩短后的学生更难按题目难度分配计算，也更依赖外部上下文。",
+          "why": "通过等长度轨迹与 SFT 等对照，把推理效率、难度迁移和上下文安全放到同一实验中。自动化类比是作者解释框架，不是模型具有人的认知机制的证据。A 为编辑性建议。",
+          "limit": "只研究 Qwen3-8B 与 Gemma-4-E4B、筛选过的数学训练题及冻结教师的对称 JS 目标，不能泛化到所有 OPSD 配方。安全测试选取能构造不安全参考的子集，并依赖模型裁判，不是真实部署攻击率。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-11 核读 v1 正文相关章节及 PDF 首页署名；排版模板或版权脚注不作为会议录用证据。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.17319v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.17319v1"
+            }
+          ],
+          "categories": "后训练与对齐 · 推理与验证 · 能力机理与理论 · 安全、隐私与遗忘",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-10",
+          "submissionDate": "2026-12-10",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.17319",
+          "verifiedAt": "2026-12-11",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "4,765 道训练题、300 道保留题；教师上下文比较答案、完整解答、自身正确或未筛选轨迹、其他模型轨迹及等长度自身轨迹。",
+            "OPSD 对学生自身采样逐 token 匹配有特权上下文的教师分布；SFT 直接模仿同样正确轨迹却不出现同等缩短，说明上下文的使用方式也重要。",
+            "在 AIME、ZebraLogic 和 MBPP+ 检查准确率、推理长度与任务难度；缩短本身不必然有害，但自身轨迹组的难题和域外任务更易退化。",
+            "数学训练后，较丰富上下文组更容易被恶意参考影响；作者用配对提示 bootstrap 区分变化，未将无恶意上下文时的安全性下降当作普遍结论。"
+          ],
+          "institutions": [
+            {
+              "id": "mannheim",
+              "name": "曼海姆大学",
+              "nameEn": "University of Mannheim",
+              "type": "university"
+            },
+            {
+              "id": "cohere",
+              "name": "Cohere",
+              "nameEn": "Cohere",
+              "type": "company"
+            },
+            {
+              "id": "princeton",
+              "name": "普林斯顿大学",
+              "nameEn": "Princeton University",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "曼海姆大学 · Cohere · 普林斯顿大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.17319v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-11",
+          "affiliationsVerifiedAt": "2026-12-11",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "waypoint-opd",
+            "training-free-opd",
+            "r1"
+          ]
         }
       ],
       "source": {
-        "label": "243 篇精选论文（96 篇 2026 会议、81 篇预印本／报告、66 篇历史）",
-        "period": "12 月 9 日新增混合视觉缓存、幻觉严重程度和 GUI 记忆漂移三篇正文重点核读；幻觉严重程度由 NeurIPS 官方确认收录。",
+        "label": "245 篇精选论文（96 篇 2026 会议、83 篇预印本／报告、66 篇历史）",
+        "period": "12 月 11 日补查：新增 Mini-Frontier-Lab、OPSD Automatisation 两篇预印本，重点核读 StepJEPA v3 扩展与更正；未整体重标旧文献日期。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -20576,6 +20819,14 @@
           {
             "label": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
             "url": "https://arxiv.org/abs/2612.11614"
+          },
+          {
+            "label": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+            "url": "https://arxiv.org/abs/2612.17333"
+          },
+          {
+            "label": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+            "url": "https://arxiv.org/abs/2612.17319"
           }
         ],
         "filters": [
@@ -20663,7 +20914,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-09T01:42:45.599187+00:00"
+        "executedAt": "2026-12-11T08:50:36.949803+00:00"
       },
       "methods": [
         {
@@ -20921,8 +21172,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09",
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -20936,8 +21187,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09",
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -20951,8 +21202,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09"
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11"
         },
         {
           "id": "icml26",
@@ -20965,8 +21216,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09"
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11"
         },
         {
           "id": "neurips26",
@@ -20979,8 +21230,8 @@
           "status": "已检索官方目录",
           "curatedCount": 12,
           "coverage": "本次官网 9,141 个唯一 Poster 链接；已整理 12 篇论文；比上次链接快照少 1 条，未据此删除旧索引或推断撤稿。",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09",
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -20994,8 +21245,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-09",
-          "lastAttemptAt": "2026-12-09"
+          "checkedAt": "2026-12-11",
+          "lastAttemptAt": "2026-12-11"
         },
         {
           "id": "emnlp26",
@@ -21008,12 +21259,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-09",
+          "checkedAt": "2026-12-11",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-09"
+          "lastAttemptAt": "2026-12-11"
         },
         {
           "id": "uist26",
@@ -21031,7 +21282,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 9 日复查官方目录；Anthology Git blobs 未变，NeurIPS 原列表补入一条此前标题初筛未收录的已核读论文，非本日新录用。",
+        "period": "12 月 11 日复查官方目录，Anthology Git blobs、ICLR／ICML／NeurIPS 题名链接未变；COLM 登录跳转不计为论文变化。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -21087,7 +21338,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-09T01:42:45.599187+00:00"
+        "executedAt": "2026-12-11T08:50:36.949803+00:00"
       },
       "methods": [
         {
@@ -419065,8 +419316,8 @@
         }
       ],
       "source": {
-        "label": "20,606 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "12 月 9 日目录共 20,607 条；补入 NeurIPS 幻觉严重程度论文并关联正文整理，其余既有 ID 保留。",
+        "label": "20,607 条官方会议目录候选；题目初筛与精选摘要分开计数",
+        "period": "12 月 11 日复查，保持 20,607 条及旧 ID；修正来源标签仍写 20,606 的滞后文案。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -419139,7 +419390,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-09T01:42:45.599187+00:00"
+        "executedAt": "2026-12-11T08:50:36.949803+00:00"
       },
       "methods": [
         {
@@ -421293,6 +421544,10 @@
             {
               "label": "Messages API：线程、过期与价格边界",
               "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
           "parameterLabel": "未公开",
@@ -421316,6 +421571,14 @@
             {
               "name": "能力／成本取舍",
               "detail": "官方用任务成本和不同 effort 衡量提升；未公开其参数、专家路由或蒸馏配方。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -421325,7 +421588,9 @@
           ],
           "technicalSource": "https://www.anthropic.com/claude-haiku-5-5",
           "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。",
-          "serviceRevisionCheckedAt": "2026-11-03"
+          "serviceRevisionCheckedAt": "2026-11-03",
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "year": "2026",
@@ -421397,6 +421662,10 @@
             {
               "name": "推理预算接口取值",
               "detail": "官方更新记录补列 10 月 29 日起 reasoning_effort 只接受 low、medium、high；评测框架的 max 配置名不能当成同名 API 参数支持。此次补录不改变模型首发或权重开放日。"
+            },
+            {
+              "name": "型号当前状态补核",
+              "detail": "当前官方型号页明确标记 GA；记录为 12 月 11 日观察到的可用状态，未从标签反推 GA 生效日，保留首次发布和权重开放日期。"
             }
           ],
           "relatedPaperIds": [
@@ -421444,6 +421713,10 @@
             {
               "label": "官方接口更新记录",
               "url": "https://docs.mistral.ai/resources/changelogs"
+            },
+            {
+              "label": "当前官方型号规格",
+              "url": "https://docs.mistral.ai/models/mistral-large-4-0"
             }
           ],
           "priceHistory": [
@@ -421472,8 +421745,10 @@
           "parameterDisclosureCheckedAt": "2026-10-28",
           "openStatusCheckedAt": "2026-11-02",
           "weightsReleaseDate": "2026-10-29",
-          "technicalUpdatedAt": "2026-12-08",
-          "serviceSpecificationObservedAt": "2026-12-08"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11",
+          "availabilityStatus": "GA",
+          "availabilityStatusObservedAt": "2026-12-11"
         },
         {
           "year": "2026",
@@ -421903,6 +422178,10 @@
             {
               "label": "Messages API：线程、过期与价格边界",
               "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
           "parameterLabel": "未公开",
@@ -421926,6 +422205,14 @@
             {
               "name": "任务 token 效率",
               "detail": "单价相近时，通过更少 token 和较快生成降低任务成本；尚无公开架构解释。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -421935,7 +422222,9 @@
           ],
           "technicalSource": "https://www.anthropic.com/claude-sonnet-5-5",
           "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。",
-          "serviceRevisionCheckedAt": "2026-11-03"
+          "serviceRevisionCheckedAt": "2026-11-03",
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "gpt6sol",
@@ -422206,6 +422495,10 @@
             {
               "label": "Messages API：线程、过期与价格边界",
               "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
           "parameterLabel": "未公开",
@@ -422233,6 +422526,14 @@
             {
               "name": "快速模式正式开放（10 月 15 日）",
               "detail": "沿用相同权重与能力，变更推理服务配置；官方称输出 token 吞吐最高为标准速度的 2.5 倍，不是首 token 延迟或端到端耗时保证。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -422252,7 +422553,9 @@
             "asOf": "2026-10-16",
             "url": "https://platform.claude.com/docs/en/about-claude/pricing"
           },
-          "serviceRevisionCheckedAt": "2026-11-03"
+          "serviceRevisionCheckedAt": "2026-11-03",
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "grok47",
@@ -423282,6 +423585,10 @@
             {
               "label": "API 价格来源",
               "url": "https://www.anthropic.com/news/claude-sonnet-5"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
           "parameterLabel": "未公开",
@@ -423305,6 +423612,14 @@
             {
               "name": "Agent 行为评测",
               "detail": "系统卡跟踪不期望行为及任务边界；并未公开可复现的完整训练方法。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -423314,7 +423629,9 @@
             "centaur"
           ],
           "technicalSource": "https://www.anthropic.com/news/claude-sonnet-5",
-          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。"
+          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。 该版本未公开足以复现的内部架构和训练配方，以下重点是已公布的能力与服务变化。",
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "seed21",
@@ -428556,6 +428873,10 @@
             {
               "name": "服务与计费边界",
               "detail": "Flash 按输入和输出 token 分别计价，不沿用 Plus 的字符计价单位。"
+            },
+            {
+              "name": "12 月 9 日欧洲区域开放",
+              "detail": "新增德国法兰克福 EU 范围。统一价表列输入／输出 0.23／1.87 美元/百万 tokens；原新加坡价格未变。降噪、混响鲁棒性改善为服务公告描述，未披露新训练配方。"
             }
           ],
           "technicalDisclosure": "接口能力披露；内部架构未披露",
@@ -428580,8 +428901,18 @@
             {
               "label": "价格与计费单位",
               "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+            },
+            {
+              "label": "区域发布说明",
+              "url": "https://docs.qwencloud.com/changelog/models"
+            },
+            {
+              "label": "统一价格表",
+              "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "gpt62-astra",
@@ -428647,6 +428978,10 @@
             {
               "name": "11 月 24 日：医疗服务配置",
               "detail": "gpt-6.2-astra-healthcare 在 Responses API 中配套临床问答执行配置，联网时检索专用医学来源索引。Standard／Short 全球端点输入／输出为 $8 / $40、缓存输入 $0.4／百万 tokens（11 月 25 日价目；优惠至少到 12 月 31 日），地区附加费和工具费另计。该配置不表示底层重新训练，也不覆盖原通用 API 价。"
+            },
+            {
+              "name": "跨传输的图像缓存复用",
+              "detail": "提示缓存指南补充：同一工具图像历史从 WebSocket 切换 HTTP 时，auto 的图像压缩设置可能不同。读取前次有效 image.context_compression 并显式保持 enabled／disabled、保留原图可改善前缀匹配，但不保证命中；不支持压缩的型号拒绝 enabled。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428676,6 +429011,10 @@
             {
               "label": "医疗配置分档价目",
               "url": "https://developers.openai.com/api/docs/pricing"
+            },
+            {
+              "label": "图像压缩与缓存说明",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
             }
           ],
           "serviceConfigurations": [
@@ -428708,7 +429047,8 @@
               ]
             }
           ],
-          "technicalUpdatedAt": "2026-11-25"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "gpt62-sol",
@@ -428774,6 +429114,10 @@
             {
               "name": "11 月 24 日：医疗服务配置",
               "detail": "gpt-6.2-sol-healthcare 在 Responses API 中配套临床问答执行配置，联网时检索专用医学来源索引。Standard／Short 全球端点输入／输出为 $2 / $10、缓存输入 $0.1／百万 tokens（11 月 25 日价目；优惠至少到 12 月 31 日），地区附加费和工具费另计。该配置不表示底层重新训练，也不覆盖原通用 API 价。"
+            },
+            {
+              "name": "跨传输的图像缓存复用",
+              "detail": "提示缓存指南补充：同一工具图像历史从 WebSocket 切换 HTTP 时，auto 的图像压缩设置可能不同。读取前次有效 image.context_compression 并显式保持 enabled／disabled、保留原图可改善前缀匹配，但不保证命中；不支持压缩的型号拒绝 enabled。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -428803,6 +429147,10 @@
             {
               "label": "医疗配置分档价目",
               "url": "https://developers.openai.com/api/docs/pricing"
+            },
+            {
+              "label": "图像压缩与缓存说明",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
             }
           ],
           "serviceConfigurations": [
@@ -428835,7 +429183,8 @@
               ]
             }
           ],
-          "technicalUpdatedAt": "2026-11-25"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "gpt6-cyber",
@@ -429158,6 +429507,14 @@
             {
               "name": "工具与持续思考约束",
               "detail": "持续开启 adaptive thinking；不能强制指定某个工具。旧 computer_20251124 工具在多数平台需迁移为新 toolset（Bedrock 例外）。这些是服务兼容条件，非底层架构披露。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -429183,9 +429540,14 @@
             {
               "label": "5.2 专属指南：前缀／推理块／工具变化",
               "url": "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
-          "technicalUpdatedAt": "2026-11-24"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "claude-mythos52",
@@ -429255,6 +429617,14 @@
             {
               "name": "工具与持续思考约束",
               "detail": "持续开启 adaptive thinking；不能强制指定某个工具。旧 computer_20251124 工具在多数平台需迁移为新 toolset（Bedrock 例外）。这些是服务兼容条件，非底层架构披露。"
+            },
+            {
+              "name": "异步工具调用支持",
+              "detail": "12 月 9 日发布的 Messages API 异步工具允许先回 tool_result status=running，Claude 可继续工作，最终结果稍后送入。需要声明 wait 工具；任务执行、状态和等待由客户端管理，不是服务端自动并行运行工具。"
+            },
+            {
+              "name": "异步工具的服务边界",
+              "detail": "官方可用表明确支持本型号；云平台和接口有差异，HIPAA-ready 组织不可用。普通无 message thread 的调用不额外引入存储；线程仍适用自身保留规则。此为 API 能力，不是新权重发布。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -429280,9 +429650,14 @@
             {
               "label": "5.2 专属指南：前缀／推理块／工具变化",
               "url": "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
+            },
+            {
+              "label": "异步工具规格与型号可用表",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
             }
           ],
-          "technicalUpdatedAt": "2026-11-24"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11"
         },
         {
           "id": "gemini4-carbon",
@@ -429912,7 +430287,7 @@
             },
             {
               "name": "旧 1.1 ID 的服务迁移",
-              "detail": "12 月 3 日起官方退役文档将旧 1.1 请求列为路由至 1.2，按 1.2 计费；保留 1.2 原始发布日期和价格核验日。"
+              "detail": "官方最新记录将旧 gemini-omni-1.1-flash 路由至 1.2 的生效日修订为 2026-12-10，按 1.2 费率，AI Studio 不再可选 1.1。旧文档曾写 12 月 3 日，本次以新版说明更正，不改 1.2 首发日或旧价格依据日。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -429937,9 +430312,22 @@
             {
               "label": "旧 1.1 ID 的服务迁移（2026-12-04）",
               "url": "https://aistudio.google.com/docs/deprecations"
+            },
+            {
+              "label": "12 月 10 日迁移修订",
+              "url": "https://aistudio.google.com/docs/changelog"
             }
           ],
-          "technicalUpdatedAt": "2026-12-04"
+          "technicalUpdatedAt": "2026-12-11",
+          "serviceSpecificationObservedAt": "2026-12-11",
+          "apiRoutingChange": {
+            "fromModel": "gemini-omni-1.1-flash",
+            "toModel": "gemini-omni-1.2-flash",
+            "effective": "2026-12-10",
+            "previouslyReported": "2026-12-03",
+            "observedAt": "2026-12-11",
+            "source": "https://aistudio.google.com/docs/changelog"
+          }
         },
         {
           "id": "qwen4-max",
@@ -431627,11 +432015,179 @@
           ],
           "technicalSource": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
           "notes": ""
+        },
+        {
+          "id": "gemini-transcribe1",
+          "name": "Gemini Transcribe 1",
+          "vendor": "Google DeepMind",
+          "releaseDate": "2026-12-10",
+          "year": "2026",
+          "dateBasis": "官方 2026-12-10 API 发布记录",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "内部训练架构未披露",
+          "context": "输入 1,048,576 tokens",
+          "contextNote": "最大输出 262,144；普通转写／词级时间戳最长 8 小时，启用说话人分离时最长 15 分钟。",
+          "inputModalities": "音频",
+          "outputModalities": "文本转写",
+          "multimodal": "音频理解",
+          "openness": "闭源 API",
+          "license": "Google API 服务条款；未核实开放权重许可",
+          "openNote": "官方材料仅确认服务可用，未核实权重开放。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "reportType": "官方型号与接口规格；独立训练报告未核实",
+          "releaseUrl": "https://aistudio.google.com/docs/changelog",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "price": {
+            "input": 1.25,
+            "output": 7.5,
+            "currency": "USD",
+            "basis": "Google Gemini API Standard 付费层；输入输出分项",
+            "unit": "每百万音频输入／文本输出 tokens",
+            "asOf": "2026-12-11",
+            "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+            "note": "付费层每百万音频输入／文本输出 tokens 分别 1.25／7.50 美元；官方按每秒 25 音频 token、每分钟 175 文本 token 估算综合每分钟 0.0032 美元，实际随 token 数变化。免费层受配额及数据条款约束。"
+          },
+          "priceLabel": "USD 1.25 / 7.50；约 0.0032/分钟",
+          "verifiedAt": "2026-12-11",
+          "specificationCheckedAt": "2026-12-11",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方型号与价格",
+              "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+            },
+            {
+              "label": "发布记录",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "转写接口与限制",
+              "url": "https://aistudio.google.com/docs/transcribe"
+            }
+          ],
+          "innovation": "面向真实音频的专用转写服务，支持术语提示与语音修改已有文字。",
+          "generationChange": "12 月 10 日发布，作为 Gemini 3.5 Transcribe 的兼容升级；未披露参数、权重或完整训练报告。",
+          "technicalPoints": [
+            {
+              "name": "输入与语种",
+              "detail": "预录音频支持最多 93 种语言及语码切换，普通转写和词级时间戳可处理最长 8 小时。"
+            },
+            {
+              "name": "配置能力",
+              "detail": "最多 1,000 术语提示，verbatim 模式支持词级时间戳及最多八位说话人；说话人分离限 15 分钟，不能延用普通转写的八小时上限。"
+            },
+            {
+              "name": "Smart 模式限制",
+              "detail": "Smart 模式格式化并用语音指令修改 source_text（最多 64 KiB）；与时间戳和说话人分离不兼容。"
+            },
+            {
+              "name": "部署与费用",
+              "detail": "官方规格不支持 Batch、缓存、工具调用或 thinking；每分钟费率是按音频及文本 token 假设估算，非固定按分钟账单。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "language"
+          ],
+          "relatedPaperIds": [
+            "audio-text-first"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "notes": ""
+        },
+        {
+          "id": "gemini-transcribe-live1",
+          "name": "Gemini Transcribe Live 1",
+          "vendor": "Google DeepMind",
+          "releaseDate": "2026-12-10",
+          "year": "2026",
+          "dateBasis": "官方 2026-12-10 API 发布记录",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露／不适用",
+          "architecture": "内部训练架构未披露",
+          "context": "输入 32,768 tokens",
+          "contextNote": "最大输出 8,192；连续流式会话最长 10 分钟，非输入与输出相加的窗口。",
+          "inputModalities": "流式音频",
+          "outputModalities": "文本转写",
+          "multimodal": "音频理解",
+          "openness": "闭源 API",
+          "license": "Google API 服务条款；未核实开放权重许可",
+          "openNote": "官方材料仅确认服务可用，未核实权重开放。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+          "reportType": "官方型号与接口规格；独立训练报告未核实",
+          "releaseUrl": "https://aistudio.google.com/docs/changelog",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+          "price": {
+            "input": 2.5,
+            "output": 15,
+            "currency": "USD",
+            "basis": "Google Gemini API Standard 付费层；输入输出分项",
+            "unit": "每百万音频输入／文本输出 tokens",
+            "asOf": "2026-12-11",
+            "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+            "note": "付费层每百万音频输入／文本输出 tokens 分别 2.50／15.00 美元；官方按每秒 25 音频 token、每分钟 175 文本 token 估算综合每分钟 0.0064 美元，实际随 token 数变化。免费层受配额及数据条款约束。"
+          },
+          "priceLabel": "USD 2.50 / 15.00；约 0.0064/分钟",
+          "verifiedAt": "2026-12-11",
+          "specificationCheckedAt": "2026-12-11",
+          "technicalDisclosure": "能力与服务披露；未公开完整训练方法",
+          "technicalNote": "核读官方发布、型号与价目；未调用 API，未复现厂商能力宣称。关联论文为概念阅读，不推断采用。",
+          "sources": [
+            {
+              "label": "官方型号与价格",
+              "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+            },
+            {
+              "label": "发布记录",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "转写接口与限制",
+              "url": "https://aistudio.google.com/docs/live-api/live-transcribe"
+            }
+          ],
+          "innovation": "面向真实音频的专用转写服务，支持术语提示与语音修改已有文字。",
+          "generationChange": "12 月 10 日发布，作为 Gemini 3.5 Transcribe Live 的兼容升级；未披露参数、权重或完整训练报告。",
+          "technicalPoints": [
+            {
+              "name": "输入与语种",
+              "detail": "支持 8／16 kHz PCM、88 种语言及语码切换，面向电话和噪声场景；延迟和准确率改善是厂商宣称。"
+            },
+            {
+              "name": "配置能力",
+              "detail": "最多 1,000 术语提示；自动／混合／手动 VAD，返回中间及最终文本。Live 不支持说话人分离或词级时间戳。"
+            },
+            {
+              "name": "Smart 模式限制",
+              "detail": "可跨轮用 source_text 做语音编辑，虽接受最多 64 KiB，单轮仍受 8,192 输出 token 限制，长文可能截断。"
+            },
+            {
+              "name": "部署与费用",
+              "detail": "官方规格不支持 Batch、缓存、工具调用或 thinking；每分钟费率是按音频及文本 token 假设估算，非固定按分钟账单。"
+            }
+          ],
+          "technicalTopics": [
+            "multi",
+            "language"
+          ],
+          "relatedPaperIds": [
+            "audio-text-first"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+          "notes": ""
         }
       ],
       "source": {
-        "label": "128 个模型／服务版本",
-        "period": "12 月 9 日补入 12 月 8 日发布的 Nano Banana 3、Qwen-Audio-3.1-Understanding；历史补录 Qwen3.7-Plus、Qwen3.8-Flash、Qwen3.7-Text-Embedding，修订四项既有服务说明。",
+        "label": "130 个模型／服务版本",
+        "period": "新增 12 月 10 日发布的 Gemini Transcribe 1／Live 1；11 个既有模型条目修订接口、区域、当前状态或迁移生效日。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -432649,6 +433205,14 @@
           {
             "label": "Gemini Nano Banana 3",
             "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+          },
+          {
+            "label": "Gemini Transcribe 1",
+            "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+          },
+          {
+            "label": "Gemini Transcribe Live 1",
+            "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
           }
         ],
         "caveats": [
@@ -432683,9 +433247,10 @@
           "2026-12-04：Clipstral 的早期发布证据冲突已由正式发布、报告和开放权重解决。MiniMax M4 与 GLM-5.4 的 API 可用不等于权重已公开；Qwen4-35B-A3B 参数须包含模型卡另列部件。",
           "2026-12-08：HappyWan Prime 同行列速度档及独立价格，不重复计基础模型。Qwen 图像／Omni 历史补录按 8／9 月首发归位；图像标准版新加坡 Global 更新与规格页 International 口径冲突已保留。",
           "2026-12-08：OpenAI 总价目新增 Private Inference 对标准 token 单价上浮 40%，需联系厂商；这不是通用模型标准价上涨，不覆盖任何既有价格，适用型号需另核。",
-          "2026-12-09：Qwen 图像 3.0／Pro 的新加坡 Global 口径已明确并单列价格；旧 International 原价及核验日保留。型号历史补录按实际官方公告日排序，不把快照名日期当作公开日。"
+          "2026-12-09：Qwen 图像 3.0／Pro 的新加坡 Global 口径已明确并单列价格；旧 International 原价及核验日保留。型号历史补录按实际官方公告日排序，不把快照名日期当作公开日。",
+          "2026-12-11：转写与实时转写各有长度／说话人／时间戳限制；每分钟费率是 token 用量假设下的估算。Omni 1.1→1.2 官方迁移生效日由旧文档 12/3 修订为 12/10；原始发布日期及旧价格依据保留。"
         ],
-        "executedAt": "2026-12-09T01:42:45.599187+00:00"
+        "executedAt": "2026-12-11T08:50:36.949803+00:00"
       },
       "methods": [
         {
@@ -433283,35 +433848,44 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-09",
-    "completedOn": "2026-12-09",
+    "checkedAt": "2026-12-11",
+    "completedOn": "2026-12-11",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-08",
-    "windowStart": "2026-12-01",
-    "windowEnd": "2026-12-09T01:30:00Z",
-    "papersAdded": 3,
-    "papersRevised": [],
-    "modelsAdded": 5,
-    "modelsRevised": [
-      "happywan",
-      "qwen-image3",
-      "qwen-image3-pro",
-      "qwen4-35b-a3b"
+    "previousResearchCheck": "2026-12-09",
+    "windowStart": "2026-12-02",
+    "windowEnd": "2026-12-11T08:32:00Z",
+    "papersAdded": 2,
+    "papersRevised": [
+      "stepjepa"
     ],
-    "catalogAdded": 1,
-    "coverageNote": "日期窗口三页共 2,824 个 ID；11／12 月目录共 14,327 个 ID。去重后新见 892 条（845 窗口记录及 47 条窗口前提交），仅整理其中 3 篇，其余保留待读；178 个既有 arXiv ID 未见新版。",
+    "modelsAdded": 2,
+    "modelsRevised": [
+      "gemini-omni12",
+      "qwen-audio31-tts-flash",
+      "claude55haiku",
+      "claude55sonnet",
+      "claude55opus",
+      "claude5",
+      "claude-fable52",
+      "claude-mythos52",
+      "gpt62-astra",
+      "gpt62-sol",
+      "mistral-large4-preview"
+    ],
+    "catalogAdded": 0,
+    "coverageNote": "12 月 10 日任务中断后于 11 日补查。日期窗口四页 3,595 个 ID；11／12 月完整目录 15,800 个 ID。新见 1,473 条（1,364 窗口＋109 条早期提交），仅新增整理两篇，其余待读；181 个既有 arXiv ID 发现 StepJEPA v3，已重点核读修订。",
     "limitations": [
-      "检索截止 12 月 9 日 01:30 UTC；元数据发现不等于全文核读，旧候选与修订队列保留。",
-      "部分厂商与会议入口仍不可读；缺失的权重日期、参数或独立报告逐字段待核。",
-      "浏览器交互未测试；采用实际组件 SSR、筛选／排序、Data 源构建及线上发布包完整哈希核验。"
+      "固定检索截止 12 月 11 日 08:32 UTC；候选、历史未读及 27 项会议 PDF 修订继续保留。",
+      "部分源超时／拒绝访问经替代入口重试；不可读项保留旧证据，不推断无更新。训练中的下一代 Olmo 和匿名内部 Model 7 不计为已发布模型。",
+      "浏览器交互未测试；以实际组件 SSR、筛选／排序、Data 源构建及线上全包哈希核验。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-11",
     "scope": "curated-papers",
-    "verifiedPapers": 240,
+    "verifiedPapers": 242,
     "pendingPapers": 3,
-    "institutionCount": 274,
+    "institutionCount": 275,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }
