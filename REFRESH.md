@@ -112,3 +112,8 @@
 - Gemini 4 四个通用型号计划2027/1/12缓存写入1.25x、读取0.05x、默认最低5min TTL；Batch暂排除、cache_control每轮重传，关闭新写入仍可读已有缓存。当前价格不能改成未来规则。Argon 旧10/15优惠2/10已过期，12/12价页核实4/20，旧价保留history；12/15路由Carbon及Contributor资格不自动转移，尚标未生效。GLM QwenCloud托管价不替换原厂价；HappyWan US Prime失败不计费不泛化。
 - Qwen-Audio-3.0-ASR-Flash-Streaming 已核规格及11/27欧洲区域开放、EU0.00009USD/s，首发日未核，保留候选而不把区域上线当型号首次发布。旧10项型号字段缺口仍逐入口复查，新共11项；Olmo训练预览和内部Model7仍不计公开模型。Mistral HF社区CWE-bench分数不当新权重或同口径性能进展。
 - 254次保存URL请求／245 key，另查arXiv和官方Git blobs；重试恢复Ai2、MiniMax、Voxtral、DeepSeek等，FairStress不能和旧403作正文变化比较。Grok新闻、NeurIPS Awards/Cutout、GLM-Legal请求和MI-MMSearch PDF不完整留记录。共246论文、131模型服务、377事件、33里程碑、20607目录；243篇署名已核、3待核、275机构。修复MI-MMSearch关联RAG的ID为既有rag2020；源构建与真实组件SSR/筛选排序/引用通过，浏览器交互未验收。下次按实际12/12截止继续并重叠7天（12/5起），补查12/13以后的缺口。
+
+- 2026-12-14：从上次成功 12 日重叠至 12 月 5 日，固定截止 14 日 07:36 UTC。日期 API 三页 2,684 个 ID；11／12 月三分类 14 页去重 16,288 个 ID，新见 488 条，其中窗口内 426、窗口前提交的延迟收录 62 条，均按 ID 查原提交历史。184 个既有 arXiv ID 无新版；四个 Anthology Git blob、ICLR／ICML／NeurIPS／COLM 正式题名链接未变。488 条新元数据及旧队列保留，不计为已读。
+- 本批补读 FM-Pochi-32B v1 方法、主要实验、成本、局限和附录 A，完整下载 120 页 PDF 并目视核对首页五个署名单位。21/42 为项目专家评分的铜牌等效表现，不是官方获奖；SFT 对照也达同分，未隔离 OPD 因果贡献。按 12 月 10 日提交日排序，PDF 封面 11 日及早于比赛的权重日期分开，模型首发仍待核。Fields Model Initiative／Solvea AI 保守归 other，NII／UCL／Ai2 沿用已有 ID。共 247 论文（96／85／66）、244 篇署名已核／3 篇待核、277 机构；131 模型、378 事件、33 里程碑、20,607 目录。
+- MiniMax M4 新 Highspeed 档只附原行，输入／输出／缓存读 USD 1.60／6.20／0.10（百万 tokens）；准确首发日未核实，旧基础价依据日保留。Kimi 补 900 秒非流式超时仍计费；GPT-6.3 补资格限制、恢复中的凭据／副作用边界与视频实际返回覆盖；Qwen decision-model-preview 到期且从当前 API 枚举移除，未调用实测。Argon 12 月 15 日路由及次年缓存收费仍是预告。
+- 来源共 255 次请求／246 keys，另有 arXiv 与 Git API；Grok 新闻403、GLM-Legal挑战、NeurIPS奖项／Cutout404、Claude退役页TLS失败保留。FM-Pochi HTML404由完整PDF恢复。27 项旧会议 PDF 修订、12 项模型字段／日期候选与历史队列保留。仅内容更新，Data 源构建、实际组件 SSR、筛选排序和引用校验，浏览器交互未验收。

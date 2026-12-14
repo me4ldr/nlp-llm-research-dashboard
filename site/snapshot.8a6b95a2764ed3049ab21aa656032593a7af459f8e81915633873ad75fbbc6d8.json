@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-14T07:29:34.310708+00:00",
+  "generatedAt": "2026-12-14T07:44:33.245051+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -19349,11 +19349,121 @@
             "hybrid-visual-memory"
           ],
           "sourceRetrievedAt": "2026-12-12"
+        },
+        {
+          "id": "fm-pochi-32b",
+          "title": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
+          "zh": "开放数学推理模型与四角色证明搜索",
+          "titleZh": "开放数学推理模型与四角色证明搜索",
+          "short": "FM-Pochi-32B",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 247,
+          "tags": [
+            "reason",
+            "post",
+            "agents",
+            "eval",
+            "eff"
+          ],
+          "url": "https://arxiv.org/abs/2612.17241",
+          "summary": "基于 Olmo-3.1-32B-Think 构建 32B 数学模型，将分词器迁移、SFT、全词表离线蒸馏和多角色 on-policy 蒸馏连接起来。推理时同一模型分别生成、验证、改进和选择证明；论文公开检查点、训练材料与搜索轨迹，供研究训练和推理计算如何形成证明能力。",
+          "why": "价值主要在可检查的训练谱系、四角色搜索和成本记录，适合串联蒸馏、数学推理与 Agent 评测。A 是编辑性阅读建议，不能把标题中的 medalist 当作官方获奖或把开放材料等同精确训练复现。",
+          "limit": "主要证据仅六道 IMO 2026 题、每检查点一次完整 High 搜索；额外重跑只覆盖已成功题且预算更高。评分专家是项目贡献者，并非独立审计或官方 IMO 评分；没有形式化机器验证。近似等训练预算 SFT 对照也达 21/42，且分词器等设置不同，不能归因于 OPD；部分教师状态和优化器状态缺失，无法逐位重放训练。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1 第 3–8 节及附录 A.1–A.3；未通读 120 页证明附录，未复现",
+          "verification": "2026-12-14 完整下载 120 页 v1 PDF，重点核读方法、主结果、成本与局限，并渲染首页核对署名。预印本，会议录用未核实。",
+          "extra": [
+            {
+              "label": "v1 PDF：方法、评测与署名",
+              "url": "https://arxiv.org/pdf/2612.17241v1"
+            },
+            {
+              "label": "官方项目与开放材料",
+              "url": "https://fieldsmodel.org/fm-pochi-32b"
+            }
+          ],
+          "categories": "推理与验证 · 后训练与对齐 · Agent 与工具 · 评测与可靠性 · 效率与优化",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-10",
+          "submissionDate": "2026-12-10",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日 2026-12-10（UTC）；PDF 封面印 12 月 11 日，二者分别保留。模型权重早于报告，不将此日当模型首发日。",
+          "dateSource": "https://arxiv.org/abs/2612.17241",
+          "verifiedAt": "2026-12-14",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "先迁移到教师 DeepSeek-V4-Flash 的分词器以对齐词表，并加入 attention sinks；SFT 约消耗 22.3B packed tokens。离线阶段最小化全词表 forward KL，OPD 阶段在学生生成位置最小化 reverse KL，不把两种目标混为一谈。",
+            "1,776 道难题的持续产物池同时提供 prover／verifier／refiner／selector 四角色数据；上下文产物可来自教师或旧学生快照，因此是半 on-policy 训练。共享模型推理时反复生成、评审、合并改进和投票选择；不调用外部工具。",
+            "论文主评估六题共 21/42，题 1／4／5 满分，达到论文所列 16 分铜牌门槛；这是专家评分下的铜牌等效表现，不是官方奖牌。IMO 2025 的较轻专家复核为 28/42，应与自动评分 30/42 分开。",
+            "完整 High 搜索六题记录 523.48M 输出和 158.41M 输入 tokens，验证占输出的 76.2%；输出包含思考与循环恢复丢弃内容。8 张 H200 的调度回放估算约 18 小时 24 分钟，且该时间口径不含 token 总数中的额外 84 次 selector 调用，不将其直接换算成通用 API 费用。",
+            "同一搜索预算下旧 OPD 检查点名义 19/42，差异主要为题 5 的证明完整性，但部分分值有不确定性、每检查点仅一次随机运行。约 30B tokens 的 SFT 对照同为 21/42，缺乏隔离教师、角色配比及选择器贡献的匹配消融。"
+          ],
+          "institutions": [
+            {
+              "id": "fields-model-initiative",
+              "name": "Fields Model Initiative",
+              "nameEn": "Fields Model Initiative",
+              "type": "other"
+            },
+            {
+              "id": "solvea-ai",
+              "name": "Solvea AI",
+              "nameEn": "Solvea AI",
+              "type": "other"
+            },
+            {
+              "id": "ai2",
+              "name": "艾伦人工智能研究所",
+              "nameEn": "Allen Institute for AI / Ai2",
+              "type": "research"
+            },
+            {
+              "id": "nii-jp",
+              "name": "日本国立信息学研究所",
+              "nameEn": "National Institute of Informatics, Japan",
+              "type": "research"
+            },
+            {
+              "id": "ucl",
+              "name": "伦敦大学学院",
+              "nameEn": "University College London / UCL",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "Fields Model Initiative · Solvea AI · 艾伦人工智能研究所 · 日本国立信息学研究所 · 伦敦大学学院",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.17241v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-14",
+          "affiliationsVerifiedAt": "2026-12-14",
+          "affiliationNote": "PDF 首页确认五个署名单位。Fields Model Initiative 标为非营利协作组织；Solvea AI 性质未独立确认，二者保守归 other；NII 按官方项目说明展开为日本国立信息学研究所。未标机构上标的个别作者不擅自分配单位，不判断牵头关系。",
+          "relatedPaperIds": [
+            "waypoint-opd",
+            "training-free-opd",
+            "frontier-opd",
+            "r1"
+          ],
+          "reportPrintedDate": "2026-12-11",
+          "sourceRetrievedAt": "2026-12-14"
         }
       ],
       "source": {
-        "label": "246 篇精选论文（96 篇 2026 会议、84 篇预印本／报告、66 篇历史）",
-        "period": "12 月 12 日检索批次，13–14 日补核 MI-MMSearch 历史候选；仍按 12 月 10 日 arXiv v1 提交日排序。",
+        "label": "247 篇精选论文（96 篇 2026 会议、85 篇预印本／报告、66 篇历史）",
+        "period": "12 月 14 日补核 FM-Pochi-32B；按 12 月 10 日 v1 提交日归位。新发现元数据继续排队，不计入已整理数量。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -20915,6 +21025,10 @@
           {
             "label": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
             "url": "https://arxiv.org/abs/2612.17347"
+          },
+          {
+            "label": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
+            "url": "https://arxiv.org/abs/2612.17241"
           }
         ],
         "filters": [
@@ -21002,7 +21116,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-14T07:29:34.310708+00:00"
+        "executedAt": "2026-12-14T07:44:33.245051+00:00"
       },
       "methods": [
         {
@@ -21260,8 +21374,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12",
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -21275,8 +21389,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12",
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -21290,8 +21404,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12"
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14"
         },
         {
           "id": "icml26",
@@ -21304,8 +21418,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12"
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14"
         },
         {
           "id": "neurips26",
@@ -21318,8 +21432,8 @@
           "status": "已检索官方目录",
           "curatedCount": 12,
           "coverage": "本次官网 9,141 个唯一 Poster 链接；已整理 12 篇论文；比上次链接快照少 1 条，未据此删除旧索引或推断撤稿。",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12",
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -21333,8 +21447,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-12",
-          "lastAttemptAt": "2026-12-12"
+          "checkedAt": "2026-12-14",
+          "lastAttemptAt": "2026-12-14"
         },
         {
           "id": "emnlp26",
@@ -21347,12 +21461,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-12",
+          "checkedAt": "2026-12-14",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-12"
+          "lastAttemptAt": "2026-12-14"
         },
         {
           "id": "uist26",
@@ -21370,7 +21484,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 12 日复查官方目录与 Anthology Git blobs，未见题名、链接或奖项变更。",
+        "period": "12 月 14 日复查官方目录与 Anthology Git blobs，未见实质目录变更；部分奖项及海报入口不可读，沿用既有记录。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -21426,7 +21540,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-14T07:29:34.310708+00:00"
+        "executedAt": "2026-12-14T07:44:33.245051+00:00"
       },
       "methods": [
         {
@@ -419405,7 +419519,7 @@
       ],
       "source": {
         "label": "20,607 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "12 月 12 日目录复查无实质变更，保留 20,607 条及旧 ID。",
+        "period": "12 月 14 日目录复查保留 20,607 条及旧 ID，未新增已核会议题目。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -419478,7 +419592,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-14T07:29:34.310708+00:00"
+        "executedAt": "2026-12-14T07:44:33.245051+00:00"
       },
       "methods": [
         {
@@ -420605,6 +420719,10 @@
             {
               "name": "权重与许可",
               "detail": "官方已提供模型权重；Kimi K3.1-Pro License 对达到收入门槛的 MaaS 经营者要求另行协议，并规定特定规模商业服务的名称展示条件。具体适用范围以许可全文为准。"
+            },
+            {
+              "name": "非流式超时仍可能计费",
+              "detail": "12 月 14 日 Kimi API 定价说明补充：非流式请求服务器超时为 900 秒；超时请求仍按实际资源消耗计费。官方建议长任务使用 stream=true，减少超时后无响应的风险；这不保证请求永不超时，也不是输出 token 单价变化。"
             }
           ],
           "technicalDisclosure": "官方模型卡、架构规格与部分训练方法",
@@ -420663,11 +420781,16 @@
             {
               "label": "本代许可证",
               "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE"
+            },
+            {
+              "label": "Kimi API 超时与计费",
+              "url": "https://platform.kimi.ai/docs/pricing/chat"
             }
           ],
           "weightAvailabilityCheckedAt": "2026-11-23",
           "weightReleaseDate": null,
-          "technicalUpdatedAt": "2026-11-23"
+          "technicalUpdatedAt": "2026-12-14",
+          "serviceSpecificationObservedAt": "2026-12-14"
         },
         {
           "id": "voxtral3-small-transcribe",
@@ -423550,6 +423673,10 @@
             {
               "label": "API 价格来源",
               "url": "https://forum.moonshot.ai/t/kimi-k3-is-here-our-most-capable-model/480"
+            },
+            {
+              "label": "Kimi API 超时与计费",
+              "url": "https://platform.kimi.ai/docs/pricing/chat"
             }
           ],
           "parameterLabel": "2.8T",
@@ -423578,6 +423705,10 @@
             {
               "name": "原生视觉与长程工程",
               "detail": "百万上下文结合视觉输入，面向大型仓库和工具驱动知识工作；效果依赖执行框架。"
+            },
+            {
+              "name": "非流式超时仍可能计费",
+              "detail": "12 月 14 日 Kimi API 定价说明补充：非流式请求服务器超时为 900 秒；超时请求仍按实际资源消耗计费。官方建议长任务使用 stream=true，减少超时后无响应的风险；这不保证请求永不超时，也不是输出 token 单价变化。"
             }
           ],
           "technicalDisclosure": "方法已披露",
@@ -423587,7 +423718,9 @@
             "featurebench"
           ],
           "technicalSource": "https://huggingface.co/moonshotai/Kimi-K3",
-          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。"
+          "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。",
+          "technicalUpdatedAt": "2026-12-14",
+          "serviceSpecificationObservedAt": "2026-12-14"
         },
         {
           "id": "gpt56",
@@ -430813,8 +430946,8 @@
               "detail": "11 月 30 日型号页除新加坡、北京外，还列德国法兰克福、中国香港、日本东京和美国弗吉尼亚，各区输入原价均为 USD 0.042／百万 tokens。地区价格表不等于全地域相同限流；输出 token 单价仍未单列。"
             },
             {
-              "name": "预览型号退役预告",
-              "detail": "API 文档标 decision-model-preview 将于 12 月 14 日退役；尚未查到其独立首发事件，仍不重复计为新模型。"
+              "name": "预览别名到期与当前规格",
+              "detail": "此前公告 decision-model-preview 于 2026-12-14 退役；当日当前 API 枚举已只列正式 decision-model，移除了预览别名及其地域说明。记录文档状态，不声称已实际调用验证停服；保留正式服务首发日、六个地区与原价，不重复计算一个模型。"
             }
           ],
           "technicalDisclosure": "API 行为与服务规格披露；训练细节未披露",
@@ -430852,9 +430985,13 @@
             {
               "label": "预览型号退役预告（2026-12-04）",
               "url": "https://docs.qwencloud.com/api-reference/decision-model-api"
+            },
+            {
+              "label": "当前决策 API 型号枚举",
+              "url": "https://docs.qwencloud.com/api-reference/decision-model-api"
             }
           ],
-          "technicalUpdatedAt": "2026-12-04",
+          "technicalUpdatedAt": "2026-12-14",
           "regionalAvailability": {
             "checkedAt": "2026-11-30",
             "regions": [
@@ -430876,7 +431013,16 @@
                 "detail": "11 月 27 日 API 文档明确：每个问题最多 4 张图、每次请求最多 16 张，可用公网 URL 或 Base64 Data URL。图像输入需使用 HTTP；DashScope Python SDK 2.0.1 的 client.decision.create 尚无 images 参数。"
               }
             }
-          ]
+          ],
+          "serviceSpecificationObservedAt": "2026-12-14",
+          "previewAliasStatus": {
+            "alias": "decision-model-preview",
+            "scheduledRetirementDate": "2026-12-14",
+            "status": "removed_from_current_documented_enum",
+            "observedAt": "2026-12-14",
+            "apiTested": false,
+            "source": "https://docs.qwencloud.com/api-reference/decision-model-api"
+          }
         },
         {
           "id": "clipstral",
@@ -431058,6 +431204,14 @@
             {
               "label": "代码维护范围说明",
               "url": "https://github.com/MiniMax-AI/MSA"
+            },
+            {
+              "label": "Highspeed 规格",
+              "url": "https://platform.minimax.io/docs/guides/text-generation"
+            },
+            {
+              "label": "Highspeed 价格",
+              "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
             }
           ],
           "innovation": "将稀疏注意力、SSD KV 管理与多领域强化学习专家蒸馏组合，降低大规模训练／推理对 HBM 的依赖。",
@@ -431086,6 +431240,10 @@
             {
               "name": "吞吐与开放范围",
               "detail": "报告 Figure 13 对比各自模型头配置下的稀疏注意力 TFLOP/s，不等于整模型端到端速度倍数。MSA 仓库注明 NVIDIA nv_dev 由社区独立维护；不能称为 MiniMax 官方内核发布，更不能据此认定 M4 权重已开放。"
+            },
+            {
+              "name": "Highspeed 服务档与独立价目",
+              "detail": "12 月 14 日官方表已列 MiniMax-M4-Highspeed：1,000,000 token 窗口，按量付费。每百万 tokens 输入／输出／缓存读取为 USD 1.60／6.20／0.10，基础 M4 仍为 0.80／3.10／0.05。厂商称同等表现、约 2–3 倍输出速度，未独立实测；这是服务档，不新增基础模型。"
             }
           ],
           "technicalTopics": [
@@ -431104,8 +431262,28 @@
           ],
           "technicalSource": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
           "notes": "发布页日历日为 12 月 4 日；嵌入元数据的精确时刻晚于本次抓取，不采用小时精度。报告称 open-weight 是目标状态，以当前仓库 weights soon 为实际开放依据。",
-          "technicalUpdatedAt": "2026-12-08",
-          "serviceSpecificationObservedAt": "2026-12-08"
+          "technicalUpdatedAt": "2026-12-14",
+          "serviceSpecificationObservedAt": "2026-12-14",
+          "serviceConfigurations": [
+            {
+              "name": "MiniMax-M4-Highspeed",
+              "observedAt": "2026-12-14",
+              "releaseDate": null,
+              "dateBasis": "12 月 14 日观察到官方规格与价格；未核实准确首发日",
+              "context": 1000000,
+              "availability": "pay-as-you-go only",
+              "price": {
+                "input": 1.6,
+                "output": 6.2,
+                "cachedInput": 0.1,
+                "currency": "USD",
+                "unit": "每百万 tokens",
+                "asOf": "2026-12-14",
+                "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
+              },
+              "source": "https://platform.minimax.io/docs/guides/text-generation"
+            }
+          ]
         },
         {
           "id": "qwen4-35b-a3b",
@@ -432476,6 +432654,14 @@
             {
               "name": "迁移与接口范围",
               "detail": "支持 Responses、Chat Completions、Batch 和 Fast；音视频理解及持续推理以对应 Responses 指南为准。不支持 Pro、Ultrafast、Realtime 或微调，不能直接沿用 6.2 的这些配置。"
+            },
+            {
+              "name": "持续推理资格与恢复边界",
+              "detail": "当前公告明确为符合资格的客户开放。恢复请求需重传仍需要的顶层 instructions；远程 MCP 的授权 token 每个新 Responses 请求都要提供，API 不保存它，24 小时推理预算不延长 token 有效期。外部动作可能已成功但响应丢失，应先核对执行结果再重试；持续推理不提供外部动作恰好执行一次的保证。"
+            },
+            {
+              "name": "视频实际覆盖不能由请求推断",
+              "detail": "托管 video_read 即使请求声音和画面，也可能只返回其中一种。应按 call_id 匹配结果并检查音频起点、逐帧时间戳；结果缺失或仅返回诊断字符串时，覆盖范围未知，不能声称模型看完了所请求的片段。"
             }
           ],
           "technicalDisclosure": "系统卡与服务机制披露；参数、内部架构及完整训练配方未披露",
@@ -432510,14 +432696,28 @@
             {
               "label": "视频读取",
               "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+            },
+            {
+              "label": "当前可用资格",
+              "url": "https://developers.openai.com/api/docs/changelog"
+            },
+            {
+              "label": "持续推理与恢复",
+              "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+            },
+            {
+              "label": "视频读取返回范围",
+              "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
             }
           ],
-          "sourceRetrievedAt": "2026-12-12"
+          "sourceRetrievedAt": "2026-12-12",
+          "technicalUpdatedAt": "2026-12-14",
+          "serviceSpecificationObservedAt": "2026-12-14"
         }
       ],
       "source": {
         "label": "131 个模型／服务版本",
-        "period": "12 月 12 日来源快照：补入 12 月 11 日发布的 GPT-6.3 Astra；修订未来 Gemini 缓存规则、Argon 现价／路由预告、GLM 第三方托管与 HappyWan Prime 服务说明。",
+        "period": "12 月 14 日更新 M4 Highspeed 服务档、Kimi 超时计费、GPT-6.3 持续推理／视频限制与 Qwen 决策预览别名状态；未新增基础模型。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -433583,9 +433783,10 @@
           "2026-12-08：OpenAI 总价目新增 Private Inference 对标准 token 单价上浮 40%，需联系厂商；这不是通用模型标准价上涨，不覆盖任何既有价格，适用型号需另核。",
           "2026-12-09：Qwen 图像 3.0／Pro 的新加坡 Global 口径已明确并单列价格；旧 International 原价及核验日保留。型号历史补录按实际官方公告日排序，不把快照名日期当作公开日。",
           "2026-12-11：转写与实时转写各有长度／说话人／时间戳限制；每分钟费率是 token 用量假设下的估算。Omni 1.1→1.2 官方迁移生效日由旧文档 12/3 修订为 12/10；原始发布日期及旧价格依据保留。",
-          "本批 12 月 12 日抓取、13–14 日核读发布；Gemini 2027-01-12 缓存收费与 Argon 2026-12-15 路由均为预告，不冒充已生效。Argon 当前价与历史优惠分开保留。"
+          "本批 12 月 12 日抓取、13–14 日核读发布；Gemini 2027-01-12 缓存收费与 Argon 2026-12-15 路由均为预告，不冒充已生效。Argon 当前价与历史优惠分开保留。",
+          "12 月 14 日服务修订逐条注明观察日；M4 Highspeed 首发日未核实，不新增时间线模型。Argon 的 12 月 15 日路由和 2027 年 1 月缓存收费仍未到生效日。"
         ],
-        "executedAt": "2026-12-14T07:29:34.310708+00:00"
+        "executedAt": "2026-12-14T07:44:33.245051+00:00"
       },
       "methods": [
         {
@@ -434183,37 +434384,36 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-14",
     "completedOn": "2026-12-14",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-11",
-    "windowStart": "2026-12-04",
-    "windowEnd": "2026-12-12T01:35:00Z",
+    "previousResearchCheck": "2026-12-12",
+    "windowStart": "2026-12-05",
+    "windowEnd": "2026-12-14T07:36:00Z",
     "papersAdded": 1,
     "papersRevised": [],
-    "modelsAdded": 1,
+    "modelsAdded": 0,
     "modelsRevised": [
-      "gemini4",
-      "gemini4-neon",
-      "gemini4-hydrogen",
-      "gemini4-carbon",
-      "glm54",
-      "happywan"
+      "minimax-m4",
+      "kimik3",
+      "kimik31pro",
+      "gpt63-astra",
+      "qwen-decision"
     ],
     "catalogAdded": 0,
-    "coverageNote": "12 月 12 日批次在 14 日完成；检索截止仍为 12 日 01:35 UTC。日期 API 三页 2,678 个 ID，11／12 月目录 15,800 个 ID，较上一批无新元数据；183 个既有 arXiv ID 无新版。补读历史候选 MI-MMSearch，保留全部未读队列。",
+    "coverageNote": "补查截至 12 月 14 日 07:36 UTC；日期 API 三页 2,684 个 ID，11／12 月目录 16,288 个 ID。新见 488 条元数据，其中 62 条为窗口前提交的延迟收录；均核对提交日期。184 个既有 arXiv ID 无新版。补读历史候选 FM-Pochi-32B，其余未读队列保留。",
     "limitations": [
-      "不声称覆盖至 12 月 14 日；本批厂商来源抓取于 12 月 12 日，价格依据日不随发布时间改写。",
-      "MI-MMSearch 的 PDF 下载未完成，正文和署名核验以 v1 HTML 为准。27 项会议 PDF 修订、3 篇单位及其余候选仍待核。",
+      "检索目录与元数据不代表全部正文已读；488 条新候选尚未整理，27 项会议 PDF 修订、3 篇作者单位及历史队列继续待核。",
+      "部分源站入口不可用，失败记录保留，不能据此推定没有更新。模型服务修订不改旧正文核读与价格依据日。",
       "浏览器交互未测试；实际组件 SSR、筛选排序、源构建和线上全包核验分别记录。"
     ]
   },
   "affiliationEnrichment": {
     "checkedAt": "2026-12-14",
     "scope": "curated-papers",
-    "verifiedPapers": 243,
+    "verifiedPapers": 244,
     "pendingPapers": 3,
-    "institutionCount": 275,
+    "institutionCount": 277,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }
