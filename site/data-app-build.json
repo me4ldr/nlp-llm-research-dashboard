@@ -3,13 +3,13 @@
   "appId": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "html": {
     "path": "index.html",
-    "bytes": 14935036,
-    "sha256": "aa277a78607ae71d2771cbe0fff9c880d4b75429e7c8956b882cfd9d7a7c3944"
+    "bytes": 14950358,
+    "sha256": "1aab205e11c2f7d14c6449d23902e6358b646f89e54733d86c28727fbd1a051f"
   },
   "snapshot": {
-    "path": "snapshot.68ba1bfabe60df541dc0b7ce4af4897d22ef1cd6ec6f6993cb573488de2bbae9.json",
-    "bytes": 17976059,
-    "sha256": "68ba1bfabe60df541dc0b7ce4af4897d22ef1cd6ec6f6993cb573488de2bbae9"
+    "path": "snapshot.276e9dda3bf65cb539535a60ccf04566f21d74aab99dbeb2bb5f973328c2a48a.json",
+    "bytes": 17995820,
+    "sha256": "276e9dda3bf65cb539535a60ccf04566f21d74aab99dbeb2bb5f973328c2a48a"
   },
   "assets": [
     {

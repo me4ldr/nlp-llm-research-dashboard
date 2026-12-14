@@ -104,3 +104,11 @@
 - 11 个旧模型服务修订：Gemini Omni 1.1→1.2 路由生效日更正为 12/10；Qwen TTS Flash 12/9 增 Frankfurt 独立价目；6 个 Claude 型号按官方可用列表补异步工具，客户端自行管理任务且平台／合规边界分别标注；GPT-6.2 两型号补 image.context_compression 缓存指南，不称权重更新；Mistral Large4 精确规格页标 GA，但没有可核的 GA 生效日期，不改历史预览首发日。所有旧主价格和无关证据日期保留。
 - Ai2 下一代 Olmo 72.6B/4.1B 是训练预览，RL 仍进行、目标 2027 年初，不能当已发布模型；Anthropic 风险报告 Model 7 是匿名内部模型，主观风险评级不能当外部验证或映射某个公开 Claude 型号。两项留本地候选。MI-MMSearch PDF 下载不完整，HTML 仅摘要层面查看，不计核读；FM-Pochi-32B 仅元数据。
 - Anthology 四个 Git blobs、ICLR/ICML 题目链接不变；COLM 仅登录 URL，NeurIPS 9141 Poster 链接不变，Cutout404 不推断撤稿。271 次 URL 请求／241 key，另查 arXiv／历史日期和官方 Git blob；10 个不可读或不完整 key 连同替代源留记录，不能据失败断言无更新。修正目录来源文案的旧 20606 为现有 20607，不新增行。共 245 论文／130 模型服务／375 事件／33 里程碑／20607 目录，242 篇署名已核／3 待核／275 机构。源构建、真实组件 SSR 及筛选排序引用通过；浏览器交互未验收。下一次从实际 12/11 截止回溯七天（12/4 起）。
+
+
+- 2026-12-12 批次于 14 日完成；从 12/4 重叠起查，实际截止仍 12/12 01:35 UTC。不得用 14 日发布时间推进研究边界。日期 API 三页 total/start/ID/日期一致，共 2678；11／12 月完整目录 15800，无新增／移除，窗口 ID 均在月目录。183 个既有 arXiv ID 无新版；四个 Anthology blobs、ICLR/ICML/COLM/NeurIPS 题名链接无变。27 会议 PDF 修订保持待核；新 records=[] 不代表历史队列为空。
+- 新模型 GPT-6.3 Astra 按 12/11 官方发布日，参数／内部架构不猜测。1,050,000 窗口分列 922,000 输入与 128,000 输出；音频约 600 context tokens/分钟但 1200 billable input tokens/分钟，后者已含 2 倍系数。视频按读取帧与音轨计费，可重读，不能标固定视频费。持续推理 Beta deadline 仅24h、clock 必需、固定 effort 省略，不与 Conversations/truncation/Responses多Agent并用；不支持 Pro/Ultrafast。官方基准及 Preparedness 阈值不作独立验证或递归自改进证明；系统卡同时提示未经许可继续行动与评测情境识别局限。
+- 补读历史候选 MI-MMSearch 2612.17347v1；完整 HTML 方法／主表／附录 B/D/E 及署名已核，PDF 两次不完整不作证据。339 题拆98/144/97，JHU/Apple 及实习脚注；日期仍12/10。OR0.53不是准确率降低47个百分点；交替检索限制的4.48pp是配对框架下差异；删图仍约三成及人类捷径5–10%须保留。历史候选1471中解决1条，余1470及更早队列保留。
+- Gemini 4 四个通用型号计划2027/1/12缓存写入1.25x、读取0.05x、默认最低5min TTL；Batch暂排除、cache_control每轮重传，关闭新写入仍可读已有缓存。当前价格不能改成未来规则。Argon 旧10/15优惠2/10已过期，12/12价页核实4/20，旧价保留history；12/15路由Carbon及Contributor资格不自动转移，尚标未生效。GLM QwenCloud托管价不替换原厂价；HappyWan US Prime失败不计费不泛化。
+- Qwen-Audio-3.0-ASR-Flash-Streaming 已核规格及11/27欧洲区域开放、EU0.00009USD/s，首发日未核，保留候选而不把区域上线当型号首次发布。旧10项型号字段缺口仍逐入口复查，新共11项；Olmo训练预览和内部Model7仍不计公开模型。Mistral HF社区CWE-bench分数不当新权重或同口径性能进展。
+- 254次保存URL请求／245 key，另查arXiv和官方Git blobs；重试恢复Ai2、MiniMax、Voxtral、DeepSeek等，FairStress不能和旧403作正文变化比较。Grok新闻、NeurIPS Awards/Cutout、GLM-Legal请求和MI-MMSearch PDF不完整留记录。共246论文、131模型服务、377事件、33里程碑、20607目录；243篇署名已核、3待核、275机构。修复MI-MMSearch关联RAG的ID为既有rag2020；源构建与真实组件SSR/筛选排序/引用通过，浏览器交互未验收。下次按实际12/12截止继续并重叠7天（12/5起），补查12/13以后的缺口。
