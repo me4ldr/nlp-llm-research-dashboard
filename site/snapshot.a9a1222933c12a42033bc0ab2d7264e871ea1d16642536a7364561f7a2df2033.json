@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-14T07:44:33.245051+00:00",
+  "generatedAt": "2026-12-15T01:46:31.435861+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -19459,11 +19459,113 @@
           ],
           "reportPrintedDate": "2026-12-11",
           "sourceRetrievedAt": "2026-12-14"
+        },
+        {
+          "id": "cowise",
+          "title": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+          "zh": "让世界模型学习表达对行动有用的信息",
+          "titleZh": "让世界模型学习表达对行动有用的信息",
+          "short": "CoWISE",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本；录用未核实",
+          "tier": "A",
+          "rank": 248,
+          "tags": [
+            "world",
+            "agents",
+            "post",
+            "eff",
+            "eval"
+          ],
+          "url": "https://arxiv.org/abs/2612.18226",
+          "summary": "把 Agent 与世界模型放在同一语言模型中，用角色提示区分。世界模型先学习多种文字和代码表达，再依据任务成败联合训练：重点从精确复述下一步观察，转为表达有助于 Agent 保留或修改行动的信息。测试时可联合预测和修正，也可只使用已训练的 Agent。",
+          "why": "把世界模型、Agent 后训练与推理成本联系起来，给出共享参数、表达多样性和任务奖励的消融，适合补充文本世界模型路线。A 是编辑性阅读建议；文中四个环境的优势不能外推为真实电脑任务或通用世界模型突破。",
+          "limit": "只评估四个文本环境和 7B／9B 主干，尚未验证视觉环境及更大模型；冷启动依赖 GPT-6 Luna 改写真实转移。API 模型作为直接提示的单独 Agent，和经过环境训练、可反复修改行动的 CoWISE 设置不同，不能直接声称小模型全面超过前沿模型。噪声测试为人为构造；训练成本只给出两个配置，未复现实验。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "v1 HTML 正文重点核读（方法、主实验、局限、附录 C／D／E）；未复现",
+          "verification": "2026-12-15 核读 v1 HTML 方法、主结果、消融、训练／推理成本与作者署名；未声称完整 PDF 目视验收，录用未核实。",
+          "extra": [
+            {
+              "label": "v1 HTML 原文",
+              "url": "https://arxiv.org/html/2612.18226v1"
+            }
+          ],
+          "categories": "世界模型与规划 · Agent 与工具 · 后训练与对齐 · 效率与优化 · 评测与可靠性",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-11",
+          "submissionDate": "2026-12-11",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.18226",
+          "verifiedAt": "2026-12-15",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "共享主干同时生成行动与预测行动后果；世界模型可选完整状态、状态变化、结构化事实、任务摘要或代码执行。Agent 每步至多修改三次，只把最终行动交给环境。",
+            "冷启动包含 3,000 条专家行动、3,000 条保留／修改决策和 9,000 条世界模型样本，训练 3 轮。联合 GRPO 共 150 步，每步 16 个任务、每任务 8 条轨迹；世界模型任务优势缩放为 0.25，并对非法输出、环境拒绝和无效修改施加惩罚。",
+            "Qwen3.5-9B 上 ALFWorld／ScienceWorld 成功率、WebShop 成功率与 HotpotQA EM 的四项等权均值为 78.55，最强对照 72.99，约提升 5.6 个百分点；不同基准指标不可解释成同一任务总体准确率。",
+            "仅保留 Agent 时仍能保留大部分收益，例如 7B 的 ALFWorld 从 GRPO 72.63% 到 Agent-only 93.43%；启用三次修改为 93.07%，联合推理并非每项都更高。9B WebShop 去掉世界模型任务奖励后，成功率由 88.28% 降至 79.69%。",
+            "四 GPU 的两个训练配置中，CoWISE 时间分别约为 GRPO 的 1.04／1.36 倍。7B WebShop 每回合平均调用数为 GRPO 6.8、Agent-only 5.6、三次修改 18.2；调用数、生成 token 数与最终费用应分别比较。"
+          ],
+          "institutions": [
+            {
+              "id": "hkust",
+              "name": "香港科技大学",
+              "nameEn": "The Hong Kong University of Science and Technology",
+              "type": "university"
+            },
+            {
+              "id": "tencent",
+              "name": "腾讯",
+              "nameEn": "Tencent / WeChat",
+              "type": "company"
+            },
+            {
+              "id": "hku",
+              "name": "香港大学",
+              "nameEn": "The University of Hong Kong",
+              "type": "university"
+            },
+            {
+              "id": "independent",
+              "name": "独立研究者",
+              "nameEn": "Independent Researcher",
+              "type": "other"
+            }
+          ],
+          "institutionLabels": "香港科技大学 · 腾讯 · 香港大学 · 独立研究者",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 HTML 署名",
+              "url": "https://arxiv.org/html/2612.18226v1"
+            },
+            {
+              "label": "腾讯官方团队介绍",
+              "url": "https://www.tencentgames.com/about.html"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-15",
+          "affiliationsVerifiedAt": "2026-12-15",
+          "affiliationNote": "按 HTML 署名：香港科技大学、香港大学、LIGHTSPEED 及独立研究者。LIGHTSPEED 依据腾讯官方团队介绍归并腾讯；独立研究者保持独立，不依据邮箱推断归属。",
+          "relatedPaperIds": [
+            "worldfail",
+            "agentworld",
+            "react"
+          ],
+          "sourceRetrievedAt": "2026-12-15"
         }
       ],
       "source": {
-        "label": "247 篇精选论文（96 篇 2026 会议、85 篇预印本／报告、66 篇历史）",
-        "period": "12 月 14 日补核 FM-Pochi-32B；按 12 月 10 日 v1 提交日归位。新发现元数据继续排队，不计入已整理数量。",
+        "label": "248 篇精选论文（96 篇 2026 会议、86 篇预印本／报告、66 篇历史）",
+        "period": "12 月 15 日补读 CoWISE 文本世界模型与 Agent 联合训练，按 12 月 11 日 v1 提交日归位；旧待核队列保留。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -21029,6 +21131,10 @@
           {
             "label": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
             "url": "https://arxiv.org/abs/2612.17241"
+          },
+          {
+            "label": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+            "url": "https://arxiv.org/abs/2612.18226"
           }
         ],
         "filters": [
@@ -21116,7 +21222,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-14T07:44:33.245051+00:00"
+        "executedAt": "2026-12-15T01:46:31.435861+00:00"
       },
       "methods": [
         {
@@ -21374,8 +21480,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14",
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -21389,8 +21495,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14",
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -21404,8 +21510,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14"
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15"
         },
         {
           "id": "icml26",
@@ -21418,8 +21524,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14"
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15"
         },
         {
           "id": "neurips26",
@@ -21432,8 +21538,8 @@
           "status": "已检索官方目录",
           "curatedCount": 12,
           "coverage": "本次官网 9,141 个唯一 Poster 链接；已整理 12 篇论文；比上次链接快照少 1 条，未据此删除旧索引或推断撤稿。",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14",
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
         },
         {
@@ -21447,8 +21553,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-14",
-          "lastAttemptAt": "2026-12-14"
+          "checkedAt": "2026-12-15",
+          "lastAttemptAt": "2026-12-15"
         },
         {
           "id": "emnlp26",
@@ -21461,12 +21567,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-14",
+          "checkedAt": "2026-12-15",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-14"
+          "lastAttemptAt": "2026-12-15"
         },
         {
           "id": "uist26",
@@ -21484,7 +21590,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 14 日复查官方目录与 Anthology Git blobs，未见实质目录变更；部分奖项及海报入口不可读，沿用既有记录。",
+        "period": "12 月 15 日 Anthology XML 资源链接、作者与摘要元数据有修订，题名和 PDF 哈希无变；其他正式目录链接不变。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -21540,7 +21646,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-14T07:44:33.245051+00:00"
+        "executedAt": "2026-12-15T01:46:31.435861+00:00"
       },
       "methods": [
         {
@@ -419519,7 +419625,7 @@
       ],
       "source": {
         "label": "20,607 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "12 月 14 日目录复查保留 20,607 条及旧 ID，未新增已核会议题目。",
+        "period": "保留 20,607 条及旧 ID；XML 元数据修订另有候选记录，不把资源链接批处理算论文新增或正文已读。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -419592,7 +419698,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-14T07:44:33.245051+00:00"
+        "executedAt": "2026-12-15T01:46:31.435861+00:00"
       },
       "methods": [
         {
@@ -420614,6 +420720,14 @@
             {
               "name": "安全表现存在边界",
               "detail": "系统卡报告部分图像有害内容测试出现显著回退，同时强调评测条件差异；不能把较强提示注入防护解释为所有场景都可靠。"
+            },
+            {
+              "name": "Skydive 产品中的实时电脑操作",
+              "detail": "12 月 14 日 OpenAI 发布 macOS ChatGPT 桌面端 Skydive，官方以 GPT-6.1 Terra 作现有电脑操作对照。实现改为桌面实时视频和音频流，并重新设计连接、推理和安全检查以降低交互延迟。这是产品／执行系统更新，不据此宣布新的 API 模型、原 API 音视频能力或参数。"
+            },
+            {
+              "name": "Skydive 可用范围与数据边界",
+              "detail": "发布时向欧洲经济区、英国、瑞士以外的 Pro 用户及全球 Business Premium 开放；Windows 尚计划中。原始屏幕图片／视频和麦克风音频不保留，但安全检查触发时可能保留文字转录、屏幕文字摘要和动作记录，因此不能说所有使用痕迹均不保存。厂商速度对照受服务档和网站响应影响，未独立复现。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -420640,6 +420754,21 @@
             {
               "label": "10 月 26 日 API 发布记录",
               "url": "https://developers.openai.com/api/docs/changelog"
+            },
+            {
+              "label": "Skydive 官方发布",
+              "url": "https://openai.com/index/meet-skydive/"
+            }
+          ],
+          "technicalUpdatedAt": "2026-12-15",
+          "serviceSpecificationObservedAt": "2026-12-15",
+          "serviceConfigurations": [
+            {
+              "name": "Skydive（ChatGPT macOS 产品）",
+              "releaseDate": "2026-12-14",
+              "observedAt": "2026-12-15",
+              "source": "https://openai.com/index/meet-skydive/",
+              "apiModelRelease": false
             }
           ]
         },
@@ -421395,6 +421524,14 @@
             {
               "label": "工具计费调整",
               "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+            },
+            {
+              "label": "1214 官方发布",
+              "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+            },
+            {
+              "label": "当前别名与价格",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
             }
           ],
           "parameterLabel": "552B 主干；仓库存储约 763B",
@@ -421428,6 +421565,10 @@
             {
               "name": "11 月 18 日服务端搜索计费调整",
               "detail": "自北京时间 11 月 18 日 12:00 起，模型调用内触发的搜索／抓取免工具调用费，返回内容仍计入模型 token；独立 Search／Fetch API 继续按每千次成功请求 5 元计费。"
+            },
+            {
+              "name": "API 当前路由升级至 1214",
+              "detail": "12 月 14 日官方宣布 deepseek-flash 已升级到 V4.1-Flash-1214，旧 deepseek-v4-flash／vision-exp 别名也由 1214 提供服务。保留本行历史模型与原价格依据日，当前版本详见 1214 条目。"
             }
           ],
           "technicalDisclosure": "公开权重、配置与评测；本次训练改动未详述",
@@ -421458,7 +421599,15 @@
             "asOf": "2026-10-20",
             "url": "https://api-docs.deepseek.com/zh-cn/guides/search"
           },
-          "serviceChangesCheckedAt": "2026-11-23"
+          "serviceChangesCheckedAt": "2026-11-23",
+          "technicalUpdatedAt": "2026-12-15",
+          "serviceSpecificationObservedAt": "2026-12-15",
+          "apiRoutingChange": {
+            "toModel": "DeepSeek-V4.1-Flash-1214",
+            "effective": "2026-12-14",
+            "observedAt": "2026-12-15",
+            "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+          }
         },
         {
           "id": "gpt-live11",
@@ -422141,6 +422290,10 @@
             {
               "label": "Argon 价格及迁移预告",
               "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
+            },
+            {
+              "label": "Argon 当前型号迁移说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-4-argon"
             }
           ],
           "parameterLabel": "未公开",
@@ -422167,16 +422320,16 @@
               "detail": "发布说明展示软件工程、科学和专业文档任务；10 月 13 日开放 API。公开材料以能力、评测和安全说明为主，未披露可复现的架构和训练配方。"
             },
             {
-              "name": "Argon 后续迁移预告",
-              "detail": "当前文档预告 12 月 15 日 gemini-4-argon 将路由至 Carbon 并按 Carbon 计费；截至本次仍是未来计划，不写成已经切换。"
+              "name": "Argon 迁移生效日已到",
+              "detail": "官方指定 2026-12-15 起 Argon 不再可选，API 自动路由 Carbon，采用 Carbon 费率。当前型号页仍如此说明；记录官方生效口径，未实际调用验证。两者 Standard 均为 4／20 美元，但 Carbon 可能使用更多思考 tokens，单次费用与时延未必不变。"
             },
             {
               "name": "2027 年 1 月 12 日缓存计费预告",
               "detail": "官方 12 月 11 日公告：计划自 2027-01-12 起，可缓存 token 的写入按该服务档基础输入价 1.25 倍计费，默认最低 TTL 5 分钟，读取仍为基础输入价 0.05 倍。Batch 暂不纳入，仍免费写缓存。可逐请求关闭新写入并保留已有缓存读取；Interactions 的 cache_control 不跨轮继承。这是未来规则，不把今日费用改为新价。"
             },
             {
-              "name": "旧优惠结束与路由预告",
-              "detail": "补正此前仍显示的 2／10 美元上市优惠：12 月 12 日官方价目已是 Standard 4／20。官方计划 12 月 15 日不再可选 Argon，并将 API 请求路由 Carbon；本批尚不标为已生效。"
+              "name": "历史优惠与迁移计价",
+              "detail": "12 月 12 日已补正 Argon Standard 原价为 4／20 美元，历史 2／10 优惠保留在价格历史。12 月 15 日已到官方迁移日期；旧价格核验日不因本次检查自动刷新。Contributor Tier 不自动继承。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -422201,8 +422354,8 @@
             "source": "https://ai.google.dev/gemini-api/docs/pricing#pricing-for-tools"
           },
           "serviceRevisionCheckedAt": "2026-11-02",
-          "technicalUpdatedAt": "2026-12-14",
-          "serviceSpecificationObservedAt": "2026-12-12",
+          "technicalUpdatedAt": "2026-12-15",
+          "serviceSpecificationObservedAt": "2026-12-15",
           "scheduledCachePricing": {
             "announced": "2026-12-11",
             "effective": "2027-01-12",
@@ -422230,9 +422383,10 @@
             "fromModel": "gemini-4-argon",
             "toModel": "gemini-4-carbon",
             "effective": "2026-12-15",
-            "status": "announced_not_effective",
-            "observedAt": "2026-12-12",
-            "source": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
+            "status": "documented_effective_date_reached",
+            "observedAt": "2026-12-15",
+            "source": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+            "apiTested": false
           }
         },
         {
@@ -422985,6 +423139,14 @@
             {
               "label": "在线别名已指向 1017 版（2026-10-19）",
               "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+            },
+            {
+              "label": "1214 官方发布",
+              "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+            },
+            {
+              "label": "当前别名与价格",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
             }
           ],
           "parameterLabel": "552B 主干",
@@ -423014,6 +423176,10 @@
             {
               "name": "原生视觉与数据驱动后训练",
               "detail": "视觉与文本从预训练开始融合；后训练仍是 SFT → RL → OPD，主要扩展 Agent 数据和环境，不宣称新 RL 算法。"
+            },
+            {
+              "name": "API 当前路由升级至 1214",
+              "detail": "12 月 14 日官方宣布 deepseek-flash 已升级到 V4.1-Flash-1214，旧 deepseek-v4-flash／vision-exp 别名也由 1214 提供服务。保留本行历史模型与原价格依据日，当前版本详见 1214 条目。"
             }
           ],
           "technicalDisclosure": "方法已披露",
@@ -423024,7 +423190,15 @@
           ],
           "technicalSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
           "technicalNote": "按官方报告、模型卡或发布说明整理；“本代变化”为编辑性归纳。关联论文用于解释相关技术，不表示厂商使用了该论文的方法。",
-          "availabilityCheckedAt": "2026-10-19"
+          "availabilityCheckedAt": "2026-10-19",
+          "technicalUpdatedAt": "2026-12-15",
+          "serviceSpecificationObservedAt": "2026-12-15",
+          "apiRoutingChange": {
+            "toModel": "DeepSeek-V4.1-Flash-1214",
+            "effective": "2026-12-14",
+            "observedAt": "2026-12-15",
+            "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+          }
         },
         {
           "id": "gpt6astra",
@@ -431661,6 +431835,18 @@
             {
               "label": "美国 Prime 规格",
               "url": "https://docs.qwencloud.com/models/happywan-prime-us"
+            },
+            {
+              "label": "标准型号",
+              "url": "https://docs.qwencloud.com/models/happywan"
+            },
+            {
+              "label": "Prime 型号",
+              "url": "https://docs.qwencloud.com/models/happywan-prime"
+            },
+            {
+              "label": "美国 Prime 型号",
+              "url": "https://docs.qwencloud.com/models/happywan-prime-us"
             }
           ],
           "innovation": "以同一视频服务支持生成、参考、编辑与续接。",
@@ -431685,6 +431871,10 @@
             {
               "name": "美国 Prime 计费补充",
               "detail": "12 月 12 日官方美国 Prime 规格明确无免费额度，失败请求不计费。原标准与 Prime 分辨率费率和区域口径保持，不能据此推断其他渠道也免收失败请求。"
+            },
+            {
+              "name": "视频编辑能力列示",
+              "detail": "12 月 15 日 HappyWan 标准、Prime 与美国 Prime 三个官方型号页均新增 Video editing: Supported。记录为当前服务规格新增列示，未独立核实最早开放日、单项编辑质量或新训练方法；原区域价格与日期保留。"
             }
           ],
           "technicalTopics": [
@@ -431701,8 +431891,8 @@
             "happywan-prime",
             "happywan-prime-us"
           ],
-          "technicalUpdatedAt": "2026-12-14",
-          "serviceSpecificationObservedAt": "2026-12-12"
+          "technicalUpdatedAt": "2026-12-15",
+          "serviceSpecificationObservedAt": "2026-12-15"
         },
         {
           "id": "qwen38-omni-flash",
@@ -432713,11 +432903,121 @@
           "sourceRetrievedAt": "2026-12-12",
           "technicalUpdatedAt": "2026-12-14",
           "serviceSpecificationObservedAt": "2026-12-14"
+        },
+        {
+          "id": "dsv41-1214",
+          "name": "DeepSeek-V4.1 Flash-1214",
+          "vendor": "DeepSeek",
+          "releaseDate": "2026-12-14",
+          "year": "2026",
+          "datePrecision": "日",
+          "dateBasis": "官方新闻目录明确标 2026/12/14，发布正文确认网页、App 与 API 同步升级；不是仅按型号后缀推断。",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "本版本独立统计未披露",
+          "activeLabel": "本版本独立统计未披露",
+          "architecture": "沿用 V4.1 Flash 系列的多模态 MoE；1214 完整训练配方未披露",
+          "context": "1M",
+          "contextNote": "当前 API 上下文 1M，最大输出 384K；仓库配置 max_position_embeddings=1,048,576。本地建议 max_tokens≥256K 不是 API 输出上限。",
+          "inputModalities": "文本、图像",
+          "outputModalities": "文本",
+          "multimodal": "多模态理解",
+          "openness": "开放权重（MIT）＋API",
+          "license": "MIT",
+          "openNote": "官方精确型号仓库包含分片权重、配置及 MIT LICENSE；HF 张量元素总数含混合精度／量化数据，不能直接当作主干参数量或激活量。",
+          "reportUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "reportType": "本版本官方模型卡与发布说明；未核实独立完整训练报告",
+          "releaseUrl": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+          "specUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+          "price": {
+            "input": 2,
+            "output": 8,
+            "cachedInput": 0.04,
+            "currency": "CNY",
+            "basis": "官方高峰原价；非套餐",
+            "unit": "每百万 tokens；未缓存输入／文本输出",
+            "asOf": "2026-12-15",
+            "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+            "note": "空闲时段未缓存输入／输出／缓存命中为 ¥1／4／0.02。北京时间周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00 为高峰，其余半价。独立 Search／Fetch 按成功请求计费；模型内置搜索调用本身免费，返回内容仍计模型 tokens。"
+          },
+          "priceLabel": "CNY 2 / 8（高峰）",
+          "verifiedAt": "2026-12-15",
+          "specificationCheckedAt": "2026-12-15",
+          "sourceRetrievedAt": "2026-12-15",
+          "technicalDisclosure": "公开模型卡、权重、配置及服务说明；1214 配方与独立参数口径未披露",
+          "technicalSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "technicalNote": "核读官方发布、模型卡脚注、配置、许可证与价目；未运行权重、未调用 API 或复现。图表未读出精确值的不填写，厂商内部评测不视为独立验证。",
+          "innovation": "重点强化并行工具调用、电脑操作与长程复杂任务，在相近输出长度下降低工具等待；以混合硬件训练并公开权重。",
+          "generationChange": "相对 1017，官方强调端到端任务速度、CUA、代码和自我训练相关工程能力；API 别名 deepseek-flash 保持，但路由升级。并非一个新的基础架构家族。",
+          "technicalPoints": [
+            {
+              "name": "并行工具调用与实际耗时",
+              "detail": "官方报告在总输出长度相近时通过并行调用减少工具往返与等待，改善 DeepSWE v1.1／Terminal-Bench 4.1 的性能—墙钟时间关系。速度改善来自模型与执行框架共同作用，不给未核读曲线编造倍数。"
+            },
+            {
+              "name": "电脑操作与框架边界",
+              "detail": "强化读取屏幕和操作电脑的长程 CUA；官方列 DeepSeek Harness 0.3.0-rc2、Codex、Claude Code、OpenCode 及多种 CUA 后端。建模／PPT 等演示由工具执行，不是原生生成 3D 或视频。"
+            },
+            {
+              "name": "本代结果与比较口径",
+              "detail": "官方模型卡列 Terminal-Bench 4.1 为 61.1，1017 为 39.2，编码 Agent 使用 Claude Code 框架。OSWorld V2.1 的 83.3 带星号，只评 82 个不联网任务；其他不带星号结果来自各家报告，不能把整表当作相同评测设置。"
+            },
+            {
+              "name": "工程能力与训练披露",
+              "detail": "发布说明称由英伟达 GPU 与昇腾 950DT 联合训练，并新增内部 RSI 基础设施和昇腾算子评测。对训练工程任务的增强不等于已经证明自主递归自我改进；内部评测集与完整训练配方未公开到可复现程度。"
+            },
+            {
+              "name": "开放实现与服务档",
+              "detail": "MIT 覆盖仓库与模型权重。官方提供提示编码、混合图像和工具调用参考实现；格式转换库不负责模型推理或实际工具执行。支持文本／图像输入、文本输出及可切换思考。"
+            },
+            {
+              "name": "MiniMax 第三方托管",
+              "detail": "MiniMax 的 DeepSeek-Flash 当前对应 1214，1M 窗口。高峰输入／输出／缓存读为 USD 0.30／1.20／0.006，空闲为 0.15／0.60／0.003，每百万 tokens；遵循官方峰谷时段。该渠道价与 DeepSeek 人民币原厂价分别保留，不再算一个基础模型。"
+            }
+          ],
+          "technicalTopics": [
+            "agents",
+            "reason",
+            "multi",
+            "eff"
+          ],
+          "relatedPaperIds": [
+            "react",
+            "mini-frontier-lab",
+            "cowise"
+          ],
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+            },
+            {
+              "label": "模型卡与权重",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            },
+            {
+              "label": "配置",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json"
+            },
+            {
+              "label": "MIT 许可",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE"
+            },
+            {
+              "label": "官方服务价格",
+              "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+            },
+            {
+              "label": "MiniMax 第三方价目",
+              "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
+            }
+          ],
+          "notes": "独立模型报告首发日未另列；本行按实际版本发布日排序。"
         }
       ],
       "source": {
-        "label": "131 个模型／服务版本",
-        "period": "12 月 14 日更新 M4 Highspeed 服务档、Kimi 超时计费、GPT-6.3 持续推理／视频限制与 Qwen 决策预览别名状态；未新增基础模型。",
+        "label": "132 个模型／服务版本",
+        "period": "新增 12 月 14 日发布的 DeepSeek-V4.1 Flash-1214；补充原厂／第三方价格、旧别名路由、Argon 官方迁移生效日、Skydive 产品说明和 HappyWan 视频编辑列示。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -433747,6 +434047,10 @@
           {
             "label": "GPT-6.3 Astra",
             "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+          },
+          {
+            "label": "DeepSeek-V4.1 Flash-1214",
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
           }
         ],
         "caveats": [
@@ -433784,9 +434088,10 @@
           "2026-12-09：Qwen 图像 3.0／Pro 的新加坡 Global 口径已明确并单列价格；旧 International 原价及核验日保留。型号历史补录按实际官方公告日排序，不把快照名日期当作公开日。",
           "2026-12-11：转写与实时转写各有长度／说话人／时间戳限制；每分钟费率是 token 用量假设下的估算。Omni 1.1→1.2 官方迁移生效日由旧文档 12/3 修订为 12/10；原始发布日期及旧价格依据保留。",
           "本批 12 月 12 日抓取、13–14 日核读发布；Gemini 2027-01-12 缓存收费与 Argon 2026-12-15 路由均为预告，不冒充已生效。Argon 当前价与历史优惠分开保留。",
-          "12 月 14 日服务修订逐条注明观察日；M4 Highspeed 首发日未核实，不新增时间线模型。Argon 的 12 月 15 日路由和 2027 年 1 月缓存收费仍未到生效日。"
+          "12 月 14 日服务修订逐条注明观察日；M4 Highspeed 首发日未核实，不新增时间线模型。Argon 的 12 月 15 日路由和 2027 年 1 月缓存收费仍未到生效日。",
+          "12 月 15 日 OpenAI 官方价目明确自助微调不再接收新任务；既有微调推理持续至其基础模型关闭，平台政策不计新模型。Argon 迁移按官方生效日记录，未实测；2027-01-12 缓存规则仍未生效。"
         ],
-        "executedAt": "2026-12-14T07:44:33.245051+00:00"
+        "executedAt": "2026-12-15T01:46:31.435861+00:00"
       },
       "methods": [
         {
@@ -434384,34 +434689,34 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-14",
-    "completedOn": "2026-12-14",
+    "checkedAt": "2026-12-15",
+    "completedOn": "2026-12-15",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-12",
-    "windowStart": "2026-12-05",
-    "windowEnd": "2026-12-14T07:36:00Z",
+    "previousResearchCheck": "2026-12-14",
+    "windowStart": "2026-12-07",
+    "windowEnd": "2026-12-15T01:33:00Z",
     "papersAdded": 1,
     "papersRevised": [],
-    "modelsAdded": 0,
+    "modelsAdded": 1,
     "modelsRevised": [
-      "minimax-m4",
-      "kimik3",
-      "kimik31pro",
-      "gpt63-astra",
-      "qwen-decision"
+      "dsv41",
+      "dsv41-1017",
+      "gemini4",
+      "gpt61-terra",
+      "happywan"
     ],
     "catalogAdded": 0,
-    "coverageNote": "补查截至 12 月 14 日 07:36 UTC；日期 API 三页 2,684 个 ID，11／12 月目录 16,288 个 ID。新见 488 条元数据，其中 62 条为窗口前提交的延迟收录；均核对提交日期。184 个既有 arXiv ID 无新版。补读历史候选 FM-Pochi-32B，其余未读队列保留。",
+    "coverageNote": "日期 API 3 页 2,218 个 ID，11／12 月目录 16,288 个 ID，无新增 ID；185 个既有 arXiv ID 无新版本。补读旧队列 CoWISE，新增 1214 模型版本。会议目录题名／PDF 不变，作者、摘要与资源链接修订保留专项记录。",
     "limitations": [
-      "检索目录与元数据不代表全部正文已读；488 条新候选尚未整理，27 项会议 PDF 修订、3 篇作者单位及历史队列继续待核。",
-      "部分源站入口不可用，失败记录保留，不能据此推定没有更新。模型服务修订不改旧正文核读与价格依据日。",
-      "浏览器交互未测试；实际组件 SSR、筛选排序、源构建和线上全包核验分别记录。"
+      "检索覆盖不等于全部正文已读；27 项旧会议 PDF 修订及其余候选仍待核。",
+      "少数源站不可用；按原证据保留，不推定无更新。新模型参数与完整训练配方未披露部分标未知。",
+      "浏览器交互未测试；源构建、实际组件 SSR、数据引用和线上完整哈希另行检查。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-15",
     "scope": "curated-papers",
-    "verifiedPapers": 244,
+    "verifiedPapers": 245,
     "pendingPapers": 3,
     "institutionCount": 277,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"

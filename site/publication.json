@@ -1,14 +1,14 @@
 {
   "appId": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
-  "dataGeneratedAt": "2026-12-14T07:44:33.245051+00:00",
-  "snapshotSha256": "8a6b95a2764ed3049ab21aa656032593a7af459f8e81915633873ad75fbbc6d8",
+  "dataGeneratedAt": "2026-12-15T01:46:31.435861+00:00",
+  "snapshotSha256": "a9a1222933c12a42033bc0ab2d7264e871ea1d16642536a7364561f7a2df2033",
   "counts": {
-    "papers": 247,
+    "papers": 248,
     "directions": 16,
     "coverage": 8,
     "catalog": 20607,
     "evolution": 8,
-    "modelReports": 131,
+    "modelReports": 132,
     "nlpHistory": 11
   },
   "refresh": {
