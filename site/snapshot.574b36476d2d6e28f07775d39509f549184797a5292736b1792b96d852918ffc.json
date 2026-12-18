@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-15T01:46:31.435861+00:00",
+  "generatedAt": "2026-12-18T01:44:46.283326+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -19561,11 +19561,724 @@
             "react"
           ],
           "sourceRetrievedAt": "2026-12-15"
+        },
+        {
+          "id": "nemotron-cascade",
+          "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+          "zh": "分领域接力训练能否保留前一阶段的推理能力",
+          "titleZh": "分领域接力训练能否保留前一阶段的推理能力",
+          "short": "Nemotron-Cascade",
+          "venue": "NeurIPS",
+          "year": 2026,
+          "track": "主会 · Oral / Poster",
+          "tier": "A+",
+          "rank": 249,
+          "tags": [
+            "post",
+            "reason",
+            "eff",
+            "eval"
+          ],
+          "url": "https://neurips.cc/virtual/2026/poster/155022",
+          "summary": "数学、代码与指令任务需要不同的生成长度和验证时间。作者让同一模型依次接受各领域的强化学习，每完成一段就重测已有能力，发现此前的多项成绩得以保留，部分还有提升。",
+          "why": "NeurIPS 2026 主会最佳论文之一。逐阶段对照有助判断模型在哪一步学会了新能力、旧能力又在哪一步退化。建议与 DeepSeek-R1 和强化学习扩展研究一起读。",
+          "limit": "代码监督微调数据来自 DeepSeek-R1-0528。跨模型成绩同时受教师数据、采样和评测预算影响。论文展示了特定训练顺序下的迁移效果，无法保证换顺序、换领域后仍然不遗忘。",
+          "award": "NeurIPS 2026 · Best Paper",
+          "awardUrl": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+          "depth": "正文重点核读（训练顺序、逐阶段评测、图 1 和遗忘讨论），未复现",
+          "verification": "2026-12-18 对照官方主会 · Oral / Poster记录与arXiv v2正文，核对首页署名。阅读优先级为编辑判断。",
+          "extra": [
+            {
+              "label": "核读正文 · arXiv v2",
+              "url": "https://arxiv.org/pdf/2512.13607v2"
+            },
+            {
+              "label": "首版提交记录",
+              "url": "https://arxiv.org/abs/2512.13607"
+            },
+            {
+              "label": "NeurIPS 官方奖项",
+              "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
+            },
+            {
+              "label": "原文网页与附录",
+              "url": "https://arxiv.org/html/2512.13607v2"
+            }
+          ],
+          "categories": "后训练与对齐 · 推理与验证 · 效率与优化 · 评测与可靠性",
+          "conference": "NeurIPS 2026 · 主会 · Oral / Poster",
+          "recommendation": "A+",
+          "cohort": "2026 会议",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2025-12-15",
+          "submissionDate": "2025-12-15",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。会议发表与后续修订日期另记，首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2512.13607",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "arXiv v2",
+          "technicalPoints": [
+            "先监督微调，再做通用偏好强化学习，随后依次训练指令遵循、数学、编程与软件工程。各阶段能按验证器耗时和回答长度独立调整训练设置。",
+            "每个阶段都回测旧任务。作者观察到先做偏好训练可以减少无效的长输出，使固定生成预算下的推理更有效。",
+            "论文报告 8B 模型在 LiveCodeBench v5 和 v6 分别得到 74.3、71.1，教师模型对应为 74.8、73.3。14B Thinking 的结果需单独比较。"
+          ],
+          "institutions": [
+            {
+              "id": "nvidia",
+              "name": "英伟达",
+              "nameEn": "NVIDIA",
+              "type": "company"
+            }
+          ],
+          "institutionLabels": "英伟达",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "作者署名和单位 · arXiv v2",
+              "url": "https://arxiv.org/pdf/2512.13607v2"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "r1",
+            "scalerl",
+            "rlcapacity"
+          ],
+          "acceptanceSource": "https://neurips.cc/virtual/2026/poster/155022",
+          "conferenceCheckedAt": "2026-12-18",
+          "awardCheckedAt": "2026-12-18"
+        },
+        {
+          "id": "occ-rag-demo",
+          "title": "Trust the Context, Not the Weights: Faithful Multi-Hop QA via Synthetic Mid-Training",
+          "zh": "小模型如何依据材料回答多跳问题并适时拒答",
+          "titleZh": "小模型如何依据材料回答多跳问题并适时拒答",
+          "short": "OCC-RAG",
+          "venue": "EMNLP",
+          "year": 2026,
+          "track": "系统演示 Demo",
+          "tier": "A",
+          "rank": 250,
+          "tags": [
+            "rag",
+            "context",
+            "data",
+            "eval",
+            "reason"
+          ],
+          "url": "https://aclanthology.org/2026.emnlp-demos.47/",
+          "summary": "给定一组文档，模型需要把跨段证据串起来，标明引文，并在材料不足时拒答。OCC-RAG 用合成问答进行中期训练，考察小模型遇到与自身记忆冲突的证据时是否会遵照材料。",
+          "why": "把检索、基于证据作答和拒答拆开评测，适合检查 RAG 系统的问题出在哪一环。系统演示论文提供了可检查的引用和错误分解。",
+          "limit": "实验直接提供上下文，未端到端评测检索，英文合成语料限制了外推范围。模型对 ConFiQA 中可回答样本约有 11% 过度拒答，引用也可能遗漏支持段落。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（合成数据、表 1、错误分析、局限及附录 B），未复现",
+          "verification": "2026-12-18 对照官方系统演示 Demo记录与ACL Anthology 修订版 2正文，核对首页署名。阅读优先级为编辑判断。",
+          "extra": [
+            {
+              "label": "核读正文 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-demos.47v2.pdf"
+            },
+            {
+              "label": "作者模型集合",
+              "url": "https://huggingface.co/collections/occ-ai/occ-rag"
+            },
+            {
+              "label": "同系列早期工作（标题和署名有差异）",
+              "url": "https://arxiv.org/abs/2606.00683"
+            }
+          ],
+          "categories": "知识检索与 RAG · 长上下文 · 预训练与数据 · 评测与可靠性 · 推理与验证",
+          "conference": "EMNLP 2026 · 系统演示 Demo",
+          "recommendation": "A",
+          "cohort": "2026 会议",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-10",
+          "submissionDate": null,
+          "firstPublicDate": null,
+          "dateKind": "proceedings-month",
+          "datePrecision": "月",
+          "dateBasis": "按 ACL Anthology 会议论文集出版月排序。未核实同题稿最早公开日，演示和修订日期另记。",
+          "dateSource": "https://aclanthology.org/2026.emnlp-demos.47/",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "ACL Anthology 修订版 2",
+          "technicalPoints": [
+            "附录表 6 统计约 325 万对问答，其中约 47.1 万为多跳样本，含约 4.3 万个拒答示例。生成答案时要求逐步列证并引用原句。",
+            "表 1 中 1.7B 版本的 ConFiQA 准确率为 81.4，记忆依赖指标 MR 为 5.1。同规模 Qwen3 在关闭思考时为 64.8 和 12.7，开启思考时为 70.4 和 8.3。",
+            "修订版把结论限定在部分多跳任务和拒答上接近 8B 级模型。1.7B 在 MuSiQue 为 38.2，Qwen3-8B 开启思考为 43.9，仍有差距。"
+          ],
+          "institutions": [
+            {
+              "id": "axxx",
+              "name": "AXXX 大数据分析与机器学习研究所",
+              "nameEn": "AXXX / Institute for Big Data Analysis and Machine Learning",
+              "type": "research"
+            },
+            {
+              "id": "occ-ai",
+              "name": "OCC AI",
+              "nameEn": "OCC AI",
+              "type": "other"
+            },
+            {
+              "id": "applied-ai-inst",
+              "name": "Applied AI Institute",
+              "nameEn": "Applied AI Institute",
+              "type": "research"
+            },
+            {
+              "id": "itmo",
+              "name": "ITMO 大学",
+              "nameEn": "ITMO University",
+              "type": "university"
+            },
+            {
+              "id": "mirai",
+              "name": "MIRAI",
+              "nameEn": "MIRAI",
+              "type": "other"
+            },
+            {
+              "id": "hse-university",
+              "name": "高等经济大学",
+              "nameEn": "HSE University",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "AXXX 大数据分析与机器学习研究所 · OCC AI · Applied AI Institute · ITMO 大学 · MIRAI · 高等经济大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "作者署名和单位 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-demos.47v2.pdf"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按会议论文首页列出六家署名单位。OCC AI 与 MIRAI 的组织性质待核，暂列其他。署名次序不代表机构贡献排名。",
+          "relatedPaperIds": [
+            "rag2020",
+            "retrieved-not-read",
+            "t2rag"
+          ],
+          "acceptanceSource": "https://aclanthology.org/2026.emnlp-demos.47/",
+          "conferenceCheckedAt": "2026-12-18",
+          "presentationDate": "2026-10-27",
+          "anthologyId": "2026.emnlp-demos.47",
+          "publicationMonth": "2026-10",
+          "revisionDate": "2026-11-10"
+        },
+        {
+          "id": "syntax-scale",
+          "title": "A Scaled-Up Empirical Study of Syntactic Language Models",
+          "zh": "给语言模型加句法树，收益来自结构还是额外计算",
+          "titleZh": "给语言模型加句法树，收益来自结构还是额外计算",
+          "short": "句法模型的规模对照",
+          "venue": "EMNLP",
+          "year": 2026,
+          "track": "主会",
+          "tier": "A",
+          "rank": 251,
+          "tags": [
+            "language",
+            "arch",
+            "eval",
+            "data"
+          ],
+          "url": "https://aclanthology.org/2026.emnlp-main.1225/",
+          "summary": "作者比较 12 种训练配置，把句法树转成序列，并让普通语言模型也得到额外计算位置。扩大到 10 亿参数后，最佳句法模型在下游平均分上与额外插入占位符的对照接近，但句法评测仍有优势。",
+          "why": "从早期 NLP 的句法结构走到 Transformer，可用这篇论文理解如何控制序列长度、解析工具和数据泄漏对实验结论的影响。",
+          "limit": "只测英语，解析质量及预处理成本仍会影响结论。占位符只近似匹配序列长度，实际计算量可能不同。1B 组没有评测结构掩码，不能推断该方案在更大规模下的结果。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（表 3 至 6、局限与附录 B.4），未复现",
+          "verification": "2026-12-18 对照官方主会记录与ACL Anthology 修订版 2正文，核对首页署名。阅读优先级为编辑判断。",
+          "extra": [
+            {
+              "label": "核读正文 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-main.1225v2.pdf"
+            },
+            {
+              "label": "首版提交记录",
+              "url": "https://arxiv.org/abs/2610.16837"
+            }
+          ],
+          "categories": "语言学与多语言 · 架构与生成范式 · 评测与可靠性 · 预训练与数据",
+          "conference": "EMNLP 2026 · 主会",
+          "recommendation": "A",
+          "cohort": "2026 会议",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-10-12",
+          "submissionDate": "2026-10-12",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。会议发表与后续修订日期另记，首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2610.16837",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "ACL Anthology 修订版 2",
+          "technicalPoints": [
+            "12 种配置包含普通词序列基线和 11 种句法模型，比较树的线性化与注意力掩码。常规因果注意力也能利用树结构，并兼容 FlashAttention。",
+            "表 5 的 1B 模型在 11 个下游任务上，TGTree 平均 55.88，Pause-2 为 55.80，原始基线为 53.20。两种扩展序列之间仅差 0.08 个百分点。",
+            "12 月 15 日修订替换受训练集重叠影响的 BBC 困惑度，补充去重训练结果。附录 B.4 仍标出 Tree-NoONT 和 Tree-Compress 的两项 BLiMP 结果待检查候选序列去重。"
+          ],
+          "institutions": [
+            {
+              "id": "shanghaitech",
+              "name": "上海科技大学",
+              "nameEn": "ShanghaiTech University",
+              "type": "university"
+            },
+            {
+              "id": "sh-vision-imaging",
+              "name": "上海智能视觉与成像工程研究中心",
+              "nameEn": "Shanghai Engineering Research Center of Intelligent Vision and Imaging",
+              "type": "research"
+            },
+            {
+              "id": "independent",
+              "name": "独立研究者",
+              "nameEn": "Independent Researcher",
+              "type": "other"
+            }
+          ],
+          "institutionLabels": "上海科技大学 · 上海智能视觉与成像工程研究中心 · 独立研究者",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "作者署名和单位 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-main.1225v2.pdf"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "上海科技大学与工程研究中心均见首页署名。另有一位独立研究者，归入其他。",
+          "relatedPaperIds": [
+            "transformer",
+            "count-ngrams",
+            "rlvr-decontam-cost"
+          ],
+          "acceptanceSource": "https://aclanthology.org/2026.emnlp-main.1225/",
+          "conferenceCheckedAt": "2026-12-18",
+          "presentationDate": "2026-10-26",
+          "anthologyId": "2026.emnlp-main.1225",
+          "publicationMonth": "2026-10",
+          "revisionDate": "2026-12-15"
+        },
+        {
+          "id": "judge-entity-alignment",
+          "title": "Reliability of LLM Judges for Evaluating Entity Alignment",
+          "zh": "评委看到系统判断后，分数变化能说明偏见吗",
+          "titleZh": "评委看到系统判断后，分数变化能说明偏见吗",
+          "short": "实体对齐中的模型评委",
+          "venue": "EMNLP",
+          "year": 2026,
+          "track": "主会",
+          "tier": "A",
+          "rank": 252,
+          "tags": [
+            "eval",
+            "post",
+            "reason"
+          ],
+          "url": "https://aclanthology.org/2026.emnlp-main.1717/",
+          "summary": "让语言模型评估两条知识图谱记录是否属于同一实体。研究分别比较展示系统判断、隐藏判断和翻转判断的提示，发现模型对可见标签很敏感。修订稿进一步解释了这种敏感性与评判偏差的区别。",
+          "why": "评审模型常常看到被评系统的结论。这篇论文展示了怎样用反事实配对做诊断，也说明了提示同时改变两件事时，因果结论应当收窄。",
+          "limit": "仅使用三个闭源评委，类别按 1∶1 平衡。无标签提示同时改变了任务描述，不能将判别能力的变化全部归因于隐藏标签。翻转实验未覆盖生物医学集。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读（实验 3、反事实指标、结论与局限），未复现",
+          "verification": "2026-12-18 对照官方主会记录与ACL Anthology 修订版 2正文，核对首页署名。阅读优先级为编辑判断。",
+          "extra": [
+            {
+              "label": "核读正文 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-main.1717v2.pdf"
+            },
+            {
+              "label": "首版提交记录",
+              "url": "https://arxiv.org/abs/2610.09554"
+            }
+          ],
+          "categories": "评测与可靠性 · 后训练与对齐 · 推理与验证",
+          "conference": "EMNLP 2026 · 主会",
+          "recommendation": "A",
+          "cohort": "2026 会议",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-10-07",
+          "submissionDate": "2026-10-07",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。会议发表与后续修订日期另记，首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2610.09554",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "ACL Anthology 修订版 2",
+          "technicalPoints": [
+            "在 DW、DY 上固定实体证据并翻转系统判定。每个条件抽 100 对，匹配与不匹配各 50 对。",
+            "53% 至 99% 的配对分数变化超过 2 分。评分任务本身要求判断所示结论是否正确，改分方向也不一致，故该结果只证明分数依赖标签。",
+            "12 月 15 日修订调整了实验 3 的解释，未重跑实验。对名称可区分的数据集，NeuSymEA 在隐藏标签协议下的 J-ROC-AUC 修正为 0.98 至 1.00。按修订 PDF 解读。"
+          ],
+          "institutions": [
+            {
+              "id": "umich",
+              "name": "密歇根大学安娜堡分校",
+              "nameEn": "University of Michigan, Ann Arbor",
+              "type": "university"
+            },
+            {
+              "id": "usc",
+              "name": "南加州大学",
+              "nameEn": "University of Southern California",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "密歇根大学安娜堡分校 · 南加州大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "作者署名和单位 · ACL Anthology 修订版 2",
+              "url": "https://aclanthology.org/2026.emnlp-main.1717v2.pdf"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "decision-evaluation",
+            "rubricatlas",
+            "fairstress"
+          ],
+          "acceptanceSource": "https://aclanthology.org/2026.emnlp-main.1717/",
+          "conferenceCheckedAt": "2026-12-18",
+          "presentationDate": "2026-10-27",
+          "anthologyId": "2026.emnlp-main.1717",
+          "publicationMonth": "2026-10",
+          "revisionDate": "2026-12-15"
+        },
+        {
+          "id": "nex-n3-report",
+          "title": "Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus",
+          "zh": "如何把人工质量标准扩展到四千多个预训练数据集",
+          "titleZh": "如何把人工质量标准扩展到四千多个预训练数据集",
+          "short": "Nex N3 技术报告",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "技术报告 · arXiv 预印本，录用未核实",
+          "tier": "A",
+          "rank": 253,
+          "tags": [
+            "data",
+            "arch",
+            "context",
+            "eval",
+            "agents"
+          ],
+          "url": "https://arxiv.org/abs/2612.19608",
+          "summary": "上海创智学院将人工监督放到数据处理流程上。研究人员定义合格标准，Agent 检测失败原因并修改处理流程。作者用这些数据训练了一个 266B 级 MoE 基座，并公开了部分数据的处理轨迹和两个训练阶段的权重。",
+          "why": "适合连接预训练数据、长上下文与评测。把基础能力、轻量微调后的潜力和语言建模损失分开看，可以减少因评测协议不同带来的误读。",
+          "limit": "流程通过检查不能保证每条样本正确。公开的 514B tokens 只是完整训练数据的一部分。不同模型的数据配比、分词器与训练阶段会影响损失比较，基础模型也尚未对齐。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-18 核读 v1 原文和模型卡，按首版提交日归位。未核实会议录用，性能数据来自报告。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.19608v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.19608v1"
+            },
+            {
+              "label": "作者模型卡",
+              "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base"
+            }
+          ],
+          "categories": "预训练与数据 · 架构与生成范式 · 长上下文 · 评测与可靠性 · Agent 与工具",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-12",
+          "submissionDate": "2026-12-12",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.19608",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "作者按来源和处理流程的组合做 264 次验证实验、2,675 次评估，覆盖 4,000 多个数据集。校验项包括答案与推理是否一致、代码测试能否通过、改写是否丢失事实。",
+            "预训练共 15.8T tokens，先逐步扩展到 1M 上下文，再以 400B tokens 退火。开放退火前后两份权重，便于分别研究继续预训练与后训练。",
+            "17 个筛选后的基准上，提示评测平均 80.63，对照 Hy4-Flash-Base 为 80.47。统一轻量微调后，在另一组 18 个基准上分别为 76.30 和 74.11，两组分数不能相减估计微调收益。"
+          ],
+          "institutions": [
+            {
+              "id": "sii",
+              "name": "上海创智学院",
+              "nameEn": "Shanghai Innovation Institute",
+              "type": "research"
+            }
+          ],
+          "institutionLabels": "上海创智学院",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.19608v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "chinchilla",
+            "switch",
+            "rlvr-decontam-cost"
+          ]
+        },
+        {
+          "id": "fish-realtime-report",
+          "title": "Fish Audio Realtime1-Mini Technical Report",
+          "zh": "通话中如何边听边推理，用户插话后还能接着办事",
+          "titleZh": "通话中如何边听边推理，用户插话后还能接着办事",
+          "short": "Fish Realtime1-Mini 报告",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "技术报告 · arXiv 预印本，录用未核实",
+          "tier": "A",
+          "rank": 254,
+          "tags": [
+            "multi",
+            "agents",
+            "post",
+            "eff",
+            "eval"
+          ],
+          "url": "https://arxiv.org/abs/2612.21664",
+          "summary": "团队把双向音频编码器转换为可增量计算的因果编码器，对齐后冻结。语言模型直接根据声音决定如何回答或调用工具，最后在有噪声、插话的模拟电话中训练整段任务的完成能力。",
+          "why": "这篇报告将语音理解、思考时长与整通电话的任务结果联系起来。适合与 Gemini Live 系列对读，区分推理核心、轮次检测和语音输出的作用。",
+          "limit": "352 通留出电话来自训练环境，每通只运行一次。作者未单独去掉超预算惩罚做对照，不能将全部变化归因于惩罚。离线文字输出和在线完整语音系统使用不同评测。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "正文重点核读 v1（方法、实验设置、主要结果及局限）；未复现",
+          "verification": "2026-12-18 核读 v1 原文和模型卡，按首版提交日归位。未核实会议录用，性能数据来自报告。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.21664v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.21664v1"
+            },
+            {
+              "label": "作者模型卡",
+              "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker/raw/main/README.md"
+            }
+          ],
+          "categories": "多模态与语音 · Agent 与工具 · 后训练与对齐 · 效率与优化 · 评测与可靠性",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-14",
+          "submissionDate": "2026-12-14",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "arXiv v1 提交日（UTC）；首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.21664",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "流式编码器只看过去约 20 秒的局部音频，接收到新语音时可以复用已有计算。对齐后冻结编码器和投影层，后续优化集中在语言模型。",
+            "最后一阶段强化学习按通话结果给奖励，对超出当轮预算的思考增加成本。每轮平均思考从 179 降至 142 tokens，中位数从 97 降至 85。",
+            "完整语音系统在 Speech-to-Speech 指数为 84.9。单独的 Thinker 在离线 Audio MultiChallenge 上通过 63.6% 对话，两者衡量不同能力。"
+          ],
+          "institutions": [
+            {
+              "id": "fish-audio",
+              "name": "Fish Audio",
+              "nameEn": "Fish Audio",
+              "type": "company"
+            }
+          ],
+          "institutionLabels": "Fish Audio",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.21664v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "audio-text-first",
+            "basque-speech-lm",
+            "retool"
+          ]
+        },
+        {
+          "id": "toyblocks-report",
+          "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+          "zh": "世界模型看准了机械臂，能否预测积木会怎样移动",
+          "titleZh": "世界模型看准了机械臂，能否预测积木会怎样移动",
+          "short": "ToyBlocks",
+          "venue": "技术报告",
+          "year": 2026,
+          "track": "独立技术报告，会议录用未核实",
+          "tier": "A",
+          "rank": 255,
+          "tags": [
+            "world",
+            "multi",
+            "agents",
+            "eval",
+            "data"
+          ],
+          "url": "https://allenai.org/papers/toyblocks",
+          "summary": "同一套任务描述负责生成演示、训练策略和判定成败。研究者保留部分桌面区域作为测试区，让模型从首帧和相同动作序列预测后续变化，用仿真真值检验积木位置和任务成败。",
+          "why": "把画面质量、机械臂位置和物体交互分开看。适合沿着 V-JEPA 与世界模型路线，理解短片段预测准确为何仍可能在完整操作中失败。",
+          "limit": "实验只涉及一种机械臂、夹爪和刚性积木。世界模型比较依赖从表示读取状态的探针，受测模型、训练集和场景有限。实机迁移的单技能成功率与整段任务成功率口径不同。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "重点核读 58 页报告的框架、9.4–9.5 节、图 17、表 5 和结论，未复现",
+          "verification": "2026-12-18 核对官方更新日志和报告 PDF，未核实会议录用。",
+          "extra": [
+            {
+              "label": "官方日期与版本记录",
+              "url": "https://allenai.org/blog/toyblocks"
+            },
+            {
+              "label": "项目说明与实验",
+              "url": "https://allenai.github.io/ToyBlocks"
+            }
+          ],
+          "categories": "世界模型与规划 · 多模态与语音 · Agent 与工具 · 评测与可靠性 · 预训练与数据",
+          "conference": "2026 独立技术报告（未核实录用）",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-16",
+          "submissionDate": null,
+          "firstPublicDate": "2026-12-16",
+          "dateKind": "report-release",
+          "datePrecision": "日",
+          "dateBasis": "按 Ai2 官方 12 月 16 日随 ToyBlocks v2 公开详细报告的更新说明。工具最早发布于 11 月 6 日。",
+          "dateSource": "https://allenai.org/blog/toyblocks",
+          "verifiedAt": "2026-12-18",
+          "reviewedVersion": "ToyBlocks v2 随附技术报告",
+          "technicalPoints": [
+            "抓放、翻转、旋转、混合四类任务各有 900 条训练和 100 条留出轨迹。通过扰动技能生成失败例，留出起点位于未训练桌面区域。",
+            "第 9.4 节中，Wan 2.2 的整段物体位置误差为 2.7 厘米，正确判断 87% 留出轨迹的结果。V-JEPA 2.1 与 LeWM 的整段位置误差分别为 12、24 厘米。",
+            "由 Astra 编写和拟合的仿真器能把末端执行器位置误差控制在 1 厘米，预测翻转是否成功却接近随机。表 5 的实机对照中，ManiFlow RGB-D 的单技能成功率从仿真 87.7% 降至实机 73.6%，两边都把碰撞算失败。"
+          ],
+          "institutions": [
+            {
+              "id": "ai2",
+              "name": "艾伦人工智能研究所",
+              "nameEn": "Allen Institute for AI / Ai2",
+              "type": "research"
+            },
+            {
+              "id": "utn",
+              "name": "纽伦堡工业大学",
+              "nameEn": "Technische Universität Nürnberg / University of Technology Nuremberg",
+              "type": "university"
+            },
+            {
+              "id": "stanford",
+              "name": "斯坦福大学",
+              "nameEn": "Stanford University",
+              "type": "university"
+            },
+            {
+              "id": "ucsd",
+              "name": "加州大学圣迭戈分校",
+              "nameEn": "University of California San Diego / UC San Diego",
+              "type": "university"
+            },
+            {
+              "id": "upenn",
+              "name": "宾夕法尼亚大学",
+              "nameEn": "University of Pennsylvania",
+              "type": "university"
+            },
+            {
+              "id": "brown",
+              "name": "布朗大学",
+              "nameEn": "Brown University",
+              "type": "university"
+            },
+            {
+              "id": "kaist",
+              "name": "韩国科学技术院",
+              "nameEn": "KAIST",
+              "type": "university"
+            },
+            {
+              "id": "nus",
+              "name": "新加坡国立大学",
+              "nameEn": "National University of Singapore",
+              "type": "university"
+            },
+            {
+              "id": "washington",
+              "name": "华盛顿大学",
+              "nameEn": "University of Washington",
+              "type": "university"
+            },
+            {
+              "id": "tu-berlin",
+              "name": "柏林工业大学",
+              "nameEn": "Technische Universität Berlin",
+              "type": "university"
+            },
+            {
+              "id": "toronto",
+              "name": "多伦多大学",
+              "nameEn": "University of Toronto",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "艾伦人工智能研究所 · 纽伦堡工业大学 · 斯坦福大学 · 加州大学圣迭戈分校 · 宾夕法尼亚大学 · 布朗大学 · 韩国科学技术院 · 新加坡国立大学 · 华盛顿大学 · 柏林工业大学 · 多伦多大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "报告首页 11 家署名机构",
+              "url": "https://allenai.org/papers/toyblocks"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-18",
+          "affiliationsVerifiedAt": "2026-12-18",
+          "affiliationNote": "按论文署名归并所属机构；列出联合单位，不判断牵头或贡献次序。",
+          "relatedPaperIds": [
+            "worldmodels2018",
+            "vjepa2",
+            "stepjepa",
+            "cowise"
+          ]
         }
       ],
       "source": {
-        "label": "248 篇精选论文（96 篇 2026 会议、86 篇预印本／报告、66 篇历史）",
-        "period": "12 月 15 日补读 CoWISE 文本世界模型与 Agent 联合训练，按 12 月 11 日 v1 提交日归位；旧待核队列保留。",
+        "label": "255 篇精选论文（100 篇 2026 会议、89 篇预印本／报告、66 篇历史）",
+        "period": "12 月 18 日补读 NeurIPS 最佳论文 Nemotron-Cascade、三篇 EMNLP 修订稿与三份新技术报告。按首版提交日或会议出版月归位。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -21135,6 +21848,34 @@
           {
             "label": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
             "url": "https://arxiv.org/abs/2612.18226"
+          },
+          {
+            "label": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+            "url": "https://neurips.cc/virtual/2026/poster/155022"
+          },
+          {
+            "label": "Trust the Context, Not the Weights: Faithful Multi-Hop QA via Synthetic Mid-Training",
+            "url": "https://aclanthology.org/2026.emnlp-demos.47/"
+          },
+          {
+            "label": "A Scaled-Up Empirical Study of Syntactic Language Models",
+            "url": "https://aclanthology.org/2026.emnlp-main.1225/"
+          },
+          {
+            "label": "Reliability of LLM Judges for Evaluating Entity Alignment",
+            "url": "https://aclanthology.org/2026.emnlp-main.1717/"
+          },
+          {
+            "label": "Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus",
+            "url": "https://arxiv.org/abs/2612.19608"
+          },
+          {
+            "label": "Fish Audio Realtime1-Mini Technical Report",
+            "url": "https://arxiv.org/abs/2612.21664"
+          },
+          {
+            "label": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+            "url": "https://allenai.org/papers/toyblocks"
           }
         ],
         "filters": [
@@ -21222,7 +21963,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-15T01:46:31.435861+00:00"
+        "executedAt": "2026-12-18T01:44:46.283326+00:00"
       },
       "methods": [
         {
@@ -21480,8 +22221,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15",
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -21495,8 +22236,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15",
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -21510,8 +22251,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15"
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18"
         },
         {
           "id": "icml26",
@@ -21524,8 +22265,8 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15"
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18"
         },
         {
           "id": "neurips26",
@@ -21536,11 +22277,12 @@
           "sourceUrl": "https://neurips.cc/Downloads/2026",
           "scope": "官网 Poster 目录按 NLP／LLM 标题筛选，含未逐篇核对的细分轨；已确认的 Bridging the Future 活动海报单列，不等于主会研究论文。排除 workshop、教程与邀请报告。",
           "status": "已检索官方目录",
-          "curatedCount": 12,
-          "coverage": "本次官网 9,141 个唯一 Poster 链接；已整理 12 篇论文；比上次链接快照少 1 条，未据此删除旧索引或推断撤稿。",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15",
-          "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。"
+          "curatedCount": 13,
+          "coverage": "官网 9,141 个唯一 Poster 链接，已整理 13 篇论文。与 12 月 15 日链接集合一致，保留历史索引。",
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18",
+          "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。",
+          "awardSourceUrl": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
         },
         {
           "id": "colm26",
@@ -21553,8 +22295,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-15",
-          "lastAttemptAt": "2026-12-15"
+          "checkedAt": "2026-12-18",
+          "lastAttemptAt": "2026-12-18"
         },
         {
           "id": "emnlp26",
@@ -21562,17 +22304,17 @@
           "year": 2026,
           "catalogCount": 5540,
           "indexedCount": 5548,
-          "curatedCount": 14,
+          "curatedCount": 17,
           "sourceUrl": "https://2026.emnlp.org/program/",
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
-          "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，14 篇重点核读",
-          "checkedAt": "2026-12-15",
+          "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，17 篇重点核读",
+          "checkedAt": "2026-12-18",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-15"
+          "lastAttemptAt": "2026-12-18"
         },
         {
           "id": "uist26",
@@ -21590,7 +22332,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 15 日 Anthology XML 资源链接、作者与摘要元数据有修订，题名和 PDF 哈希无变；其他正式目录链接不变。",
+        "period": "12 月 18 日核对会议目录、论文集修订与 NeurIPS 官方奖项。EMNLP 精选增加 3 篇，NeurIPS 增加 1 篇。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -21624,6 +22366,10 @@
           {
             "label": "EMNLP 2026 官方详细日程（由会议官网链接）",
             "url": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490"
+          },
+          {
+            "label": "NeurIPS 2026 官方最佳论文奖",
+            "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
           }
         ],
         "caveats": [
@@ -21646,7 +22392,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-15T01:46:31.435861+00:00"
+        "executedAt": "2026-12-18T01:44:46.283326+00:00"
       },
       "methods": [
         {
@@ -245626,12 +246372,14 @@
             "data"
           ],
           "sourceUrl": "https://neurips.cc/Downloads/2026",
-          "screening": "目录标题规则初筛；未逐篇读摘要",
-          "curated": false,
+          "screening": "官方分轨与论文正文已核",
+          "curated": true,
           "id": "idx-31bb366ab03c",
           "categories": "后训练与对齐 · 推理与验证 · 预训练与数据",
-          "curatedId": "",
-          "reading": "仅题目初筛"
+          "curatedId": "nemotron-cascade",
+          "reading": "2026-12-18 核读arXiv v2重点章节、局限与作者单位",
+          "award": "NeurIPS 2026 · Best Paper",
+          "awardUrl": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
         },
         {
           "title": "NestedVLA: Learning to Consolidate and Generate Skills for Vision-Language-Action Models",
@@ -317489,11 +318237,11 @@
             "data"
           ],
           "sourceUrl": "https://2026.emnlp.org/program/",
-          "screening": "官方日程题目与分轨核对；未逐篇读摘要",
-          "curated": false,
+          "screening": "官方分轨与论文正文已核",
+          "curated": true,
           "categories": "预训练与数据",
-          "curatedId": null,
-          "reading": "题目初筛；原文待核",
+          "curatedId": "syntax-scale",
+          "reading": "2026-12-18 核读ACL Anthology 修订版 2重点章节、局限与作者单位",
           "programId": "3554-MAIN",
           "presentationDate": "2026-10-26",
           "verifiedAt": "2026-10-15",
@@ -329172,11 +329920,11 @@
             "eval"
           ],
           "sourceUrl": "https://2026.emnlp.org/program/",
-          "screening": "官方日程题目与分轨核对；未逐篇读摘要",
-          "curated": false,
+          "screening": "官方分轨与论文正文已核",
+          "curated": true,
           "categories": "后训练与对齐 · 评测与可靠性",
-          "curatedId": null,
-          "reading": "题目初筛；原文待核",
+          "curatedId": "judge-entity-alignment",
+          "reading": "2026-12-18 核读ACL Anthology 修订版 2重点章节、局限与作者单位",
           "programId": "5154-MAIN",
           "presentationDate": "2026-10-27",
           "verifiedAt": "2026-10-15",
@@ -359982,11 +360730,11 @@
             "eval"
           ],
           "sourceUrl": "https://2026.emnlp.org/program/",
-          "screening": "官方日程题目与分轨核对；未逐篇读摘要",
-          "curated": false,
+          "screening": "官方分轨与论文正文已核",
+          "curated": true,
           "categories": "评测与可靠性",
-          "curatedId": null,
-          "reading": "题目初筛；原文待核",
+          "curatedId": "occ-rag-demo",
+          "reading": "2026-12-18 核读ACL Anthology 修订版 2重点章节、局限与作者单位",
           "programId": "139-DEMO",
           "presentationDate": "2026-10-27",
           "verifiedAt": "2026-10-15",
@@ -419625,7 +420373,7 @@
       ],
       "source": {
         "label": "20,607 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "保留 20,607 条及旧 ID；XML 元数据修订另有候选记录，不把资源链接批处理算论文新增或正文已读。",
+        "period": "题目索引仍为 20,607 条。新增 4 条精选关联，补记 1 项 NeurIPS 最佳论文奖。作者视频附件变化单独记录。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -419675,6 +420423,10 @@
           {
             "label": "COLM 录用、获奖及 OpenReview 链接",
             "url": "https://colm.eventhosts.cc/Conferences/2026/AcceptedPapers"
+          },
+          {
+            "label": "NeurIPS 2026 官方最佳论文奖",
+            "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
           }
         ],
         "caveats": [
@@ -419698,7 +420450,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-15T01:46:31.435861+00:00"
+        "executedAt": "2026-12-18T01:44:46.283326+00:00"
       },
       "methods": [
         {
@@ -420328,9 +421080,10 @@
             "currency": "USD",
             "basis": "当前官方标准价；不含促销",
             "unit": "每百万 tokens；未缓存输入／文本输出",
-            "asOf": "2026-12-04",
+            "asOf": "2026-12-18",
             "url": "https://docs.z.ai/guides/overview/pricing",
-            "note": "原厂缓存读取 USD 0.26／百万 tokens；第三方 Mistral 为 0.14，供应商口径不同。"
+            "note": "原厂缓存读取 USD 0.26／百万 tokens。Mistral 托管缓存读取为 0.18，第三方费率单独列示。",
+            "cachedInput": 0.26
           },
           "priceLabel": "USD 1.40 / 4.40",
           "verifiedAt": "2026-11-24",
@@ -420373,6 +421126,14 @@
             {
               "label": "第三方缓存口径",
               "url": "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache"
+            },
+            {
+              "label": "Mistral 托管价目",
+              "url": "https://docs.mistral.ai/inference/pricing"
+            },
+            {
+              "label": "第三方型号页",
+              "url": "https://mistral.ai/news/glm-5-4/"
             }
           ],
           "innovation": "把预训练基座的一组共享层循环执行，用分轮门控、混合 KV 缓存和索引复用控制额外开销。",
@@ -420419,10 +421180,14 @@
             {
               "name": "QwenCloud 第三方托管",
               "detail": "12 月 12 日所取 QwenCloud 统一价表新增 glm-5.4：新加坡 International 输入／输出 1.400／4.400 美元/百万 tokens，思考与非思考同价。该平台隐式缓存新加坡按输入价 20%，其他列示区域 25%；不替换原厂价格，也不推断原厂新增权重或新模型发布。"
+            },
+            {
+              "name": "第三方缓存价调整",
+              "detail": "12 月 18 日核对，Mistral 托管的 GLM-5.4 缓存读取从 0.14 调至 0.18 美元／百万 tokens。智谱原厂为 0.26。双方普通输入和输出均为 1.40／4.40 美元。具体调价日未披露。"
             }
           ],
           "technicalSource": "https://docs.z.ai/guides/llm/glm-5.4.md",
-          "technicalUpdatedAt": "2026-12-14",
+          "technicalUpdatedAt": "2026-12-18",
           "priceHistory": [
             {
               "input": null,
@@ -420433,9 +421198,29 @@
               "asOf": "2026-11-24",
               "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
               "note": "Coding Plan 套餐配额不是 API 单价；本次不记录促销或将未知填零。"
+            },
+            {
+              "input": 1.4,
+              "output": 4.4,
+              "currency": "USD",
+              "basis": "当前官方标准价；不含促销",
+              "unit": "每百万 tokens；未缓存输入／文本输出",
+              "asOf": "2026-12-04",
+              "url": "https://docs.z.ai/guides/overview/pricing",
+              "note": "原厂缓存读取 USD 0.26／百万 tokens；第三方 Mistral 为 0.14，供应商口径不同。"
             }
           ],
-          "serviceSpecificationObservedAt": "2026-12-12"
+          "serviceSpecificationObservedAt": "2026-12-18",
+          "thirdPartyPricingObserved": {
+            "vendor": "Mistral AI",
+            "cachedInput": 0.18,
+            "input": 1.4,
+            "output": 4.4,
+            "currency": "USD",
+            "unit": "每百万 tokens",
+            "asOf": "2026-12-18",
+            "url": "https://docs.mistral.ai/inference/pricing"
+          }
         },
         {
           "id": "qwen-audio31-live",
@@ -422230,11 +423015,11 @@
             "input": 4,
             "output": 20,
             "currency": "USD",
-            "basis": "当前 Standard 标准价；上市优惠已结束",
-            "note": "当前 Standard 输入／输出 4／20 美元，缓存读 0.20；Batch 输入／输出 2／10。2026-12-15 起计划路由 Carbon 并按 Carbon 费率；Contributor Tier 不自动继承，工具费另计。旧上市优惠及依据日保留历史。",
-            "asOf": "2026-12-12",
+            "basis": "已有项目自动路由至 Carbon 后的标准价",
+            "note": "现有项目按 Carbon 标准价 4／20 美元计费，缓存读取 0.20。新项目无法调用 Argon。2027 年 1 月 12 日的缓存规则尚未生效。",
+            "asOf": "2026-12-18",
             "unit": "每百万 tokens；未缓存输入／文本输出",
-            "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
+            "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
           },
           "verifiedAt": "2026-10-15",
           "notes": "保留 9 月 30 日首次公布日期；10 月 13 日新增 API 全面开放事件。API 不支持图像／音频生成或 Live API；Computer Use 工具于 10 月 30 日在 Interactions 与 GenerateContent API 正式可用；这是工具发布，不改模型首发日。 2026-10-29 补核搜索工具：Gemini 3 及后续型号共享每月 5,000 次免费请求，超额 $14/千次；Developer API 所有付费档每项目默认每日 1,500 次，太平洋时间零点重置。工具额度与 token 价格分开；原 token 价依据日期保留。",
@@ -422294,6 +423079,10 @@
             {
               "label": "Argon 当前型号迁移说明",
               "url": "https://aistudio.google.com/docs/models/gemini-4-argon"
+            },
+            {
+              "label": "官方迁移记录",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
             }
           ],
           "parameterLabel": "未公开",
@@ -422330,6 +423119,10 @@
             {
               "name": "历史优惠与迁移计价",
               "detail": "12 月 12 日已补正 Argon Standard 原价为 4／20 美元，历史 2／10 优惠保留在价格历史。12 月 15 日已到官方迁移日期；旧价格核验日不因本次检查自动刷新。Contributor Tier 不自动继承。"
+            },
+            {
+              "name": "现有项目与新项目分开处理",
+              "detail": "12 月 15 日官方日志确认，已有项目对 Argon 的请求自动转至 Carbon 并按其计费，新项目不可调用 Argon。API 未实测。"
             }
           ],
           "technicalDisclosure": "能力／服务披露",
@@ -422354,8 +423147,8 @@
             "source": "https://ai.google.dev/gemini-api/docs/pricing#pricing-for-tools"
           },
           "serviceRevisionCheckedAt": "2026-11-02",
-          "technicalUpdatedAt": "2026-12-15",
-          "serviceSpecificationObservedAt": "2026-12-15",
+          "technicalUpdatedAt": "2026-12-18",
+          "serviceSpecificationObservedAt": "2026-12-18",
           "scheduledCachePricing": {
             "announced": "2026-12-11",
             "effective": "2027-01-12",
@@ -422377,6 +423170,16 @@
               "asOf": "2026-10-15",
               "unit": "每百万 tokens；未缓存输入／文本输出",
               "url": "https://ai.google.dev/gemini-api/docs/pricing"
+            },
+            {
+              "input": 4,
+              "output": 20,
+              "currency": "USD",
+              "basis": "当前 Standard 标准价；上市优惠已结束",
+              "note": "当前 Standard 输入／输出 4／20 美元，缓存读 0.20；Batch 输入／输出 2／10。2026-12-15 起计划路由 Carbon 并按 Carbon 费率；Contributor Tier 不自动继承，工具费另计。旧上市优惠及依据日保留历史。",
+              "asOf": "2026-12-12",
+              "unit": "每百万 tokens；未缓存输入／文本输出",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
             }
           ],
           "apiRoutingChange": {
@@ -422384,9 +423187,12 @@
             "toModel": "gemini-4-carbon",
             "effective": "2026-12-15",
             "status": "documented_effective_date_reached",
-            "observedAt": "2026-12-15",
+            "observedAt": "2026-12-18",
             "source": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
-            "apiTested": false
+            "apiTested": false,
+            "existingProjects": "gemini-4-carbon",
+            "newProjects": "unavailable",
+            "changelog": "https://ai.google.dev/gemini-api/docs/changelog"
           }
         },
         {
@@ -430638,6 +431444,10 @@
             {
               "name": "校准边界",
               "detail": "厂商将输出描述为校准概率，具体领域仍需用标注数据验证；未公布全部训练配方。"
+            },
+            {
+              "name": "切换到 Decision 2 的校准差异",
+              "detail": "Decision 1 仍与新版本并行提供。Decision 2 在二元判断中使用完整概率区间，量表置信度也有调整。建议先用相同标注集回测阈值。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -430659,8 +431469,14 @@
             {
               "label": "价格依据",
               "url": "https://ai.google.dev/gemini-api/docs/pricing"
+            },
+            {
+              "label": "新版模型卡",
+              "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-18",
+          "serviceSpecificationObservedAt": "2026-12-18"
         },
         {
           "id": "genie4",
@@ -431386,6 +432202,14 @@
             {
               "label": "Highspeed 价格",
               "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
+            },
+            {
+              "label": "部署地区与型号",
+              "url": "https://platform.minimax.io/docs/guides/text-generation"
+            },
+            {
+              "label": "美国托管价格",
+              "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
             }
           ],
           "innovation": "将稀疏注意力、SSD KV 管理与多领域强化学习专家蒸馏组合，降低大规模训练／推理对 HBM 的依赖。",
@@ -431418,6 +432242,10 @@
             {
               "name": "Highspeed 服务档与独立价目",
               "detail": "12 月 14 日官方表已列 MiniMax-M4-Highspeed：1,000,000 token 窗口，按量付费。每百万 tokens 输入／输出／缓存读取为 USD 1.60／6.20／0.10，基础 M4 仍为 0.80／3.10／0.05。厂商称同等表现、约 2–3 倍输出速度，未独立实测；这是服务档，不新增基础模型。"
+            },
+            {
+              "name": "美国合作伙伴托管价格",
+              "detail": "美国合作伙伴的单独端点仅按量付费，窗口 1,000,000。每百万 tokens 的输入／输出／缓存读取分别为标准档 1.20／4.65／0.075 美元、高速档 2.40／9.30／0.15 美元。原有服务档价格保留。"
             }
           ],
           "technicalTopics": [
@@ -431436,8 +432264,8 @@
           ],
           "technicalSource": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
           "notes": "发布页日历日为 12 月 4 日；嵌入元数据的精确时刻晚于本次抓取，不采用小时精度。报告称 open-weight 是目标状态，以当前仓库 weights soon 为实际开放依据。",
-          "technicalUpdatedAt": "2026-12-14",
-          "serviceSpecificationObservedAt": "2026-12-14",
+          "technicalUpdatedAt": "2026-12-18",
+          "serviceSpecificationObservedAt": "2026-12-18",
           "serviceConfigurations": [
             {
               "name": "MiniMax-M4-Highspeed",
@@ -431456,6 +432284,44 @@
                 "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
               },
               "source": "https://platform.minimax.io/docs/guides/text-generation"
+            },
+            {
+              "name": "MiniMax-M4 · 美国合作伙伴托管",
+              "observedAt": "2026-12-18",
+              "releaseDate": null,
+              "dateBasis": "观察日期，确切上线日未核",
+              "context": 1000000,
+              "availability": "pay-as-you-go only",
+              "source": "https://platform.minimax.io/docs/guides/text-generation",
+              "endpoint": "api-us.minimax.io",
+              "price": {
+                "input": 1.2,
+                "output": 4.65,
+                "cachedInput": 0.075,
+                "currency": "USD",
+                "asOf": "2026-12-18",
+                "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+                "unit": "每百万 tokens"
+              }
+            },
+            {
+              "name": "MiniMax-M4-Highspeed · 美国合作伙伴托管",
+              "observedAt": "2026-12-18",
+              "releaseDate": null,
+              "dateBasis": "观察日期，确切上线日未核",
+              "context": 1000000,
+              "availability": "pay-as-you-go only",
+              "source": "https://platform.minimax.io/docs/guides/text-generation",
+              "endpoint": "api-us.minimax.io",
+              "price": {
+                "input": 2.4,
+                "output": 9.3,
+                "cachedInput": 0.15,
+                "currency": "USD",
+                "asOf": "2026-12-18",
+                "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+                "unit": "每百万 tokens"
+              }
             }
           ]
         },
@@ -431652,6 +432518,10 @@
             {
               "label": "价格依据",
               "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+            },
+            {
+              "label": "并行服务说明",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
             }
           ],
           "innovation": "同一实时端点统一低延迟对话与后台多步推理，并支持视频主动响应和会话中修改指令／工具。",
@@ -431672,6 +432542,10 @@
             {
               "name": "验证限制",
               "detail": "型号页称默认首音频延迟较 3.8 Live 改善超过 3 倍，属厂商服务指标；没有公开参数、训练消融或本次独立延迟测量。"
+            },
+            {
+              "name": "与 Live 1 并行",
+              "detail": "12 月 16 日官方发布 Live 1 和 Live Duplex 1。旧版 gemini-4-live 仍能用于既有 BidiGenerateContent 集成，官方尚未宣布关闭日期。"
             }
           ],
           "technicalTopics": [
@@ -431684,7 +432558,9 @@
             "react"
           ],
           "technicalSource": "https://aistudio.google.com/docs/models/gemini-4-live",
-          "notes": ""
+          "notes": "",
+          "technicalUpdatedAt": "2026-12-18",
+          "serviceSpecificationObservedAt": "2026-12-18"
         },
         {
           "id": "gemini4-live-translate",
@@ -433013,11 +433889,848 @@
             }
           ],
           "notes": "独立模型报告首发日未另列；本行按实际版本发布日排序。"
+        },
+        {
+          "id": "mistral5-nano",
+          "name": "Mistral 5 Nano Preview",
+          "vendor": "Mistral AI",
+          "year": "2026",
+          "releaseDate": "2026-12-17",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": 95.2,
+          "activeParameters": 6.7,
+          "parameterLabel": "95.2B",
+          "activeLabel": "6.7B",
+          "architecture": "多模态 MoE，稀疏注意力",
+          "context": "1M",
+          "contextNote": "配置上限 1,048,576，API 标称最大输入 1M、最大输出 256K，两项上限不能相加。",
+          "inputModalities": "文字、图像",
+          "outputModalities": "文字、工具调用",
+          "multimodal": "多模态理解",
+          "openness": "开放权重 · 附条件许可",
+          "license": "Mistral 5 Ecosystem Open-Weight License",
+          "openNote": "已核对分片列表、配置和 LICENSE.md。按厂商附条件许可发布。",
+          "innovation": "以 6.7B 激活参数支持长文档和图文工具调用。Nano 面向高并发和较低延迟。",
+          "reportUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "reportType": "官方模型卡、配置和发布说明",
+          "releaseUrl": "https://mistral.ai/news/mistral-5/",
+          "specUrl": "https://docs.mistral.ai/models/mistral-5-nano",
+          "price": {
+            "input": 0.105,
+            "output": 0.3,
+            "currency": "USD",
+            "unit": "每百万 tokens，标准档未缓存输入／输出",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://docs.mistral.ai/inference/pricing",
+            "note": "缓存输入 USD 0.0125／百万 tokens。以 Mistral 原厂推理价目为准。"
+          },
+          "priceLabel": "USD 0.105 / 0.3",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "配置上限 1,048,576，API 标称最大输入 1M、最大输出 256K，两项上限不能相加。",
+          "generationChange": "与 NVIDIA 联合预训练，由 Mistral 后训练。Nano 将激活规模控制在 6.7B，适合优先评估吞吐与部署成本。",
+          "technicalTopics": [
+            "arch",
+            "eff",
+            "context",
+            "multi",
+            "agents"
+          ],
+          "technicalPoints": [
+            {
+              "name": "稀疏专家路由",
+              "detail": "语言主干 72 层，隐藏宽度 3072。每个 token 从 512 个路由专家里选 10 个，另有 1 个共享专家。专家潜在维度为 768。"
+            },
+            {
+              "name": "长上下文与视觉",
+              "detail": "权重配置将 DSA 的 top-k 设为 2,048，另配视觉编码器。应将注意力筛选数量与可输入的总长度分开理解。"
+            },
+            {
+              "name": "部署边界",
+              "detail": "预览权重附带专门许可，模型即服务业务和达到条款所列收入门槛者需关注单独授权条件。长文档表现、吞吐和显存占用依赖具体部署。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "switch",
+            "latent-sparse-attention",
+            "swebench"
+          ],
+          "technicalSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://mistral.ai/news/mistral-5/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://docs.mistral.ai/models/mistral-5-nano"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.mistral.ai/inference/pricing"
+            },
+            {
+              "label": "权重配置",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/params.json"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md"
+            }
+          ],
+          "apiModelId": "mistral-5-nano"
+        },
+        {
+          "id": "mistral5-flash",
+          "name": "Mistral 5 Flash Preview",
+          "vendor": "Mistral AI",
+          "year": "2026",
+          "releaseDate": "2026-12-17",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": 422.1,
+          "activeParameters": 24.1,
+          "parameterLabel": "422.1B",
+          "activeLabel": "24.1B",
+          "architecture": "多模态 MoE，稀疏注意力",
+          "context": "1M",
+          "contextNote": "配置上限 1,048,576，API 标称最大输入 1M、最大输出 256K，两项上限不能相加。",
+          "inputModalities": "文字、图像",
+          "outputModalities": "文字、工具调用",
+          "multimodal": "多模态理解",
+          "openness": "开放权重 · 附条件许可",
+          "license": "Mistral 5 Ecosystem Open-Weight License",
+          "openNote": "已核对分片列表、配置和 LICENSE.md。按厂商附条件许可发布。",
+          "innovation": "以 24.1B 激活参数支持长文档和图文工具调用。Flash 面向代码与多步代理任务。",
+          "reportUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "reportType": "官方模型卡、配置和发布说明",
+          "releaseUrl": "https://mistral.ai/news/mistral-5/",
+          "specUrl": "https://docs.mistral.ai/models/mistral-5-flash",
+          "price": {
+            "input": 0.21,
+            "output": 0.6,
+            "currency": "USD",
+            "unit": "每百万 tokens，标准档未缓存输入／输出",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://docs.mistral.ai/inference/pricing",
+            "note": "缓存输入 USD 0.025／百万 tokens。以 Mistral 原厂推理价目为准。"
+          },
+          "priceLabel": "USD 0.21 / 0.6",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "配置上限 1,048,576，API 标称最大输入 1M、最大输出 256K，两项上限不能相加。",
+          "generationChange": "与 NVIDIA 联合预训练，由 Mistral 后训练。相对同批 Nano，Flash 增至 92 层并扩大专家内部维度，单次激活规模也更大。",
+          "technicalTopics": [
+            "arch",
+            "eff",
+            "context",
+            "multi",
+            "agents"
+          ],
+          "technicalPoints": [
+            {
+              "name": "稀疏专家路由",
+              "detail": "语言主干 92 层，隐藏宽度 5632。每个 token 从 512 个路由专家里选 10 个，另有 1 个共享专家。专家潜在维度为 1536。"
+            },
+            {
+              "name": "长上下文与视觉",
+              "detail": "权重配置将 DSA 的 top-k 设为 2,048，另配视觉编码器。应将注意力筛选数量与可输入的总长度分开理解。"
+            },
+            {
+              "name": "部署边界",
+              "detail": "预览权重附带专门许可，模型即服务业务和达到条款所列收入门槛者需关注单独授权条件。长文档表现、吞吐和显存占用依赖具体部署。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "switch",
+            "latent-sparse-attention",
+            "swebench"
+          ],
+          "technicalSource": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://mistral.ai/news/mistral-5/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://docs.mistral.ai/models/mistral-5-flash"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://docs.mistral.ai/inference/pricing"
+            },
+            {
+              "label": "权重配置",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json"
+            },
+            {
+              "label": "许可原文",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md"
+            }
+          ],
+          "apiModelId": "mistral-5-flash"
+        },
+        {
+          "id": "gemini-live1",
+          "name": "Gemini Live 1",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-16",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "131,072",
+          "contextNote": "输入上限 131,072，输出上限 65,536 tokens。",
+          "inputModalities": "文本、图像、语音、视频",
+          "outputModalities": "语音和转写",
+          "multimodal": "音视频理解／语音交互",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "让后台推理与对话并行，执行多步工具调用时可以口头报告进度。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-live-1",
+          "reportType": "官方规格与发布信息，未见独立完整训练报告",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-live-1",
+          "price": {
+            "input": 0.75,
+            "output": 4.5,
+            "currency": "USD",
+            "unit": "每百万 tokens，标准档未缓存输入／输出",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://aistudio.google.com/docs/pricing",
+            "note": "每百万 tokens，音频输入 3、输出 12，图像或视频输入 1。文字输出含思考。隐式缓存文字、音频、视觉分别为 0.0375、0.15、0.05 美元。"
+          },
+          "priceLabel": "USD 0.75 / 4.50（文本）",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "输入上限 131,072，输出上限 65,536 tokens。",
+          "generationChange": "相对 Gemini 4 Live，厂商强调长会话声音一致性和多步工具完成率。新增 WebRTC 接入，原有 WebSocket 应用也能继续用。",
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "reason",
+            "eff"
+          ],
+          "technicalPoints": [
+            {
+              "name": "实时推理预算",
+              "detail": "默认低延迟模式，也能调低、中、高三个思考级别。后台执行复杂任务时可以同时播报进展。"
+            },
+            {
+              "name": "两种连接方式",
+              "detail": "Live Interactions 支持 WebRTC 和 WebSocket，旧 BidiGenerateContent 仍支持 WebSocket。"
+            },
+            {
+              "name": "能力边界",
+              "detail": "支持超过 70 种语言和 2,000 多个预设声音。仅支持隐式缓存，口述进度本身不能证明工具执行成功。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "fish-realtime-report",
+            "audio-text-first",
+            "retool"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-live-1",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-live-1"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/pricing"
+            },
+            {
+              "label": "发布日志",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
+            }
+          ]
+        },
+        {
+          "id": "gemini-live-duplex1",
+          "name": "Gemini Live Duplex 1",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-16",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "服务端自动压缩",
+          "contextNote": "旧音视频帧会被摘要化，固定 token 窗口未披露。仅限 Live Interactions v1beta。",
+          "inputModalities": "连续音频、每秒 1 帧视频",
+          "outputModalities": "连续语音、双向转写",
+          "multimodal": "语音交互",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "在同一时间轴持续接收视听信号并发声，允许自然插话。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+          "reportType": "官方规格与发布信息，未见独立完整训练报告",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "按会话时长和额外思考分别计费",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://aistudio.google.com/docs/pricing",
+            "note": "语音 0.09、含视频 0.105 美元／分钟，按秒计。额外思考输入／输出每百万 tokens 为 1.50／7.50 美元。待机收费仍属预告。"
+          },
+          "priceLabel": "USD 0.09 / 0.105 每分钟",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "旧音视频帧会被摘要化，固定 token 窗口未披露。仅限 Live Interactions v1beta。",
+          "generationChange": "相较按轮切换的对话，模型在说话时继续听取反馈，后台推理可以异步推进。",
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "eff",
+            "context"
+          ],
+          "technicalPoints": [
+            {
+              "name": "连续收发",
+              "detail": "通过 WebRTC 或 WebSocket 接入，支持 16 kHz PCM 音频输入和 24 kHz PCM 输出，也可通过 WebRTC 使用 Opus。"
+            },
+            {
+              "name": "视频与会话记忆",
+              "detail": "可同时接收摄像头或屏幕画面，每秒 1 帧。较早的语音和画面由服务端压缩，细节可能丢失。"
+            },
+            {
+              "name": "使用限制",
+              "detail": "不支持在会话中插入独立文字轮或静态文件，不支持跨会话恢复。持续监听可能收录旁人声音，厂商明确限制常开用途。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "fish-realtime-report",
+            "audio-text-first",
+            "hybrid-visual-memory"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/pricing"
+            },
+            {
+              "label": "发布日志",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
+            },
+            {
+              "label": "双工指南",
+              "url": "https://aistudio.google.com/docs/live-api/duplex"
+            }
+          ]
+        },
+        {
+          "id": "gemini-decision2",
+          "name": "Gemini Decision 2",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-15",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "262,144",
+          "contextNote": "共享输入上限 262,144 tokens，一次最多 1,000 个独立问题。",
+          "inputModalities": "文本、图像、音频、视频、PDF",
+          "outputModalities": "类别概率与量表评分",
+          "multimodal": "多模态理解",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "一次预填充同时判断多条规则并返回分数，省去逐词生成。",
+          "reportUrl": "https://aistudio.google.com/docs/models/gemini-decision-2",
+          "reportType": "官方规格与发布信息，未见独立完整训练报告",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-decision-2",
+          "price": {
+            "input": 0.1,
+            "output": 0,
+            "currency": "USD",
+            "unit": "每百万 tokens，标准档未缓存输入／输出",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://aistudio.google.com/docs/pricing",
+            "note": "每百万输入 tokens 0.10 美元，输出 token 数为零。共享内容计一次，各题描述另计。"
+          },
+          "priceLabel": "USD 0.10 / 0",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "共享输入上限 262,144 tokens，一次最多 1,000 个独立问题。",
+          "generationChange": "相对 Decision 1，二元概率扩展到完整的 0 至 1 区间，量表置信度会反映预测分布的离散程度。迁移后应重新校准阈值。",
+          "technicalTopics": [
+            "eval",
+            "eff",
+            "multi",
+            "agents"
+          ],
+          "technicalPoints": [
+            {
+              "name": "一次读取，多次判断",
+              "detail": "共享上下文只预填充一次，同批问题彼此独立。每个问题的规则和选项仍然占输入 tokens。"
+            },
+            {
+              "name": "概率与置信度",
+              "detail": "二元判断返回概率，单选支持 2 至 255 个选项。量表评分考虑分布集中程度，可将低置信样本送交复核。"
+            },
+            {
+              "name": "适用边界",
+              "detail": "Decisions API v1beta 不生成自由文本，不支持 Batch 和缓存。跨语言或不同类别分布下的决策阈值需要另行评估。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "decision-evaluation",
+            "judge-entity-alignment",
+            "rubricatlas"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/gemini-decision-2",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/pricing"
+            },
+            {
+              "label": "发布日志",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
+            }
+          ]
+        },
+        {
+          "id": "lyria4",
+          "name": "Lyria 4",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-15",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "1,048,576",
+          "contextNote": "输入与输出上限分别为 1,048,576 和 65,536 tokens。歌曲约 45 秒至 5 分钟。",
+          "inputModalities": "文字、纯器乐音频",
+          "outputModalities": "立体声音乐、歌词和编排计划",
+          "multimodal": "音频生成",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "支持在多轮交互中编辑局部时间段、歌词或独立音轨。",
+          "reportUrl": "https://aistudio.google.com/docs/models/lyria-4",
+          "reportType": "官方规格与发布信息，未见独立完整训练报告",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "specUrl": "https://aistudio.google.com/docs/models/lyria-4",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "按请求计费",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://aistudio.google.com/docs/pricing",
+            "note": "付费层每次生成或编辑 0.10 美元。被拦截的请求不计费。"
+          },
+          "priceLabel": "USD 0.10 / 次",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "输入与输出上限分别为 1,048,576 和 65,536 tokens。歌曲约 45 秒至 5 分钟。",
+          "generationChange": "从一次生成整首歌扩展到引用上一轮继续修改，并支持直接编辑上传的纯器乐曲。",
+          "technicalTopics": [
+            "multi",
+            "context",
+            "domain"
+          ],
+          "technicalPoints": [
+            {
+              "name": "多轮编辑",
+              "detail": "通过上一轮交互标识或签名保持编辑上下文，支持续写、局部修补和修改歌词。"
+            },
+            {
+              "name": "音轨控制",
+              "detail": "每次可分离、加入、移除或替换一个音轨。输出为 48 kHz 立体声，默认 MP3，可选 WAV。"
+            },
+            {
+              "name": "输入与计费限制",
+              "detail": "上传参考仅接受纯器乐音频，不能上传人声或图片。每轮编辑单独收费，长参考录音中用于风格的窗口约 30 秒。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "audio-text-first",
+            "basque-speech-lm"
+          ],
+          "technicalSource": "https://aistudio.google.com/docs/models/lyria-4",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://aistudio.google.com/docs/models/lyria-4"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/pricing"
+            },
+            {
+              "label": "发布日志",
+              "url": "https://ai.google.dev/gemini-api/docs/changelog"
+            }
+          ]
+        },
+        {
+          "id": "gemini-titanium",
+          "name": "Gemini Titanium",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-16",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "未披露",
+          "contextNote": "仅向获准合作伙伴提供，未找到公开的窗口与生成上限。",
+          "inputModalities": "完整输入模态未披露",
+          "outputModalities": "完整输出模态未披露",
+          "multimodal": "完整模态待核",
+          "openness": "闭源 API · 受限准入",
+          "license": "Fairwind Beacon 合作准入条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "面向机构软件安全团队的受限防御模型，重点是跨组件理解与修复评估。",
+          "reportUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "reportType": "官方发布与准入说明",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "specUrl": "https://deepmind.google/fairwind-program/",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "未披露",
+            "basis": "核对合作计划与发布说明",
+            "asOf": "2026-12-18",
+            "url": "https://deepmind.google/fairwind-program/",
+            "note": "受限项目未公布统一 API 单价。"
+          },
+          "priceLabel": "未披露",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "仅向获准合作伙伴提供，未找到公开的窗口与生成上限。",
+          "generationChange": "Google 在通用 Gemini 系列之外发布防御专用模型，同时为其设置独立的 Fairwind Beacon 准入层。",
+          "technicalTopics": [
+            "safety",
+            "domain",
+            "eval"
+          ],
+          "technicalPoints": [
+            {
+              "name": "防御任务",
+              "detail": "官方说明将跨组件分析、修复质量和人工复核放在同一软件维护流程中。未披露训练架构和训练语料。"
+            },
+            {
+              "name": "评测范围",
+              "detail": "发布材料以厂商内部工程环境与合作研究为主。不同代码库的覆盖、人员投入和验证条件可能差异很大。"
+            },
+            {
+              "name": "准入与披露",
+              "detail": "Fairwind Beacon 需要额外审核。未找到面向公众的标准调用价、参数量和上下文长度。"
+            }
+          ],
+          "technicalDisclosure": "用途和准入条件披露，结构未披露",
+          "relatedPaperIds": [
+            "sabench",
+            "wmdp"
+          ],
+          "technicalSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://deepmind.google/fairwind-program/"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+            }
+          ]
+        },
+        {
+          "id": "fish-realtime1-mini",
+          "name": "Fish Audio Realtime1-Mini",
+          "vendor": "Fish Audio",
+          "year": "2026",
+          "releaseDate": "2026-12-14",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": 35,
+          "activeParameters": 3,
+          "parameterLabel": "35B（语言主干）",
+          "activeLabel": "3B（语言主干）",
+          "architecture": "因果音频编码器与混合注意力 MoE",
+          "context": "262,144（文字主干配置）",
+          "contextNote": "文字主干配置的最大位置数。线上通话长度上限未核实，不能按这个数字折算。",
+          "inputModalities": "流式音频和文字",
+          "outputModalities": "Thinker 输出文字或工具调用，托管系统输出语音",
+          "multimodal": "实时语音对话",
+          "openness": "开放权重 · 附条件许可",
+          "license": "Fish Audio Community License 1.1",
+          "openNote": "可获取 Thinker 和 ATD，完整托管系统与开源组件有差异。",
+          "innovation": "将增量语音理解、插话判断和工具使用结合起来。推理核心直接使用音频表征。",
+          "reportUrl": "https://arxiv.org/abs/2612.21664",
+          "reportType": "技术报告 v1、作者模型卡与系统说明",
+          "releaseUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+          "specUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker/raw/main/README.md",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "按会话时长",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-18",
+            "url": "https://fish.audio/realtime1-mini/",
+            "note": "托管语音系统从会话开始到关闭按秒结算。自部署成本另计。"
+          },
+          "priceLabel": "USD 1.20 / 通话小时",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "文字主干配置的最大位置数。线上通话长度上限未核实，不能按这个数字折算。",
+          "generationChange": "用只读取过去语音的因果编码器代替双向编码器，并在可被打断的电话任务上优化决策。",
+          "technicalTopics": [
+            "multi",
+            "eff",
+            "post",
+            "agents"
+          ],
+          "technicalPoints": [
+            {
+              "name": "混合注意力",
+              "detail": "35B 总量和 3B 激活量指语言主干。40 层中 30 层使用 Gated DeltaNet，10 层使用门控全注意力，另有流式音频编码器。"
+            },
+            {
+              "name": "插话与回应",
+              "detail": "ATD 模块判断何时应答。开放的 Thinker 输出文字或工具调用，自部署时还需语音合成模块。"
+            },
+            {
+              "name": "托管与开放部分",
+              "detail": "托管 API 使用 Fish Audio Live 3 作为语音交互层。下载开放权重无法直接复现完整托管系统的评测。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "fish-realtime-report",
+            "audio-text-first",
+            "merlin-msla"
+          ],
+          "technicalSource": "https://arxiv.org/abs/2612.21664",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://fish.audio/blog/fish-audio-realtime1-mini/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker/raw/main/README.md"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://arxiv.org/abs/2612.21664"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://fish.audio/realtime1-mini/"
+            },
+            {
+              "label": "官方日期",
+              "url": "https://fish.audio/blog/"
+            },
+            {
+              "label": "配置",
+              "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker/raw/main/config.json"
+            },
+            {
+              "label": "许可",
+              "url": "https://raw.githubusercontent.com/fishaudio/fish-realtime/main/LICENSE"
+            },
+            {
+              "label": "作者仓库",
+              "url": "https://raw.githubusercontent.com/fishaudio/fish-realtime/main/README.md"
+            }
+          ]
+        },
+        {
+          "id": "nex-n3-266b-base",
+          "name": "Nex N3-266B-Base",
+          "vendor": "上海创智学院",
+          "year": "2026",
+          "releaseDate": "2026-12-08",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": 265.4,
+          "activeParameters": 13.8,
+          "parameterLabel": "265.4B",
+          "activeLabel": "13.8B",
+          "architecture": "稀疏 MoE，SWA、CSA 与 HCA",
+          "context": "1,048,576",
+          "contextNote": "退火后公开检查点配置。模型为基础模型，未对齐。",
+          "inputModalities": "文本",
+          "outputModalities": "文本",
+          "multimodal": "纯文本",
+          "openness": "开放权重 · 宽松许可",
+          "license": "Apache-2.0（基座模型卡）",
+          "openNote": "权重按模型卡许可列示。各数据集的授权范围需分别查看。",
+          "innovation": "用自动检查和修订数据处理流程的方式扩展预训练数据监督，开放可追溯的样本与基座权重。",
+          "reportUrl": "https://arxiv.org/abs/2612.19608",
+          "reportType": "技术报告 v1 与退火后模型卡",
+          "releaseUrl": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "specUrl": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "未披露",
+            "basis": "公开权重与作者仓库核查",
+            "asOf": "2026-12-18",
+            "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+            "note": "所核官方发布与模型卡未提供统一推理 API 单价。"
+          },
+          "priceLabel": "未见原厂报价",
+          "verifiedAt": "2026-12-18",
+          "specificationCheckedAt": "2026-12-18",
+          "technicalUpdatedAt": "2026-12-18",
+          "notes": "退火后公开检查点配置。模型为基础模型，未对齐。",
+          "generationChange": "先以 15.4T tokens 完成常规训练，再用 400B tokens 在 1M 上下文退火。12 月 8 日发布权重，12 月 12 日提交论文。",
+          "technicalTopics": [
+            "data",
+            "arch",
+            "context",
+            "eff"
+          ],
+          "technicalPoints": [
+            {
+              "name": "模型规模口径",
+              "detail": "技术报告摘要使用 266B／13B 的概称。此处采用退火后模型卡列出的 265.4B／13.8B。每个 MoE 层从 256 个专家中选 6 个，另有共享专家。"
+            },
+            {
+              "name": "长上下文计算",
+              "detail": "43 层中前两层使用滑动窗口注意力，之后交替安排 21 层 CSA 和 20 层 HCA。学习式索引器选取前 512 项。"
+            },
+            {
+              "name": "开放范围",
+              "detail": "提供退火前后权重和部分预训练数据及轨迹。基础模型没有完成指令和安全对齐，不能把轻量微调后的评测当作原始权重成绩。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "nex-n3-report",
+            "switch",
+            "chinchilla"
+          ],
+          "technicalSource": "https://arxiv.org/abs/2612.19608",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://raw.githubusercontent.com/sii-nex/Nex-N3-266B-Base/main/README.md"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://arxiv.org/abs/2612.19608"
+            },
+            {
+              "label": "模型配置",
+              "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base/raw/main/config.json"
+            },
+            {
+              "label": "作者仓库",
+              "url": "https://raw.githubusercontent.com/sii-nex/Nex-N3-266B-Base/main/README.md"
+            }
+          ]
         }
       ],
       "source": {
-        "label": "132 个模型／服务版本",
-        "period": "新增 12 月 14 日发布的 DeepSeek-V4.1 Flash-1214；补充原厂／第三方价格、旧别名路由、Argon 官方迁移生效日、Skydive 产品说明和 HappyWan 视频编辑列示。",
+        "label": "141 个模型／服务版本",
+        "period": "本批收录 12 月 8 日至 17 日发布的九个版本，核对开放权重、推理计费、服务迁移与地区差异。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -434051,6 +435764,42 @@
           {
             "label": "DeepSeek-V4.1 Flash-1214",
             "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          },
+          {
+            "label": "Mistral 5 Nano Preview",
+            "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+          },
+          {
+            "label": "Mistral 5 Flash Preview",
+            "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+          },
+          {
+            "label": "Gemini Live 1",
+            "url": "https://aistudio.google.com/docs/models/gemini-live-1"
+          },
+          {
+            "label": "Gemini Live Duplex 1",
+            "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1"
+          },
+          {
+            "label": "Gemini Decision 2",
+            "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
+          },
+          {
+            "label": "Lyria 4",
+            "url": "https://aistudio.google.com/docs/models/lyria-4"
+          },
+          {
+            "label": "Gemini Titanium",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+          },
+          {
+            "label": "Fish Audio Realtime1-Mini",
+            "url": "https://arxiv.org/abs/2612.21664"
+          },
+          {
+            "label": "Nex N3-266B-Base",
+            "url": "https://arxiv.org/abs/2612.19608"
           }
         ],
         "caveats": [
@@ -434089,9 +435838,10 @@
           "2026-12-11：转写与实时转写各有长度／说话人／时间戳限制；每分钟费率是 token 用量假设下的估算。Omni 1.1→1.2 官方迁移生效日由旧文档 12/3 修订为 12/10；原始发布日期及旧价格依据保留。",
           "本批 12 月 12 日抓取、13–14 日核读发布；Gemini 2027-01-12 缓存收费与 Argon 2026-12-15 路由均为预告，不冒充已生效。Argon 当前价与历史优惠分开保留。",
           "12 月 14 日服务修订逐条注明观察日；M4 Highspeed 首发日未核实，不新增时间线模型。Argon 的 12 月 15 日路由和 2027 年 1 月缓存收费仍未到生效日。",
-          "12 月 15 日 OpenAI 官方价目明确自助微调不再接收新任务；既有微调推理持续至其基础模型关闭，平台政策不计新模型。Argon 迁移按官方生效日记录，未实测；2027-01-12 缓存规则仍未生效。"
+          "12 月 15 日 OpenAI 官方价目明确自助微调不再接收新任务；既有微调推理持续至其基础模型关闭，平台政策不计新模型。Argon 迁移按官方生效日记录，未实测；2027-01-12 缓存规则仍未生效。",
+          "12 月 18 日复核更新了此前 Argon 迁移预告。按 12 月 15 日官方日志，旧项目已路由到 Carbon，新项目不再可用。未做实际 API 调用。"
         ],
-        "executedAt": "2026-12-15T01:46:31.435861+00:00"
+        "executedAt": "2026-12-18T01:44:46.283326+00:00"
       },
       "methods": [
         {
@@ -434689,36 +436439,36 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-15",
-    "completedOn": "2026-12-15",
+    "checkedAt": "2026-12-18",
+    "completedOn": "2026-12-18",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-14",
-    "windowStart": "2026-12-07",
-    "windowEnd": "2026-12-15T01:33:00Z",
-    "papersAdded": 1,
+    "previousResearchCheck": "2026-12-15",
+    "windowStart": "2026-12-08",
+    "windowEnd": "2026-12-18T01:24:00Z",
+    "papersAdded": 7,
     "papersRevised": [],
-    "modelsAdded": 1,
+    "modelsAdded": 9,
     "modelsRevised": [
-      "dsv41",
-      "dsv41-1017",
+      "glm54",
       "gemini4",
-      "gpt61-terra",
-      "happywan"
+      "gemini4-live",
+      "gemini-decision1",
+      "minimax-m4"
     ],
     "catalogAdded": 0,
-    "coverageNote": "日期 API 3 页 2,218 个 ID，11／12 月目录 16,288 个 ID，无新增 ID；185 个既有 arXiv ID 无新版本。补读旧队列 CoWISE，新增 1214 模型版本。会议目录题名／PDF 不变，作者、摘要与资源链接修订保留专项记录。",
+    "coverageNote": "日期检索 4 页共 3,440 个 ID。11 月和 12 月目录合并去重后为 18,209 个 ID，比上一批多 1,921 个，其中 146 个早于窗口。186 个已收录 arXiv ID 本次未发现新版本。会议题名无新增，5 篇会议稿更换了 PDF，本批重点核读其中 2 篇及 1 篇此前待核的演示论文。",
     "limitations": [
-      "检索覆盖不等于全部正文已读；27 项旧会议 PDF 修订及其余候选仍待核。",
-      "少数源站不可用；按原证据保留，不推定无更新。新模型参数与完整训练配方未披露部分标未知。",
-      "浏览器交互未测试；源构建、实际组件 SSR、数据引用和线上完整哈希另行检查。"
+      "元数据检索范围大于正文阅读范围，候选不计入精选。部分源站不可用，不推断没有更新。",
+      "价格按条目所示来源和日期记录，按时长、按请求与按 token 计费不可直接比较。未实测 API。",
+      "浏览器交互未测试，构建、组件渲染、数据引用与线上哈希单独校验。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-18",
     "scope": "curated-papers",
-    "verifiedPapers": 245,
+    "verifiedPapers": 252,
     "pendingPapers": 3,
-    "institutionCount": 277,
+    "institutionCount": 284,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }
