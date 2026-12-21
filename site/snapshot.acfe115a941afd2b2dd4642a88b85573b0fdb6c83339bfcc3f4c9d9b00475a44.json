@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "2026 NLP / 大模型论文地图",
-  "generatedAt": "2026-12-18T01:44:46.283326+00:00",
+  "generatedAt": "2026-12-21T07:30:54.376355+00:00",
   "buildStatus": "complete",
   "status": "reviewed",
   "filters": [
@@ -20274,11 +20274,401 @@
             "stepjepa",
             "cowise"
           ]
+        },
+        {
+          "id": "closed-book-thinking",
+          "title": "Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes",
+          "zh": "长文推理先做笔记，能省下多少解码开销？",
+          "titleZh": "长文推理先做笔记，能省下多少解码开销？",
+          "short": "Closed-Book Thinking",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本 · 录用未核实",
+          "tier": "A",
+          "rank": 256,
+          "tags": [
+            "context",
+            "eff",
+            "reason",
+            "post"
+          ],
+          "url": "https://arxiv.org/abs/2612.28085",
+          "summary": "长文推理时，模型往往在生成每个词时都要重读原文的键值缓存。作者让模型读完材料先写笔记，随后屏蔽原文，靠问题和笔记完成推理。在 Qwen3.6-27B 的思考模式下，平均准确率从 87.3% 变为 87.7%，估算解码时间降至基线的 17%。",
+          "why": "可以用这组消融实验判断，哪些节省来自缩短可见上下文，哪些需要重新训练才能保住准确率。",
+          "limit": "只估算解码阶段。预填充仍需处理原文，屏蔽缓存也不会自动释放显存。训练只跑了一次，不能据此承诺端到端提速。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "重点核读 v1 的方法、实验、主要结果及局限，未复现",
+          "verification": "2026-12-21 核对 arXiv 首版记录、论文重点章节及首页署名。暂无独立核实的会议录用记录。",
+          "extra": [
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.28085v1"
+            },
+            {
+              "label": "作者代码",
+              "url": "https://github.com/TiezMind/Closed-Book-Thinking"
+            }
+          ],
+          "categories": "长上下文 · 效率与优化 · 推理与验证 · 后训练与对齐",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-17",
+          "submissionDate": "2026-12-17",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.28085",
+          "verifiedAt": "2026-12-21",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "模型用一次工具调用提交笔记。调用结束后，注意力掩码让后续推理无法再读原文对应的 KV 块。",
+            "先用模型自己生成的有效轨迹做监督微调，再把读取 KV 缓存的代价加入强化学习奖励，让模型权衡笔记长度和答题质量。",
+            "表中 Qwen3.6-27B 只做闭卷推理时平均准确率为 83.5%，加监督微调后为 84.5%，再加成本奖励后为 87.7%。各任务的变化并不一致。"
+          ],
+          "institutions": [
+            {
+              "id": "xjtu",
+              "name": "西安交通大学",
+              "nameEn": "Xi’an Jiaotong University",
+              "type": "university"
+            },
+            {
+              "id": "beihang",
+              "name": "北京航空航天大学",
+              "nameEn": "Beihang University",
+              "type": "university"
+            },
+            {
+              "id": "polyu",
+              "name": "香港理工大学",
+              "nameEn": "The Hong Kong Polytechnic University",
+              "type": "university"
+            },
+            {
+              "id": "open-university-china",
+              "name": "国家开放大学",
+              "nameEn": "The Open University of China",
+              "type": "university"
+            }
+          ],
+          "institutionLabels": "西安交通大学 · 北京航空航天大学 · 香港理工大学 · 国家开放大学",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.28085v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-21",
+          "affiliationsVerifiedAt": "2026-12-21",
+          "affiliationNote": "按论文首页署名归并所属机构，未推定牵头单位或贡献次序。",
+          "relatedPaperIds": [
+            "retrieved-not-read",
+            "acct-kv",
+            "tima"
+          ]
+        },
+        {
+          "id": "a2-jepa",
+          "title": "A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+          "zh": "只看过拉开抽屉，世界模型能规划关上它吗？",
+          "titleZh": "只看过拉开抽屉，世界模型能规划关上它吗？",
+          "short": "A²-JEPA",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本 · 录用未核实",
+          "tier": "A",
+          "rank": 257,
+          "tags": [
+            "world",
+            "agents",
+            "data",
+            "mechanism"
+          ],
+          "url": "https://arxiv.org/abs/2612.28528",
+          "summary": "只学过拉开抽屉的演示，模型可能在收到关抽屉的目标后继续向外拉。A²-JEPA 在采集演示时加入动作扰动，并要求模型从状态变化反推动作。在七项 Meta-World 仿真任务上，偏离演示目标时的平均成功率由 23.9% 提升到 71.9%。",
+          "why": "论文把训练数据的覆盖范围与训练目标分开检验，说明为什么只加一个辅助损失可能几乎没有收益。",
+          "limit": "实验以仿真和可反复调用的专家策略为前提。真实机器人上的扰动安全性和采集成本仍需验证。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "重点核读 v1 的方法、实验、主要结果及局限，未复现",
+          "verification": "2026-12-21 核对 arXiv 首版记录、论文重点章节及首页署名。暂无独立核实的会议录用记录。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.28528v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.28528v1"
+            },
+            {
+              "label": "项目页与仿真结果",
+              "url": "https://jinnnn.dev/a2-jepa/"
+            }
+          ],
+          "categories": "世界模型与规划 · Agent 与工具 · 预训练与数据 · 能力机理与理论",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-17",
+          "submissionDate": "2026-12-17",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.28528",
+          "verifiedAt": "2026-12-21",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "采集时有意让动作偏离专家轨迹，让相近的状态出现不同后果，给模型提供辨别动作作用的例子。",
+            "训练时让逆动力学模块根据状态转移预测实际执行的动作。部署时沿用原规划器，无需调用专家或逆动力学模块。",
+            "仅加逆动力学损失时成功率为 23.6%，仅扰动采集时升到 45.4%，两者合用达到 71.9%。这些数字只对应目标发生偏移的测试。"
+          ],
+          "institutions": [
+            {
+              "id": "tsinghua",
+              "name": "清华大学",
+              "nameEn": "Tsinghua University",
+              "type": "university"
+            },
+            {
+              "id": "baai",
+              "name": "北京智源人工智能研究院",
+              "nameEn": "Beijing Academy of Artificial Intelligence",
+              "type": "research"
+            },
+            {
+              "id": "tensorwell",
+              "name": "Tensorwell",
+              "nameEn": "Tensorwell",
+              "type": "other"
+            }
+          ],
+          "institutionLabels": "清华大学 · 北京智源人工智能研究院 · Tensorwell",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.28528v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-21",
+          "affiliationsVerifiedAt": "2026-12-21",
+          "affiliationNote": "按论文首页署名归并所属机构，未推定牵头单位或贡献次序。 Tensorwell 按原文保留，机构类型待核。",
+          "relatedPaperIds": [
+            "vjepa2",
+            "stepjepa",
+            "toyblocks-report"
+          ]
+        },
+        {
+          "id": "minervae",
+          "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+          "zh": "英语和意大利语如何共同主导多语言模型训练？",
+          "titleZh": "英语和意大利语如何共同主导多语言模型训练？",
+          "short": "MinervaE",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本 · 录用未核实",
+          "tier": "A",
+          "rank": 258,
+          "tags": [
+            "language",
+            "data",
+            "arch",
+            "eval"
+          ],
+          "url": "https://arxiv.org/abs/2612.27322",
+          "summary": "罗马第一大学与 Babelscape 用约 8.3 万亿个词元预训练稀疏专家模型，覆盖 24 种欧洲语言。团队从分词到最后的退火训练都同时照顾英语和意大利语，公开了分阶段配比与评测结果。",
+          "why": "这份报告可以把分词效率、数据配比和最终任务表现放在一起读。末阶段的对照实验显示，多给意大利语数据也可能牺牲部分英语任务表现。",
+          "limit": "完整预训练仅一次，耗用约 95.9 万 A100 GPU 小时，缺少同预算的英语单中心对照。小规模退火实验无法单独解释全程训练的效果。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "重点核读 v1 的方法、实验、主要结果及局限，未复现",
+          "verification": "2026-12-21 核对 arXiv 首版记录、论文重点章节及首页署名。暂无独立核实的会议录用记录。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.27322v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.27322v1"
+            },
+            {
+              "label": "开放权重与数据",
+              "url": "https://huggingface.co/collections/sapienzanlp/minervae"
+            },
+            {
+              "label": "Base 模型卡",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Base"
+            },
+            {
+              "label": "Instruct 模型卡",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Instruct"
+            }
+          ],
+          "categories": "语言学与多语言 · 预训练与数据 · 架构与生成范式 · 评测与可靠性",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-16",
+          "submissionDate": "2026-12-16",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.27322",
+          "verifiedAt": "2026-12-21",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "在 FLORES-200 上，意大利语和英语平均每词分别需要 1.28 和 1.26 个词元。128,000 是词表大小，初始训练序列长度为 4,096。",
+            "局部滑窗注意力和全局注意力交替使用。每个词元从 32 个专家中选择 4 个，总参数约 20.49B，每词元激活约 3.40B。",
+            "首阶段广泛覆盖多语言数据，次阶段选用约 1.93 万亿个高质量词元，末阶段用约 3,585 亿个英意词元退火。模型卡另列长上下文扩展。"
+          ],
+          "institutions": [
+            {
+              "id": "sapienza",
+              "name": "罗马第一大学",
+              "nameEn": "Sapienza University of Rome",
+              "type": "university"
+            },
+            {
+              "id": "babelscape",
+              "name": "Babelscape",
+              "nameEn": "Babelscape",
+              "type": "company"
+            }
+          ],
+          "institutionLabels": "罗马第一大学 · Babelscape",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.27322v1"
+            },
+            {
+              "label": "团队与大学关系",
+              "url": "https://nlp.uniroma1.it/posts/48"
+            },
+            {
+              "label": "Babelscape 机构介绍",
+              "url": "https://babelscape.com/about-us"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-21",
+          "affiliationsVerifiedAt": "2026-12-21",
+          "affiliationNote": "按论文首页署名归并所属机构，未推定牵头单位或贡献次序。",
+          "relatedPaperIds": [
+            "switch",
+            "tokenizer-metrics-audit",
+            "nex-n3-report"
+          ]
+        },
+        {
+          "id": "duplexkv",
+          "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+          "zh": "全双工语音对话被打断时，模型应保留哪些缓存？",
+          "titleZh": "全双工语音对话被打断时，模型应保留哪些缓存？",
+          "short": "DuplexKV",
+          "venue": "arXiv",
+          "year": 2026,
+          "track": "预印本 · 作者称 ICLR 2027 已录用，官方待核",
+          "tier": "A",
+          "rank": 259,
+          "tags": [
+            "multi",
+            "eff",
+            "context",
+            "eval"
+          ],
+          "url": "https://arxiv.org/abs/2612.29415",
+          "summary": "全双工模型一边听一边说，静音也会持续写入缓存。DuplexKV 学习保留对接话有帮助的词元，再用生成回复的评分微调缓存策略。在用户打断对话的实验中，这一步对两个语音模型的帮助幅度不同。",
+          "why": "同时看接话率和接话后的质量，可以识别一种评测偏差。模型如果经常不接话，单看少数成功回复的平均分容易高估效果。",
+          "limit": "主表使用 FDB v1.0 的 200 个打断样例。评分来自自动评委，只统计成功接话的样例，难以直接推断人类体验或端到端延迟。",
+          "award": "",
+          "awardUrl": "",
+          "depth": "重点核读 v1 的方法、实验、主要结果及局限，未复现",
+          "verification": "2026-12-21 核读论文正文、首页署名和作者项目页。作者标注 ICLR 2027 录用，尚未在官方目录独立确认，暂计入预印本。",
+          "extra": [
+            {
+              "label": "核读原文 v1",
+              "url": "https://arxiv.org/html/2612.29415v1"
+            },
+            {
+              "label": "PDF 与作者单位",
+              "url": "https://arxiv.org/pdf/2612.29415v1"
+            },
+            {
+              "label": "作者项目与录用声明",
+              "url": "https://github.com/jungwon-choi/DuplexKV"
+            }
+          ],
+          "categories": "多模态与语音 · 效率与优化 · 长上下文 · 评测与可靠性",
+          "conference": "arXiv 2026 · 预印本",
+          "recommendation": "A",
+          "cohort": "2026 预印本",
+          "role": "方向重点阅读",
+          "curated": true,
+          "date": "2026-12-17",
+          "submissionDate": "2026-12-17",
+          "firstPublicDate": null,
+          "dateKind": "arxiv-submission",
+          "datePrecision": "日",
+          "dateBasis": "按 arXiv 首版提交日（UTC）排序。首次公告日未独立核实。",
+          "dateSource": "https://arxiv.org/abs/2612.29415",
+          "verifiedAt": "2026-12-21",
+          "reviewedVersion": "v1",
+          "technicalPoints": [
+            "固定保留系统前缀，在前缀以外为每个 KV 头分配预算。门控分数结合注意力和词元的新近程度决定保留对象。",
+            "先用稀疏门控学习哪些词元可被淘汰，再冻结主干，用评委对实际生成回复的反馈继续调整门控，作者称这一步为 JET。",
+            "每头预算 32 个词元时，加上 JET 后，MiniCPM-o 4.5 的接话后评分从 4.37 升到 4.46，Raon-SpeechChat 从 3.53 升到 3.90。两者最终接话率为 100% 和 98%。"
+          ],
+          "institutions": [
+            {
+              "id": "kaist",
+              "name": "韩国科学技术院",
+              "nameEn": "KAIST",
+              "type": "university"
+            },
+            {
+              "id": "kakao",
+              "name": "Kakao",
+              "nameEn": "Kakao",
+              "type": "company"
+            }
+          ],
+          "institutionLabels": "韩国科学技术院 · Kakao",
+          "affiliationStatus": "verified",
+          "affiliationSources": [
+            {
+              "label": "v1 PDF 首页署名",
+              "url": "https://arxiv.org/pdf/2612.29415v1"
+            }
+          ],
+          "affiliationsCheckedAt": "2026-12-21",
+          "affiliationsVerifiedAt": "2026-12-21",
+          "affiliationNote": "按论文首页署名归并所属机构，未推定牵头单位或贡献次序。 首页注明第一作者在 Kakao 实习期间完成这项工作。",
+          "relatedPaperIds": [
+            "fish-realtime-report",
+            "audio-text-first",
+            "acct-kv"
+          ]
         }
       ],
       "source": {
-        "label": "255 篇精选论文（100 篇 2026 会议、89 篇预印本／报告、66 篇历史）",
-        "period": "12 月 18 日补读 NeurIPS 最佳论文 Nemotron-Cascade、三篇 EMNLP 修订稿与三份新技术报告。按首版提交日或会议出版月归位。",
+        "label": "259 篇精选论文（100 篇 2026 会议、93 篇预印本／报告、66 篇历史）",
+        "period": "12 月 21 日补读长文推理、世界模型、语音缓存和多语言预训练四篇原文。时间线按首版提交日展示，DuplexKV 的会议录用待官方核实。",
         "grain": "每行一篇论文；多标签分类允许交叉",
         "links": [
           {
@@ -21876,6 +22266,22 @@
           {
             "label": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
             "url": "https://allenai.org/papers/toyblocks"
+          },
+          {
+            "label": "Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes",
+            "url": "https://arxiv.org/abs/2612.28085"
+          },
+          {
+            "label": "A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+            "url": "https://arxiv.org/abs/2612.28528"
+          },
+          {
+            "label": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+            "url": "https://arxiv.org/abs/2612.27322"
+          },
+          {
+            "label": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+            "url": "https://arxiv.org/abs/2612.29415"
           }
         ],
         "filters": [
@@ -21963,7 +22369,7 @@
             "detail": "核读扩散模型蒸馏与机器遗忘审计，补齐方法、结果、局限、署名和相关阅读；分别按 11 月 25 日和 24 日 v1 提交日归位，扩散蒸馏为 NeurIPS Poster；遗忘审计录用未核实。"
           }
         ],
-        "executedAt": "2026-12-18T01:44:46.283326+00:00"
+        "executedAt": "2026-12-21T07:30:54.376355+00:00"
       },
       "methods": [
         {
@@ -22221,8 +22627,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 33,
           "coverage": "4698 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18",
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.acl.xml"
         },
         {
@@ -22236,8 +22642,8 @@
           "status": "已复核官方 Anthology XML",
           "curatedCount": 8,
           "coverage": "914 条，官方 Anthology XML 限定分轨复核；目录检索不等于正文阅读",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18",
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21",
           "xmlSourceUrl": "https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.eacl.xml"
         },
         {
@@ -22251,8 +22657,8 @@
           "status": "已检索官方目录",
           "curatedCount": 11,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18"
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21"
         },
         {
           "id": "icml26",
@@ -22265,22 +22671,22 @@
           "status": "已检索官方目录",
           "curatedCount": 7,
           "coverage": "官方目录已检索；代表作已整理",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18"
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21"
         },
         {
           "id": "neurips26",
           "venue": "NeurIPS",
           "year": 2026,
-          "catalogCount": 9141,
+          "catalogCount": 9140,
           "indexedCount": 3489,
           "sourceUrl": "https://neurips.cc/Downloads/2026",
           "scope": "官网 Poster 目录按 NLP／LLM 标题筛选，含未逐篇核对的细分轨；已确认的 Bridging the Future 活动海报单列，不等于主会研究论文。排除 workshop、教程与邀请报告。",
           "status": "已检索官方目录",
           "curatedCount": 13,
-          "coverage": "官网 9,141 个唯一 Poster 链接，已整理 13 篇论文。与 12 月 15 日链接集合一致，保留历史索引。",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18",
+          "coverage": "官网现有 9,140 个唯一 Poster 链接，已整理 13 篇。较 12 月 18 日少 1 个链接，该条未进入本专题索引。未据此判断撤稿。",
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21",
           "notes": " 11 月 23 日按链接同步题名修订，缺项保留，不推定撤稿。",
           "awardSourceUrl": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
         },
@@ -22295,8 +22701,8 @@
           "status": "已检索官方目录",
           "curatedCount": 10,
           "coverage": "856 条官方录用记录全部匹配 OpenReview；10 篇重点核读",
-          "checkedAt": "2026-12-18",
-          "lastAttemptAt": "2026-12-18"
+          "checkedAt": "2026-12-21",
+          "lastAttemptAt": "2026-12-21"
         },
         {
           "id": "emnlp26",
@@ -22309,12 +22715,12 @@
           "scope": "论文集主会／Findings／Demo／Industry 共 5,533 篇（排除 Industry Overview）；另有日程历史版本与改题。8 条补用报告人、分轨与标题核对；16 条历史题目还未唯一匹配，其中 8 条缺于当前日程，不推定撤稿。",
           "status": "日程、论文集与官方奖项交叉核对",
           "coverage": "当前日程 5,540；保留历史索引 5,548 条，5,532 条已对应正式论文集，17 篇重点核读",
-          "checkedAt": "2026-12-18",
+          "checkedAt": "2026-12-21",
           "detailSourceUrl": "https://docs.google.com/spreadsheets/d/1aXGTy_7Xeh-OXIs3iJSbDpUsZ6YhbfA76b17kBZH0Yk/edit?gid=943432490",
           "anthologyCount": 5533,
           "anthologyMatchedCount": 5532,
           "anthologySourceUrl": "https://aclanthology.org/events/emnlp-2026/",
-          "lastAttemptAt": "2026-12-18"
+          "lastAttemptAt": "2026-12-21"
         },
         {
           "id": "uist26",
@@ -22332,7 +22738,7 @@
       ],
       "source": {
         "label": "2026 官方目录覆盖核对",
-        "period": "12 月 18 日核对会议目录、论文集修订与 NeurIPS 官方奖项。EMNLP 精选增加 3 篇，NeurIPS 增加 1 篇。",
+        "period": "12 月 21 日核对 2026 年会议官网和论文集。NeurIPS 目录链接减少 1 个，精选与索引数量不变。",
         "grain": "每行一个会议目录及其检索边界",
         "links": [
           {
@@ -22392,7 +22798,7 @@
           "2026-11-02 EMNLP 奖项以官方栏目为准，COLM Spotlight 不计作奖项。",
           "2026-11-03 原目录题目或链接无变化不等于重新核读其中全部论文。"
         ],
-        "executedAt": "2026-12-18T01:44:46.283326+00:00"
+        "executedAt": "2026-12-21T07:30:54.376355+00:00"
       },
       "methods": [
         {
@@ -420373,7 +420779,7 @@
       ],
       "source": {
         "label": "20,607 条官方会议目录候选；题目初筛与精选摘要分开计数",
-        "period": "题目索引仍为 20,607 条。新增 4 条精选关联，补记 1 项 NeurIPS 最佳论文奖。作者视频附件变化单独记录。",
+        "period": "12 月 21 日对照官网，专题题目索引保持 20,607 条。目录与精选分别计数。",
         "grain": "每行一条会议目录记录；同一论文改题保留原 ID，跨会议同名条目保留",
         "links": [
           {
@@ -420450,7 +420856,7 @@
           "2026-11-03 未唯一匹配的历史标题继续保留；不按未读目录条目推断等级或研究结论。",
           "编辑部关注声明表示调查仍在进行，不等同于撤稿或最终结论；对应条目保留原奖项并提供官方声明链接。"
         ],
-        "executedAt": "2026-12-18T01:44:46.283326+00:00"
+        "executedAt": "2026-12-21T07:30:54.376355+00:00"
       },
       "methods": [
         {
@@ -422455,6 +422861,10 @@
             {
               "name": "11 月 19 日语音更新",
               "detail": "官方更新改善多语言发音、口音一致性与转写，并支持 WebRTC 待机后恢复推理。沿用既有型号，未披露新的基础架构。"
+            },
+            {
+              "name": "默认语音版本变化",
+              "detail": "12 月 18 日发布公告将 GPT-Live-1.2 列为 ChatGPT 与 Codex 的 Plus、Pro、Business、Enterprise 的默认语音模型。公告未据此确认旧版停用日期。"
             }
           ],
           "technicalNote": "核读系统卡第 1–5 节及发布说明；未复现。参数、上下文和独立 API 价格未核实，关联论文仅作概念阅读。",
@@ -422479,9 +422889,15 @@
             {
               "label": "语音服务更新",
               "url": "https://developers.openai.com/api/docs/changelog"
+            },
+            {
+              "label": "后续版本与适用范围",
+              "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
             }
           ],
-          "serviceChangesCheckedAt": "2026-11-23"
+          "serviceChangesCheckedAt": "2026-11-23",
+          "technicalUpdatedAt": "2026-12-21",
+          "serviceSpecificationObservedAt": "2026-12-21"
         },
         {
           "id": "gpt-live11-quip",
@@ -422540,6 +422956,10 @@
             {
               "name": "分开检验语音安全",
               "detail": "分别使用真实来源与合成挑战样本；这些分数不代表线上风险发生率。"
+            },
+            {
+              "name": "默认语音版本变化",
+              "detail": "12 月 18 日发布公告将 GPT-Live-1.2 Quip 列为 ChatGPT Free 和 Go 的默认语音模型。公告未据此确认旧版停用日期。"
             }
           ],
           "technicalNote": "核读系统卡第 1–5 节及发布说明；未复现。参数、上下文和独立 API 价格未核实，关联论文仅作概念阅读。",
@@ -422560,8 +422980,14 @@
             {
               "label": "系统卡网页版",
               "url": "https://deploymentsafety.openai.com/gpt-live-1-1"
+            },
+            {
+              "label": "后续版本与适用范围",
+              "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
             }
-          ]
+          ],
+          "technicalUpdatedAt": "2026-12-21",
+          "serviceSpecificationObservedAt": "2026-12-21"
         },
         {
           "id": "glm-legal",
@@ -431175,6 +431601,10 @@
             {
               "name": "2027 年 1 月 12 日缓存计费预告",
               "detail": "官方 12 月 11 日公告：计划自 2027-01-12 起，可缓存 token 的写入按该服务档基础输入价 1.25 倍计费，默认最低 TTL 5 分钟，读取仍为基础输入价 0.05 倍。Batch 暂不纳入，仍免费写缓存。可逐请求关闭新写入并保留已有缓存读取；Interactions 的 cache_control 不跨轮继承。这是未来规则，不把今日费用改为新价。"
+            },
+            {
+              "name": "后续型号 Helium",
+              "detail": "12 月 18 日发布的 Helium 由 Hydrogen 适配而来。官方文档也使用 Gemini Hydrogen 名称，原 API 标识仍为 gemini-4-hydrogen。新型号上线不代表原型号停止服务。"
             }
           ],
           "technicalDisclosure": "服务能力与部分方法披露",
@@ -431224,10 +431654,18 @@
             {
               "label": "缓存计费预告与排除范围",
               "url": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+            },
+            {
+              "label": "Helium 模型卡",
+              "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+            },
+            {
+              "label": "API 变更记录",
+              "url": "https://aistudio.google.com/docs/changelog"
             }
           ],
-          "technicalUpdatedAt": "2026-12-14",
-          "serviceSpecificationObservedAt": "2026-12-12",
+          "technicalUpdatedAt": "2026-12-21",
+          "serviceSpecificationObservedAt": "2026-12-21",
           "scheduledCachePricing": {
             "announced": "2026-12-11",
             "effective": "2027-01-12",
@@ -434726,11 +435164,425 @@
               "url": "https://raw.githubusercontent.com/sii-nex/Nex-N3-266B-Base/main/README.md"
             }
           ]
+        },
+        {
+          "id": "minervae-20b",
+          "name": "MinervaE 20B",
+          "vendor": "Sapienza NLP / Babelscape",
+          "year": "2026",
+          "releaseDate": "2026-11-25",
+          "dateBasis": "Sapienza NLP 发布 ChatMinerva 预览公告的日期",
+          "datePrecision": "日",
+          "parameters": 20.49,
+          "activeParameters": 3.4,
+          "parameterLabel": "约 20.49B",
+          "activeLabel": "约 3.40B",
+          "architecture": "MoE，32 选 4，滑窗与全局注意力交替",
+          "context": "65,536",
+          "contextNote": "开放的 Base 和 Instruct 模型卡均标 65,536 个词元。11 月预览公告写 64,000。128K 指词表大小。",
+          "inputModalities": "文本（开放权重）",
+          "outputModalities": "文本",
+          "multimodal": "开放版为文本，预览公告另提多模态微调",
+          "openness": "开放权重 · 宽松许可",
+          "license": "Apache-2.0（Base 与 Instruct 权重）",
+          "openNote": "官方仓库的权重上传记录为 12 月 16 日。首次公开下载的确切时间待核，许可按各仓库单独判断。",
+          "innovation": "把英语和意大利语作为两种核心语言，训练覆盖 24 种欧洲语言的稀疏专家模型。每个词元只走 32 个专家中的 4 个。",
+          "reportUrl": "https://arxiv.org/abs/2612.27322",
+          "reportType": "MinervaE 技术报告 v1 与 Base、Instruct 模型卡",
+          "releaseUrl": "https://nlp.uniroma1.it/posts/48",
+          "specUrl": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Instruct",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "未公布统一 API 单价",
+            "basis": "权重可下载，未见原厂 API 价目表",
+            "asOf": "2026-12-21",
+            "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Instruct",
+            "note": "已核对模型卡和预览公告。自部署成本取决于硬件和用量。"
+          },
+          "priceLabel": "未见原厂 API 报价",
+          "verifiedAt": "2026-12-21",
+          "specificationCheckedAt": "2026-12-21",
+          "technicalUpdatedAt": "2026-12-21",
+          "notes": "以团队预览公告为时间线起点，下载权重请分别参阅两个模型仓库。",
+          "generationChange": "相较 Minerva 7B，团队此次推出 20B 级稀疏模型，并把训练序列从 4,096 扩展到 65,536。11 月上线的是 ChatMinerva 预览版，下列细节以 12 月报告和开放权重为准。",
+          "technicalTopics": [
+            "language",
+            "arch",
+            "data",
+            "context",
+            "post"
+          ],
+          "technicalPoints": [
+            {
+              "name": "预览与权重分开记录",
+              "detail": "11 月 25 日预览公告提到约 8.5 万亿个词元和多模态微调。12 月 16 日的报告与公开模型卡描述约 8.3 万亿个词元的文本模型，无法确认两者为相同检查点。"
+            },
+            {
+              "name": "稀疏专家与上下文扩展",
+              "detail": "局部滑窗层和全局注意力层交替。报告附录列出总参数约 20.49B、每词元激活 3.40B。模型卡另列约 500 亿词元用于长上下文扩展。"
+            },
+            {
+              "name": "指令版的后训练",
+              "detail": "Instruct 在 65,536 词元的设置下，用约 341 万条对话训练两轮。英语和意大利语各占 47.6%，其余语言合计 4.8%。"
+            },
+            {
+              "name": "适用边界",
+              "detail": "训练与测试集中在欧洲语言。不能由意大利语成绩推断其他语言水平，模型卡也未验证超过 65,536 词元时的效果。"
+            }
+          ],
+          "technicalDisclosure": "公开架构、训练配比、评测及权重",
+          "relatedPaperIds": [
+            "minervae",
+            "switch",
+            "tokenizer-metrics-audit"
+          ],
+          "technicalSource": "https://arxiv.org/abs/2612.27322",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://nlp.uniroma1.it/posts/48"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Instruct"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://arxiv.org/abs/2612.27322"
+            },
+            {
+              "label": "Base 模型卡",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Base"
+            },
+            {
+              "label": "开放资源",
+              "url": "https://huggingface.co/collections/sapienzanlp/minervae"
+            },
+            {
+              "label": "Base 权重上传记录",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Base/commits/main"
+            },
+            {
+              "label": "Instruct 权重上传记录",
+              "url": "https://huggingface.co/sapienzanlp/MinervaE-20B-A3B-Instruct/commits/main"
+            }
+          ],
+          "weightUploadDate": "2026-12-16",
+          "weightReleaseDate": null,
+          "technicalReportDate": "2026-12-16"
+        },
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "vendor": "Google DeepMind",
+          "year": "2026",
+          "releaseDate": "2026-12-18",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "内部架构未披露",
+          "context": "1,048,576",
+          "contextNote": "输入与输出共用 1,048,576 个词元。API 默认输出上限 65,536，DeepMind 模型卡另写同步默认上限 128K，两处有差异。",
+          "inputModalities": "文本、图片、音频、视频、PDF 与办公文档",
+          "outputModalities": "文本",
+          "multimodal": "多模态理解",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "在统一上下文内，调用者能逐次选择推理投入，服务还会按视频长度自动选择处理方式。",
+          "reportUrl": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "reportType": "DeepMind 模型卡、发布日志与安全报告",
+          "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "specUrl": "https://aistudio.google.com/docs/models/gemini-helium",
+          "price": {
+            "input": 1.5,
+            "output": 7.5,
+            "currency": "USD",
+            "unit": "每百万 tokens，标准档未缓存输入／输出",
+            "basis": "厂商公开标准价",
+            "asOf": "2026-12-21",
+            "url": "https://aistudio.google.com/docs/pricing",
+            "note": "每百万词元的标准付费档，未缓存输入／含思考的输出。隐式缓存读取为 0.075 美元。",
+            "cachedInput": 0.075
+          },
+          "priceLabel": "USD 1.50 / 7.50",
+          "verifiedAt": "2026-12-21",
+          "specificationCheckedAt": "2026-12-21",
+          "technicalUpdatedAt": "2026-12-21",
+          "notes": "同一窗口由输入与输出共享，实际可用输出还受输入长度约束。",
+          "generationChange": "从 Gemini 4 Hydrogen 适配而来，增加接近关闭思考的 minimal 档，调整视频和 PDF 的默认处理。沿用统一长上下文，未披露参数规模。",
+          "technicalTopics": [
+            "multi",
+            "context",
+            "reason",
+            "agents",
+            "eff"
+          ],
+          "technicalPoints": [
+            {
+              "name": "五档思考预算",
+              "detail": "minimal、low、medium、high 和 xhigh 可按请求切换，默认 high。简单抽取可先尝试 minimal，再用同一批样本检查准确率。"
+            },
+            {
+              "name": "视频和文档的默认路径",
+              "detail": "auto 将短视频交给静态处理，长视频交给智能体处理。PDF 默认只提供页面图像，需要嵌入文字时可额外指定 page_text，这部分另计词元。"
+            },
+            {
+              "name": "长输出受共享窗口约束",
+              "detail": "API 规格和发布日志均写默认约 64K，模型卡写同步默认最高 128K。后台长输出仍与输入共用总窗口。这里按 API 规格展示，未实测冲突边界。"
+            },
+            {
+              "name": "缓存与实际账单",
+              "detail": "标准付费档每百万个隐式缓存命中词元 0.075 美元，暂不支持显式缓存。输出计入思考词元，外部工具可能另收费。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "closed-book-thinking",
+            "retrieved-not-read",
+            "hybrid-visual-memory",
+            "retool"
+          ],
+          "technicalSource": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-helium"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://aistudio.google.com/docs/pricing"
+            },
+            {
+              "label": "API 发布日志",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "迁移与处理默认值",
+              "url": "https://aistudio.google.com/docs/whats-new-gemini-helium"
+            },
+            {
+              "label": "安全报告 PDF",
+              "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf"
+            }
+          ],
+          "outputLimitNotes": {
+            "apiDefault": 65536,
+            "modelCardSynchronous": "128K",
+            "sharedTotal": 1048576,
+            "tested": false
+          }
+        },
+        {
+          "id": "gpt-live12",
+          "name": "GPT-Live-1.2",
+          "vendor": "OpenAI",
+          "year": "2026",
+          "releaseDate": "2026-12-18",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "全双工前端与独立后端模型协作，参数未披露",
+          "context": "未披露",
+          "contextNote": "公开规格未给出数字上下文上限，不能将通话时长换算成词元数。",
+          "inputModalities": "音频、文本、实时视频",
+          "outputModalities": "音频、文本",
+          "multimodal": "全双工语音与实时视频理解",
+          "openness": "闭源 API",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "用户在通话中打开摄像头后，模型一边说话一边看画面、听声音，可随现场变化调整回答。",
+          "reportUrl": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "reportType": "联合系统卡与 Live API 文档",
+          "releaseUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "specUrl": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "美元／分钟，按秒结算",
+            "basis": "OpenAI 官方 GPT-Live 时长计费",
+            "asOf": "2026-12-21",
+            "url": "https://developers.openai.com/api/docs/pricing",
+            "note": "待机 0.02 美元／分钟。视频合计价已包含音频，后端另计。",
+            "perMinuteUSD": {
+              "activeAudio": 0.05,
+              "activeAudioVideo": 0.07,
+              "standby": 0.02
+            }
+          },
+          "priceLabel": "USD 0.05 语音 / 0.07 含视频 · 每分钟",
+          "verifiedAt": "2026-12-21",
+          "specificationCheckedAt": "2026-12-21",
+          "technicalUpdatedAt": "2026-12-21",
+          "notes": "按秒计费时请按会话各状态的实际时长分别计算。",
+          "generationChange": "继承 1.1 的全双工语音，在 GPT-Live 系列首次原生支持全双工视频。发布时成为 ChatGPT 和 Codex 的 Plus、Pro、Business、Enterprise 用户默认语音模型。",
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "safety",
+            "eff"
+          ],
+          "technicalPoints": [
+            {
+              "name": "随时开关摄像头",
+              "detail": "开发者通过 WebRTC 协商视频轨，通话中可启停画面。ChatGPT 手机端还支持共享屏幕。模型可能漏掉快速动作、误读小字或误判步骤已完成。"
+            },
+            {
+              "name": "控制接话时机",
+              "detail": "speech_eagerness 可设 low、medium、high，默认 medium。调整该项需要新会话。本次 API 还增加了 10 种音色。"
+            },
+            {
+              "name": "前端听说，后端执行",
+              "detail": "语音前端可委派复杂推理或工具任务，不能直接调用工具。使用 Responses 委派时，可选附上用户最近一轮末尾最多 15 秒的音频和文字转录。"
+            },
+            {
+              "name": "按通话状态计费",
+              "detail": "每分钟活跃语音 0.05 美元，语音加视频合计 0.07 美元，待机 0.02 美元。仅分享画面时加收视频部分，按秒结算，后端和工具另计。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "duplexkv",
+            "fish-realtime-report",
+            "audio-text-first",
+            "hybrid-visual-memory"
+          ],
+          "technicalSource": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+            },
+            {
+              "label": "技术报告或模型卡",
+              "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
+            },
+            {
+              "label": "价格依据",
+              "url": "https://developers.openai.com/api/docs/pricing"
+            },
+            {
+              "label": "API 发布日志",
+              "url": "https://developers.openai.com/api/docs/changelog"
+            },
+            {
+              "label": "会话控制",
+              "url": "https://developers.openai.com/api/docs/guides/live-conversations"
+            },
+            {
+              "label": "委派与音频范围",
+              "url": "https://developers.openai.com/api/docs/guides/live-delegation"
+            }
+          ]
+        },
+        {
+          "id": "gpt-live12-quip",
+          "name": "GPT-Live-1.2 Quip",
+          "vendor": "OpenAI",
+          "year": "2026",
+          "releaseDate": "2026-12-18",
+          "dateBasis": "厂商官方首发公告或发布日志",
+          "datePrecision": "日",
+          "parameters": null,
+          "activeParameters": null,
+          "parameterLabel": "未披露",
+          "activeLabel": "未披露",
+          "architecture": "语音前端与独立后端协作，内部结构未披露",
+          "context": "未披露",
+          "contextNote": "官方联合系统卡未披露上下文与参数规模。",
+          "inputModalities": "音频",
+          "outputModalities": "音频",
+          "multimodal": "全双工语音，不支持视频",
+          "openness": "闭源",
+          "license": "厂商服务条款",
+          "openNote": "所核官方来源未提供开放权重。",
+          "innovation": "用于 ChatGPT 免费版和 Go 的实时语音交互，用户可以在模型说话时直接插话。",
+          "reportUrl": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "reportType": "OpenAI 联合系统卡与产品发布说明",
+          "releaseUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "specUrl": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "price": {
+            "input": null,
+            "output": null,
+            "currency": "USD",
+            "unit": "无独立 API",
+            "basis": "产品内提供，API 不适用",
+            "asOf": "2026-12-21",
+            "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+            "note": "联合系统卡明确说明 Quip 不提供 API。未折算订阅费用。"
+          },
+          "priceLabel": "无独立 API",
+          "verifiedAt": "2026-12-21",
+          "specificationCheckedAt": "2026-12-21",
+          "technicalUpdatedAt": "2026-12-21",
+          "notes": "厂商仅在产品内提供该版本。",
+          "generationChange": "延续 GPT-Live-1.1 Quip 的全双工语音。厂商报告多语言交流和指令遵循有所改善，视频能力只在同期完整版提供。",
+          "technicalTopics": [
+            "multi",
+            "agents",
+            "safety"
+          ],
+          "technicalPoints": [
+            {
+              "name": "持续听说",
+              "detail": "说话时仍处理新语音，可以响应插话。Quip 仅处理音频，不能根据摄像头画面修正回答。"
+            },
+            {
+              "name": "复杂任务交给后端",
+              "detail": "系统卡披露听说前端只能发出委派请求或结束通话，涉及工具和额外推理的工作由独立模型处理。"
+            },
+            {
+              "name": "产品与能力边界",
+              "detail": "发布时设为 ChatGPT Free 和 Go 的默认语音模型。厂商未提供独立 API，完整版的音视频分钟价不适用于 Quip。"
+            }
+          ],
+          "technicalDisclosure": "服务能力与部分方法披露",
+          "relatedPaperIds": [
+            "duplexkv",
+            "fish-realtime-report",
+            "audio-text-first"
+          ],
+          "technicalSource": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "technicalNote": "核读所列一手资料。能力与评测数据来自作者或厂商，未调用服务或复现实验。关联论文供比较阅读。",
+          "sources": [
+            {
+              "label": "官方发布",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            },
+            {
+              "label": "规格与技术说明",
+              "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
+            }
+          ]
         }
       ],
       "source": {
-        "label": "141 个模型／服务版本",
-        "period": "本批收录 12 月 8 日至 17 日发布的九个版本，核对开放权重、推理计费、服务迁移与地区差异。",
+        "label": "145 个模型／服务版本",
+        "period": "12 月 21 日补录 Gemini Helium、GPT-Live-1.2 及 Quip 和 MinervaE 20B。分别注明模型首发、报告与权重日期。",
         "grain": "每行一个关键模型版本或明确规格的代表型号",
         "links": [
           {
@@ -435800,6 +436652,22 @@
           {
             "label": "Nex N3-266B-Base",
             "url": "https://arxiv.org/abs/2612.19608"
+          },
+          {
+            "label": "MinervaE 20B",
+            "url": "https://arxiv.org/abs/2612.27322"
+          },
+          {
+            "label": "Gemini Helium",
+            "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+          },
+          {
+            "label": "GPT-Live-1.2",
+            "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
+          },
+          {
+            "label": "GPT-Live-1.2 Quip",
+            "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
           }
         ],
         "caveats": [
@@ -435839,9 +436707,10 @@
           "本批 12 月 12 日抓取、13–14 日核读发布；Gemini 2027-01-12 缓存收费与 Argon 2026-12-15 路由均为预告，不冒充已生效。Argon 当前价与历史优惠分开保留。",
           "12 月 14 日服务修订逐条注明观察日；M4 Highspeed 首发日未核实，不新增时间线模型。Argon 的 12 月 15 日路由和 2027 年 1 月缓存收费仍未到生效日。",
           "12 月 15 日 OpenAI 官方价目明确自助微调不再接收新任务；既有微调推理持续至其基础模型关闭，平台政策不计新模型。Argon 迁移按官方生效日记录，未实测；2027-01-12 缓存规则仍未生效。",
-          "12 月 18 日复核更新了此前 Argon 迁移预告。按 12 月 15 日官方日志，旧项目已路由到 Carbon，新项目不再可用。未做实际 API 调用。"
+          "12 月 18 日复核更新了此前 Argon 迁移预告。按 12 月 15 日官方日志，旧项目已路由到 Carbon，新项目不再可用。未做实际 API 调用。",
+          "Gemini Helium 输出上限在两份官方资料中有差异。GPT-Live 按通话状态计价，Quip 没有独立 API。MinervaE 的预览说明和开放权重规格分列。"
         ],
-        "executedAt": "2026-12-18T01:44:46.283326+00:00"
+        "executedAt": "2026-12-21T07:30:54.376355+00:00"
       },
       "methods": [
         {
@@ -436439,36 +437308,33 @@
   },
   "id": "dashboard:7b32c0d7-dcb0-494c-a504-165fc9d27aae",
   "researchRefresh": {
-    "checkedAt": "2026-12-18",
-    "completedOn": "2026-12-18",
+    "checkedAt": "2026-12-21",
+    "completedOn": "2026-12-21",
     "timezone": "Asia/Shanghai",
-    "previousResearchCheck": "2026-12-15",
-    "windowStart": "2026-12-08",
-    "windowEnd": "2026-12-18T01:24:00Z",
-    "papersAdded": 7,
+    "previousResearchCheck": "2026-12-18",
+    "windowStart": "2026-12-11",
+    "windowEnd": "2026-12-21T07:01:00Z",
+    "papersAdded": 4,
     "papersRevised": [],
-    "modelsAdded": 9,
+    "modelsAdded": 4,
     "modelsRevised": [
-      "glm54",
-      "gemini4",
-      "gemini4-live",
-      "gemini-decision1",
-      "minimax-m4"
+      "gemini4-hydrogen",
+      "gpt-live11",
+      "gpt-live11-quip"
     ],
     "catalogAdded": 0,
-    "coverageNote": "日期检索 4 页共 3,440 个 ID。11 月和 12 月目录合并去重后为 18,209 个 ID，比上一批多 1,921 个，其中 146 个早于窗口。186 个已收录 arXiv ID 本次未发现新版本。会议题名无新增，5 篇会议稿更换了 PDF，本批重点核读其中 2 篇及 1 篇此前待核的演示论文。",
+    "coverageNote": "arXiv 日期检索 7 页共 3,078 个编号。11 月和 12 月分类目录去重后共 19,305 个编号，较上次增加 1,096 个，其中 105 个早于检索窗口。抽选 4 篇核读。复查 191 个在库 arXiv 编号，未见新版本。",
     "limitations": [
-      "元数据检索范围大于正文阅读范围，候选不计入精选。部分源站不可用，不推断没有更新。",
-      "价格按条目所示来源和日期记录，按时长、按请求与按 token 计费不可直接比较。未实测 API。",
-      "浏览器交互未测试，构建、组件渲染、数据引用与线上哈希单独校验。"
+      "按 arXiv 提交日检索，索引公告可能晚于提交。仅核读部分正文，候选不计入精选。",
+      "ICLR 2027 录用目录未能独立核实，部分厂商页面访问受限。价格与规格以条目所列来源和日期为准，未实测 API。"
     ]
   },
   "affiliationEnrichment": {
-    "checkedAt": "2026-12-18",
+    "checkedAt": "2026-12-21",
     "scope": "curated-papers",
-    "verifiedPapers": 252,
+    "verifiedPapers": 256,
     "pendingPapers": 3,
-    "institutionCount": 284,
+    "institutionCount": 290,
     "method": "按所引版本署名及研究开展时归属整理；大学院系和企业实验室归并到所属机构，机构次序不表示牵头或贡献排名。独立作者与性质未确认的机构列其他；同一论文允许多机构，不从作者现职或仅邮箱推断。会议题目索引未逐篇核对机构。"
   }
 }

@@ -132,3 +132,12 @@
 - 新增九个模型版本，包含 Mistral 5 Nano 和 Flash 预览版、Gemini Live 1、Live Duplex 1、Decision 2、Titanium、Lyria 4、Nex N3 与 Fish Audio Realtime1-Mini。另修订五个旧型号，区分 GLM-5.4 原厂和第三方缓存价格、MiniMax M4 美国托管价及 Gemini 旧版迁移和并行服务。计费单位和价格日期逐项记录，未实测 API。
 - 汇总 100 篇 2026 会议论文、89 篇预印本和独立报告、66 篇历史文献。已核 252 篇署名，共 284 个机构或身份条目，3 篇机构待核。现有 141 个模型版本、396 项时间线事件、33 项里程碑和 20,607 条会议索引。
 - 个别新闻页和旧链接仍不可用。NeurIPS 奖项改查官方博客，Mistral 配置和许可按权重库实际文件核验。已检查原项目构建、组件渲染、日期排序、筛选和引用，未实测浏览器交互。
+
+## 2026-12-21
+
+本次从上次成功检查日 12 月 18 日向前重叠 7 天，检索至 12 月 21 日北京时间 15:01。arXiv 的 cs.CL、cs.AI、cs.LG 按提交日期去重得到 3,078 个编号。11 月和 12 月的分类目录合计 19,305 个唯一编号，较上次增加 1,096 个，其中 105 个早于窗口。核读其中 4 篇，其余 1,092 条元数据保留为候选。复查在库的 191 个 arXiv 编号，未见新版本。
+
+- [Closed-Book Thinking](https://arxiv.org/abs/2612.28085) 区分估算解码时间与端到端耗时。[A²-JEPA](https://arxiv.org/abs/2612.28528) 对照动作扰动与逆动力学训练。[MinervaE](https://arxiv.org/abs/2612.27322) 记录英意双语训练配比。[DuplexKV](https://arxiv.org/abs/2612.29415) 同时看打断后的接话率与回复评分。四篇均核读首版重点章节和首页署名。DuplexKV 作者标注 ICLR 2027 录用，待官方名单确认，暂列预印本。
+- 新增 [Gemini Helium](https://aistudio.google.com/docs/models/gemini-helium)、[GPT-Live-1.2 与 Quip](https://deploymentsafety.openai.com/gpt-live-1-2) 和 [MinervaE 20B](https://nlp.uniroma1.it/posts/48)。MinervaE 以 11 月 25 日预览公告排序，另列 12 月 16 日权重上传和报告提交。Helium 的 API 与模型卡对默认输出上限有不同描述。GPT-Live 按通话状态计费，Quip 无单独 API。另补三条前代版本说明，保留原价格和核验日期。
+- Anthology 相关论文集文件未变。ICLR、ICML、COLM 的 2026 年目录链接集合未变。NeurIPS 目录少 1 个海报链接，未影响专题索引，未推断撤稿。部分旧新闻页和 ICLR 2027 录用入口访问受限，未核内容留待复查。
+- 现有 259 篇论文及报告，包含 100 篇 2026 年会议论文、93 篇预印本及报告、66 篇历史文献。256 篇已核署名，3 篇仍待核，包含 290 个机构或身份条目。模型与服务共 145 个，时间线 404 项，里程碑 33 项，会议题目索引 20,607 条。
